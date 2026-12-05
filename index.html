@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>마크 종합 도감 — PE &amp; PC 명령어 · 조합대 · 아이템 · 가이드</title>
+  <title>마크 종합 도감 — PE &amp; PC 전체 명령어 · 조합대 · 아이템 · 가이드</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="마크 종합 도감 — PE &amp; PC 전체 명령어 · 조합대 · 아이템" />
+  <meta property="og:description" content="마인크래프트 PE·PC 전체 명령어 검색·복사, 재료별 조합법, 아이템 도감, 생존 공략!" />
+  <meta property="og:image" content="https://swlove0831-collab.github.io/-/minecraft_bg.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -36,11 +40,10 @@
   </style>
 </head>
 <body class="mc-bg text-slate-100 min-h-screen relative">
-  <!-- Atmospheric Dark Overlay for readability -->
   <div class="fixed inset-0 bg-slate-950/75 backdrop-blur-[2px] pointer-events-none z-0"></div>
 
   <div class="relative z-10 min-h-screen flex flex-col">
-    <!-- Top Header -->
+    <!-- Header -->
     <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/85 backdrop-blur-md">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -53,35 +56,33 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">마크 종합 도감</h1>
-            <p class="text-xs text-slate-300 truncate">PE &amp; PC 명령어 · 조합대 · 아이템 · 공략</p>
+            <p class="text-xs text-slate-300 truncate">PE &amp; PC 전체 명령어 · 재료별 조합대 · 명령어 전용 아이템 · 공략</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <!-- BGM Toggle Button -->
-          <button id="bgmToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow transition">
+          <select id="bgmTrackSelect" aria-label="브금 트랙 선택" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-200 border border-white/15 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="0">🎹 평온한 낮</option>
+            <option value="1">🌅 노을의 들판</option>
+            <option value="2">⛏️ 깊은 동굴</option>
+            <option value="3">🔥 네더·모험</option>
+          </select>
+          <button id="bgmToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow transition whitespace-nowrap">
             <span id="bgmIcon">🔊</span>
-            <span id="bgmLabel">브금 재생 중</span>
-          </button>
-
-          <button id="openGithubModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-100 border border-white/10 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-            </svg>
-            <span class="hidden sm:inline">GitHub 배포</span>
+            <span id="bgmLabel">브금 켜짐</span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="max-w-6xl w-full mx-auto px-4 py-5 space-y-5 flex-1">
-      <!-- TOP BAR: PE 칸 & PC 칸 선택 -->
+      <!-- TOP BAR: PE 칸 & PC 칸 -->
       <section class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md p-4 sm:p-5 shadow-xl space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="editionTopCards">
           <button type="button" data-edition="BE" class="edition-top-card text-left rounded-xl p-3.5 border transition flex items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">PE 칸</span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 whitespace-nowrap">PE 칸</span>
                 <span class="font-bold text-sm sm:text-base text-white">Bedrock Edition (모바일·콘솔·윈도우)</span>
               </div>
               <p class="text-xs text-slate-300 mt-1">스마트폰/태블릿 PE 기준 명령어, 아이템 ID, 치트 켜는 법 보기</p>
@@ -92,7 +93,7 @@
           <button type="button" data-edition="JE" class="edition-top-card text-left rounded-xl p-3.5 border transition flex items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">PC 칸</span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 whitespace-nowrap">PC 칸</span>
                 <span class="font-bold text-sm sm:text-base text-white">Java Edition (PC 버전)</span>
               </div>
               <p class="text-xs text-slate-300 mt-1">컴퓨터 자바 에디션 기준 명령어, NBT/컴포넌트, 단축키 보기</p>
@@ -119,7 +120,7 @@
             <input
               id="searchInput"
               type="search"
-              placeholder="명령어, 조합법, 아이템, 공략 검색... (예: give, 곡괭이, 다이아, 엔더)"
+              placeholder="명령어, 조합법, 아이템, 공략 검색... (예: 나무 곡괭이, 돌 괭이, 방벽, 디버그 막대)"
               class="w-full pl-10 pr-16 py-2.5 rounded-xl border border-white/15 bg-slate-950/90 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
             <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200">
@@ -128,11 +129,10 @@
           </div>
         </div>
 
-        <!-- Quick Edition Tip Banner -->
         <div id="editionTipBanner" class="rounded-xl bg-slate-950/75 border border-white/10 px-3.5 py-2.5 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2"></div>
       </section>
 
-      <!-- MAIN SECTION TABS (명령어 · 조합대 · 아이템 · 어떻게 어디서 뭘 해야하는지) -->
+      <!-- MAIN SECTION TABS -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5 rounded-xl bg-slate-900/90 p-1.5 border border-white/15 backdrop-blur-md">
           <button type="button" data-tab="commands" class="main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">📜 명령어</button>
@@ -145,7 +145,7 @@
         <div class="text-xs text-slate-300 font-medium" id="resultCountText"></div>
       </div>
 
-      <!-- Category Sub-filters (shown for Commands / Crafting / Items) -->
+      <!-- Category Sub-filters -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="categoryFilters"></div>
 
       <!-- Views -->
@@ -166,24 +166,6 @@
     </main>
   </div>
 
-  <!-- GitHub Pages Deployment Modal -->
-  <div id="githubModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="githubModalTitle">
-    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 text-slate-100">
-      <div class="flex items-center justify-between">
-        <h2 id="githubModalTitle" class="text-base font-bold">GitHub Pages로 무료 웹사이트 올리기</h2>
-        <button id="closeGithubModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400" aria-label="닫기">✕</button>
-      </div>
-      <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal list-inside">
-        <li>이 HTML 파일을 저장한 뒤 파일 이름을 <code class="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-emerald-400">index.html</code>로 바꿉니다.</li>
-        <li>GitHub에서 새 저장소(Repository)를 만들고 <code class="px-1.5 py-0.5 rounded bg-slate-800 font-mono">index.html</code> 파일을 업로드합니다.</li>
-        <li>저장소 <strong>Settings → Pages → Branch</strong>에서 <code class="px-1.5 py-0.5 rounded bg-slate-800 font-mono">main</code> / <code class="px-1.5 py-0.5 rounded bg-slate-800 font-mono">/ (root)</code>를 선택하고 Save를 누르면 주소가 생깁니다.</li>
-      </ol>
-      <div class="flex justify-end">
-        <button id="confirmGithubModalBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">확인</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-xl border border-emerald-400/40">
     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -194,24 +176,34 @@
 
   <script>
     // =========================================================================
-    // 1. AMBIENT MINECRAFT-INSPIRED BGM SYNTHESIZER (Web Audio API)
+    // 1. AMBIENT MINECRAFT-INSPIRED BGM SYNTHESIZER
     // =========================================================================
     class AmbientBGM {
       constructor() {
-        this.ctx = null;
-        this.isPlaying = false;
-        this.timer = null;
-        this.step = 0;
-        // Calm C418-inspired Fmaj7 -> Cmaj7 -> G6 -> Am7 piano/pad progression
-        this.chords = [
-          [174.61, 220.00, 261.63, 329.63], // Fmaj7
-          [130.81, 196.00, 246.94, 329.63], // Cmaj7
-          [196.00, 246.94, 293.66, 329.63], // G6
-          [220.00, 261.63, 329.63, 392.00]  // Am7
+        this.ctx = null; this.isPlaying = false; this.timer = null; this.step = 0; this.trackIndex = 0;
+        this.tracks = [
+          {
+            name: '평온한 낮', interval: 3200, waveChord: 'triangle', waveMel: 'sine',
+            chords: [[174.61, 220, 261.63, 329.63], [130.81, 196, 246.94, 329.63], [196, 246.94, 293.66, 329.63], [220, 261.63, 329.63, 392]],
+            melody: [523.25, 659.25, 587.33, 440, 392, 523.25, 493.88, 329.63]
+          },
+          {
+            name: '노을의 들판', interval: 3600, waveChord: 'sine', waveMel: 'triangle',
+            chords: [[146.83, 220, 261.63, 349.23], [196, 246.94, 293.66, 392], [164.81, 196, 246.94, 329.63], [174.61, 220, 261.63, 349.23]],
+            melody: [440, 523.25, 587.33, 659.25, 587.33, 440, 392, 349.23]
+          },
+          {
+            name: '깊은 동굴', interval: 4000, waveChord: 'sine', waveMel: 'sine',
+            chords: [[110, 164.81, 220, 261.63], [98, 146.83, 196, 246.94], [87.31, 130.81, 174.61, 220], [110, 164.81, 207.65, 246.94]],
+            melody: [329.63, 293.66, 261.63, 220, 246.94, 293.66, 220, 196]
+          },
+          {
+            name: '네더·모험', interval: 2600, waveChord: 'sawtooth', waveMel: 'triangle',
+            chords: [[110, 146.83, 220], [98, 130.81, 196], [87.31, 130.81, 174.61], [82.41, 123.47, 164.81]],
+            melody: [220, 261.63, 293.66, 329.63, 293.66, 261.63, 246.94, 196]
+          }
         ];
-        this.melody = [523.25, 659.25, 587.33, 440.00, 392.00, 523.25, 493.88, 329.63];
       }
-
       initContext() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -220,376 +212,667 @@
         }
         return true;
       }
-
       playNote(freq, duration, volume, type = 'sine', delay = 0) {
         if (!this.ctx || this.ctx.state !== 'running') return;
         const now = this.ctx.currentTime + delay;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain(), filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass'; filter.frequency.setValueAtTime(1400, now);
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.12);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.05);
+        osc.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + duration + 0.05);
       }
-
+      setTrack(idx) {
+        this.trackIndex = Number(idx) || 0;
+        this.step = 0;
+        if (this.isPlaying) {
+          if (this.timer) clearInterval(this.timer);
+          this.tick();
+          this.timer = setInterval(() => this.tick(), this.tracks[this.trackIndex].interval);
+        }
+      }
       tick() {
         if (!this.isPlaying) return;
-        const chord = this.chords[this.step % this.chords.length];
-        chord.forEach((f, idx) => {
-          this.playNote(f, 3.6, 0.025, 'triangle', idx * 0.12);
-        });
-        const mel = this.melody[this.step % this.melody.length];
-        this.playNote(mel, 2.2, 0.032, 'sine', 0.45);
-        if (this.step % 2 === 1) {
-          const mel2 = this.melody[(this.step + 2) % this.melody.length];
-          this.playNote(mel2, 1.8, 0.022, 'sine', 1.65);
-        }
+        const t = this.tracks[this.trackIndex];
+        const chord = t.chords[this.step % t.chords.length];
+        const chordVol = t.waveChord === 'sawtooth' ? 0.012 : 0.025;
+        chord.forEach((f, idx) => this.playNote(f, 3.6, chordVol, t.waveChord, idx * 0.14));
+        this.playNote(t.melody[this.step % t.melody.length], 2.2, 0.032, t.waveMel, 0.45);
+        if (this.step % 2 === 1) this.playNote(t.melody[(this.step + 2) % t.melody.length], 1.8, 0.022, t.waveMel, 1.65);
         this.step++;
       }
-
-      async start(fromGesture = false) {
+      async start() {
         if (!this.initContext()) return false;
-        if (this.ctx.state === 'suspended') {
-          try { await this.ctx.resume(); } catch (e) {}
-        }
-        if (this.ctx.state !== 'running') {
-          return false;
-        }
-        if (!this.isPlaying) {
-          this.isPlaying = true;
-          this.tick();
-          this.timer = setInterval(() => this.tick(), 3200);
-        }
+        if (this.ctx.state === 'suspended') { try { await this.ctx.resume(); } catch (e) {} }
+        if (this.ctx.state !== 'running') return false;
+        if (!this.isPlaying) { this.isPlaying = true; this.tick(); this.timer = setInterval(() => this.tick(), 3200); }
         updateBgmUI();
         return true;
       }
-
-      stop() {
-        this.isPlaying = false;
-        if (this.timer) {
-          clearInterval(this.timer);
-          this.timer = null;
-        }
-        updateBgmUI();
-      }
-
-      toggle() {
-        if (this.isPlaying) this.stop();
-        else this.start(true);
-      }
+      stop() { this.isPlaying = false; if (this.timer) { clearInterval(this.timer); this.timer = null; } updateBgmUI(); }
     }
-
     const bgm = new AmbientBGM();
     let userPausedBgm = false;
-
     function updateBgmUI() {
-      const btn = document.getElementById('bgmToggleBtn');
-      const icon = document.getElementById('bgmIcon');
-      const label = document.getElementById('bgmLabel');
+      const btn = document.getElementById('bgmToggleBtn'), icon = document.getElementById('bgmIcon'), label = document.getElementById('bgmLabel');
       if (bgm.isPlaying) {
-        icon.textContent = '🔊';
-        label.textContent = '브금 켜짐';
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow transition';
+        icon.textContent = '🔊'; label.textContent = '브금 켜짐';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow transition whitespace-nowrap';
       } else {
-        icon.textContent = '🔇';
-        label.textContent = userPausedBgm ? '브금 꺼짐' : '브금 켜기 (클릭)';
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/15 shadow transition';
+        icon.textContent = '🔇'; label.textContent = userPausedBgm ? '브금 꺼짐' : '브금 켜기';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/15 shadow transition whitespace-nowrap';
       }
     }
-
-    // Try autoplay immediately on load, and unlock seamlessly on first user interaction
     window.addEventListener('DOMContentLoaded', async () => {
-      const started = await bgm.start(false);
-      if (!started) {
+      if (!(await bgm.start())) {
         updateBgmUI();
-        const unlock = async () => {
-          if (!userPausedBgm && !bgm.isPlaying) {
-            await bgm.start(true);
-          }
-          window.removeEventListener('pointerdown', unlock);
-          window.removeEventListener('keydown', unlock);
-        };
+        const unlock = async () => { if (!userPausedBgm && !bgm.isPlaying) await bgm.start(); };
         window.addEventListener('pointerdown', unlock, { once: true });
         window.addEventListener('keydown', unlock, { once: true });
       }
     });
-
+    document.getElementById('bgmTrackSelect').addEventListener('change', (e) => {
+      bgm.setTrack(e.target.value);
+      if (!bgm.isPlaying) { userPausedBgm = false; bgm.start(); }
+      showToast('브금 변경: ' + bgm.tracks[bgm.trackIndex].name);
+    });
     document.getElementById('bgmToggleBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      if (bgm.isPlaying) {
-        userPausedBgm = true;
-        bgm.stop();
-      } else {
-        userPausedBgm = false;
-        bgm.start(true);
-      }
+      if (bgm.isPlaying) { userPausedBgm = true; bgm.stop(); } else { userPausedBgm = false; bgm.start(); }
     });
 
     // =========================================================================
-    // 2. COMMANDS DATASET (PC / Java & PE / Bedrock)
+    // 2. MINECRAFT PIXEL-ART & ISOMETRIC 3D BLOCK ICON ENGINE (Unique per item)
+    // =========================================================================
+    function isoBlock(top, left, right, detail = '') {
+      return `<polygon points="8,1 15,4.5 8,8 1,4.5" fill="${top}"/>
+              <polygon points="1,4.5 8,8 8,15 1,11.5" fill="${left}"/>
+              <polygon points="8,8 15,4.5 15,11.5 8,15" fill="${right}"/>
+              ${detail}
+              <polygon points="8,1 15,4.5 15,11.5 8,15 1,11.5 1,4.5" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="0.6"/>`;
+    }
+
+    function getItemIcon(key, size = 32) {
+      const k = (key || '').toLowerCase();
+      const tier = k.includes('netherite') || k.includes('네더라이트') ? ['#6b5f66', '#4a4147', '#2b2428']
+        : k.includes('iron') || k.includes('철') ? ['#ffffff', '#cbd5e1', '#64748b']
+        : k.includes('gold') || k.includes('금') ? ['#fef08a', '#facc15', '#b45309']
+        : k.includes('stone') || k.includes('돌') || k.includes('조약돌') ? ['#cbd5e1', '#94a3b8', '#475569']
+        : k.includes('wood') || k.includes('나무') || k.includes('목재') ? ['#deb887', '#b4783c', '#78350f']
+        : k.includes('leather') || k.includes('가죽') ? ['#d97706', '#a16207', '#713f12']
+        : k.includes('copper') || k.includes('구리') ? ['#fdba74', '#d97745', '#9a3412']
+        : ['#a5f3fc', '#22d3ee', '#0e7490'];
+
+      let inner = '';
+      if (k.includes('sword') || k === '검') {
+        inner = `<rect x="12" y="1" width="3" height="3" fill="${tier[2]}"/><rect x="12" y="1" width="2" height="2" fill="${tier[0]}"/><rect x="10" y="3" width="3" height="3" fill="${tier[1]}"/><rect x="8" y="5" width="3" height="3" fill="${tier[1]}"/><rect x="6" y="7" width="3" height="3" fill="${tier[1]}"/><rect x="3" y="6" width="2" height="2" fill="#78350f"/><rect x="8" y="11" width="2" height="2" fill="#78350f"/><rect x="4" y="8" width="4" height="4" fill="#a16207"/><rect x="2" y="12" width="2" height="2" fill="#451a03"/>`;
+      } else if (k.includes('pickaxe') || k === '곡괭이') {
+        inner = `<rect x="4" y="1" width="7" height="2" fill="${tier[0]}"/><rect x="3" y="2" width="2" height="2" fill="${tier[1]}"/><rect x="10" y="2" width="3" height="3" fill="${tier[1]}"/><rect x="12" y="4" width="2" height="4" fill="${tier[2]}"/><rect x="9" y="4" width="2" height="2" fill="#a16207"/><rect x="7" y="6" width="2" height="2" fill="#854d0e"/><rect x="5" y="8" width="2" height="2" fill="#a16207"/><rect x="3" y="10" width="2" height="2" fill="#854d0e"/><rect x="1" y="12" width="2" height="2" fill="#451a03"/>`;
+      } else if (k.includes('axe') || k === '도끼') {
+        inner = `<rect x="7" y="1" width="5" height="2" fill="${tier[0]}"/><rect x="5" y="2" width="6" height="4" fill="${tier[1]}"/><rect x="4" y="4" width="3" height="2" fill="${tier[2]}"/><rect x="8" y="6" width="2" height="2" fill="#a16207"/><rect x="6" y="8" width="2" height="2" fill="#854d0e"/><rect x="4" y="10" width="2" height="2" fill="#a16207"/><rect x="2" y="12" width="2" height="2" fill="#451a03"/>`;
+      } else if (k.includes('shovel') || k === '삽') {
+        inner = `<rect x="10" y="1" width="4" height="4" fill="${tier[1]}"/><rect x="11" y="2" width="2" height="2" fill="${tier[0]}"/><rect x="9" y="3" width="3" height="3" fill="${tier[2]}"/><rect x="7" y="6" width="2" height="2" fill="#a16207"/><rect x="5" y="8" width="2" height="2" fill="#854d0e"/><rect x="3" y="10" width="2" height="2" fill="#a16207"/><rect x="1" y="12" width="2" height="2" fill="#451a03"/>`;
+      } else if (k.includes('hoe') || k === '괭이') {
+        inner = `<rect x="5" y="1" width="7" height="2" fill="${tier[0]}"/><rect x="11" y="2" width="3" height="3" fill="${tier[1]}"/><rect x="9" y="4" width="2" height="2" fill="#a16207"/><rect x="7" y="6" width="2" height="2" fill="#854d0e"/><rect x="5" y="8" width="2" height="2" fill="#a16207"/><rect x="3" y="10" width="2" height="2" fill="#854d0e"/><rect x="1" y="12" width="2" height="2" fill="#451a03"/>`;
+      } else if (k.includes('mace') || k.includes('철퇴')) {
+        inner = `<rect x="4" y="1" width="8" height="6" fill="#334155"/><rect x="5" y="2" width="6" height="4" fill="#64748b"/><rect x="6" y="2" width="3" height="2" fill="#cbd5e1"/><rect x="7" y="7" width="2" height="7" fill="#38bdf8"/>`;
+      } else if (k.includes('trident') || k.includes('삼지창')) {
+        inner = `<rect x="3" y="1" width="2" height="5" fill="#2dd4bf"/><rect x="7" y="1" width="2" height="5" fill="#5eead4"/><rect x="11" y="1" width="2" height="5" fill="#2dd4bf"/><rect x="3" y="5" width="10" height="2" fill="#0f766e"/><rect x="7" y="7" width="2" height="8" fill="#14b8a6"/>`;
+      } else if (k.includes('helmet') || k.includes('투구')) {
+        inner = `<rect x="3" y="3" width="10" height="3" fill="${tier[0]}"/><rect x="2" y="5" width="12" height="3" fill="${tier[1]}"/><rect x="2" y="8" width="3" height="5" fill="${tier[2]}"/><rect x="11" y="8" width="3" height="5" fill="${tier[2]}"/>`;
+      } else if (k.includes('chestplate') || k.includes('갑옷') || k.includes('흉갑')) {
+        inner = `<rect x="1" y="2" width="4" height="4" fill="${tier[0]}"/><rect x="11" y="2" width="4" height="4" fill="${tier[0]}"/><rect x="3" y="4" width="10" height="9" fill="${tier[1]}"/><rect x="5" y="5" width="6" height="7" fill="${tier[2]}"/>`;
+      } else if (k.includes('leggings') || k.includes('레깅스')) {
+        inner = `<rect x="3" y="2" width="10" height="3" fill="${tier[0]}"/><rect x="3" y="5" width="4" height="9" fill="${tier[1]}"/><rect x="9" y="5" width="4" height="9" fill="${tier[1]}"/>`;
+      } else if (k.includes('boots') || k.includes('부츠')) {
+        inner = `<rect x="2" y="5" width="4" height="7" fill="${tier[1]}"/><rect x="10" y="5" width="4" height="7" fill="${tier[1]}"/><rect x="1" y="10" width="5" height="3" fill="${tier[2]}"/><rect x="10" y="10" width="5" height="3" fill="${tier[2]}"/>`;
+      } else if (k.includes('stick') || k === '막대') {
+        inner = `<rect x="11" y="2" width="2" height="2" fill="#d9a066"/><rect x="9" y="4" width="2" height="2" fill="#a16207"/><rect x="7" y="6" width="2" height="2" fill="#854d0e"/><rect x="5" y="8" width="2" height="2" fill="#a16207"/><rect x="3" y="10" width="2" height="2" fill="#854d0e"/><rect x="2" y="12" width="2" height="2" fill="#451a03"/>`;
+      } else if (k.includes('wool') || k === '양털') {
+        inner = isoBlock('#ffffff', '#e2e8f0', '#cbd5e1', `<rect x="4" y="6" width="2" height="2" fill="#f1f5f9"/><rect x="10" y="8" width="2" height="2" fill="#e2e8f0"/>`);
+      } else if (k.includes('campfire') || k === '모닥불') {
+        inner = `<rect x="2" y="11" width="12" height="3" fill="#6b4226"/><rect x="3" y="10" width="10" height="2" fill="#8b5a2b"/><rect x="5" y="5" width="6" height="6" fill="#ea580c"/><rect x="6" y="3" width="4" height="6" fill="#f97316"/><rect x="7" y="5" width="2" height="4" fill="#fde047"/>`;
+      } else if (k.includes('torch') || k === '횃불' || k.includes('lantern') || k.includes('light')) {
+        inner = `<rect x="7" y="6" width="2" height="9" fill="#8b5a2b"/><rect x="6" y="3" width="4" height="3" fill="#fde047"/><rect x="7" y="1" width="2" height="2" fill="#f97316"/>`;
+      } else if (k.includes('bed') || k === '침대') {
+        inner = `<rect x="1" y="7" width="14" height="4" fill="#dc2626"/><rect x="1" y="5" width="4" height="3" fill="#f8fafc"/><rect x="1" y="11" width="2" height="3" fill="#78350f"/><rect x="13" y="11" width="2" height="3" fill="#78350f"/>`;
+      } else if (k.includes('door') || k === '문') {
+        inner = `<rect x="4" y="1" width="8" height="14" fill="#b4783c"/><rect x="5" y="2" width="6" height="5" fill="#78350f"/><rect x="6" y="3" width="4" height="3" fill="#93c5fd"/><rect x="10" y="8" width="1.5" height="2" fill="#facc15"/>`;
+      } else if (k.includes('boat') || k === '보트') {
+        inner = `<rect x="2" y="8" width="12" height="4" fill="#b4783c"/><rect x="4" y="12" width="8" height="2" fill="#78350f"/><rect x="5" y="5" width="2" height="4" fill="#deb887"/><rect x="9" y="5" width="2" height="4" fill="#deb887"/>`;
+      } else if (k.includes('minecart')) {
+        inner = `<rect x="2" y="5" width="12" height="7" fill="#64748b"/><rect x="3" y="4" width="10" height="2" fill="#334155"/><rect x="4" y="12" width="2" height="2" fill="#1e293b"/><rect x="10" y="12" width="2" height="2" fill="#1e293b"/>`;
+      } else if (k.includes('rail')) {
+        const rc = k.includes('powered') ? '#facc15' : '#94a3b8';
+        inner = `<rect x="2" y="3" width="12" height="2" fill="#8b5a2b"/><rect x="2" y="7" width="12" height="2" fill="#8b5a2b"/><rect x="2" y="11" width="12" height="2" fill="#8b5a2b"/><rect x="3" y="1" width="2" height="14" fill="${rc}"/><rect x="11" y="1" width="2" height="14" fill="${rc}"/>`;
+      } else if (k.includes('shield') || k === '방패') {
+        inner = `<rect x="3" y="1" width="10" height="14" fill="#cbd5e1"/><rect x="4" y="2" width="8" height="12" fill="#b4783c"/><rect x="6" y="5" width="4" height="4" fill="#94a3b8"/>`;
+      } else if (k.includes('bow') || k === '활') {
+        inner = `<rect x="6" y="1" width="3" height="2" fill="#8b5a2b"/><rect x="9" y="3" width="2" height="2" fill="#a16207"/><rect x="10" y="5" width="2" height="6" fill="#78350f"/><rect x="9" y="11" width="2" height="2" fill="#a16207"/><rect x="6" y="13" width="3" height="2" fill="#8b5a2b"/><rect x="5" y="2" width="1" height="12" fill="#e2e8f0"/>`;
+      } else if (k.includes('arrow') || k === '화살' || k.includes('rocket')) {
+        const tip = k.includes('rocket') ? '#ef4444' : '#cbd5e1';
+        inner = `<rect x="10" y="2" width="4" height="4" fill="${tip}"/><rect x="7" y="6" width="3" height="3" fill="#8b5a2b"/><rect x="5" y="8" width="3" height="3" fill="#a16207"/><rect x="2" y="10" width="4" height="4" fill="#f8fafc"/>`;
+      } else if (k.includes('bucket') || k === '양동이') {
+        const liq = k.includes('lava') ? '#f97316' : k.includes('milk') ? '#ffffff' : k.includes('water') ? '#3b82f6' : '#64748b';
+        inner = `<rect x="3" y="4" width="10" height="9" fill="#94a3b8"/><rect x="4" y="5" width="8" height="7" fill="#cbd5e1"/><rect x="4" y="4" width="8" height="3" fill="${liq}"/>`;
+      } else if (k.includes('flint_and_steel')) {
+        inner = `<rect x="3" y="5" width="5" height="7" fill="#334155"/><rect x="8" y="3" width="5" height="3" fill="#cbd5e1"/><rect x="11" y="5" width="2" height="5" fill="#94a3b8"/><rect x="8" y="9" width="4" height="2" fill="#cbd5e1"/>`;
+      } else if (k.includes('flint') || k === '부싯돌') {
+        inner = `<rect x="5" y="3" width="6" height="9" fill="#334155"/><rect x="6" y="2" width="4" height="3" fill="#64748b"/><rect x="4" y="7" width="8" height="5" fill="#1e293b"/>`;
+      } else if (k.includes('string') || k === '실') {
+        inner = `<rect x="4" y="4" width="8" height="8" fill="#e2e8f0"/><rect x="5" y="5" width="6" height="6" fill="#ffffff"/><rect x="6" y="7" width="4" height="2" fill="#cbd5e1"/>`;
+      } else if (k.includes('feather') || k === '깃털') {
+        inner = `<rect x="9" y="2" width="4" height="4" fill="#ffffff"/><rect x="6" y="5" width="5" height="4" fill="#e2e8f0"/><rect x="3" y="9" width="4" height="4" fill="#cbd5e1"/>`;
+      } else if (k.includes('gunpowder') || k === '화약') {
+        inner = `<rect x="4" y="6" width="8" height="6" fill="#475569"/><rect x="5" y="4" width="6" height="4" fill="#64748b"/><rect x="6" y="7" width="2" height="2" fill="#94a3b8"/>`;
+      } else if (k.includes('crafting') || k === '작업대') {
+        inner = isoBlock('#d9a066', '#9e6231', '#6b3e1a', `<line x1="3" y1="3" x2="13" y2="6" stroke="#451a03" stroke-width="0.6"/><line x1="13" y1="3" x2="3" y2="6" stroke="#451a03" stroke-width="0.6"/><rect x="3" y="8" width="2" height="4" fill="#334155"/><rect x="10" y="8" width="3" height="3" fill="#cbd5e1"/>`);
+      } else if (k.includes('furnace') || k.includes('smoker') || k.includes('blast') || k === '화로') {
+        const topc = k.includes('smoker') ? '#8b5a2b' : k.includes('blast') ? '#475569' : '#94a3b8';
+        inner = isoBlock(topc, '#64748b', '#475569', `<rect x="3" y="9" width="3" height="3" fill="#1e293b"/><rect x="3.5" y="10" width="2" height="1.5" fill="#f97316"/>`);
+      } else if (k.includes('chest') || k.includes('shulker') || k.includes('barrel') || k === '상자') {
+        const pal = k.includes('shulker') ? ['#c084fc', '#9333ea', '#6b21a8'] : k.includes('ender') ? ['#14b8a6', '#0f766e', '#042f2e'] : ['#d99b52', '#b4783c', '#78350f'];
+        inner = isoBlock(pal[0], pal[1], pal[2], `<rect x="4" y="7" width="1.5" height="2.5" fill="#e2e8f0"/>`);
+      } else if (k.includes('grass') || k === '잔디') {
+        inner = isoBlock('#4ade80', '#16a34a', '#15803d', `<polygon points="1,6.5 8,10 8,15 1,11.5" fill="#854d0e"/><polygon points="8,10 15,6.5 15,11.5 8,15" fill="#713f12"/>`);
+      } else if (k.includes('dirt') || k === '흙') {
+        inner = isoBlock('#a16207', '#854d0e', '#713f12');
+      } else if (k.includes('log') || k === '원목') {
+        inner = isoBlock('#d9a066', '#6b4226', '#4a2c18', `<polygon points="8,2.5 12,4.5 8,6.5 4,4.5" fill="#925e34"/>`);
+      } else if (k.includes('planks') || k === '목재' || k === '반블록') {
+        inner = isoBlock('#deb887', '#b4783c', '#854d0e');
+      } else if (k.includes('cobble') || k.includes('stone') || k.includes('deepslate') || k.includes('bedrock') || k.includes('gravel') || k === '조약돌' || k === '돌') {
+        const c = k.includes('deepslate') || k.includes('bedrock') ? ['#475569', '#334155', '#1e293b'] : ['#94a3b8', '#64748b', '#475569'];
+        inner = isoBlock(c[0], c[1], c[2], `<rect x="4" y="8" width="2" height="2" fill="#1e293b" fill-opacity="0.4"/>`);
+      } else if (k.includes('obsidian') || k.includes('crying') || k === '흑요석') {
+        inner = isoBlock('#4c1d95', '#2e1065', '#170936', `<rect x="4" y="8" width="1.5" height="2" fill="#7c3aed"/>`);
+      } else if (k.includes('command')) {
+        const pal = k.includes('chain') ? ['#4ade80', '#16a34a', '#14532d'] : k.includes('repeating') ? ['#c084fc', '#7e22ce', '#4c1d95'] : ['#fb923c', '#c26d43', '#7c2d12'];
+        inner = isoBlock(pal[0], pal[1], pal[2], `<rect x="4" y="8" width="2" height="2" fill="#22c55e"/><rect x="10" y="8" width="2" height="2" fill="#22c55e"/>`);
+      } else if (k.includes('tnt')) {
+        inner = isoBlock('#ef4444', '#dc2626', '#991b1b', `<polygon points="1,7 8,10.5 8,12.5 1,9" fill="#f8fafc"/><polygon points="8,10.5 15,7 15,9 8,12.5" fill="#e2e8f0"/>`);
+      } else if (k.includes('piston') || k.includes('observer') || k.includes('dispenser') || k.includes('dropper') || k.includes('hopper')) {
+        const topc = k.includes('sticky') ? '#4ade80' : '#deb887';
+        inner = isoBlock(topc, '#64748b', '#475569', `<rect x="3" y="8" width="3" height="3" fill="#1e293b"/>`);
+      } else if (k.includes('glass') || k === '유리') {
+        inner = isoBlock('#e0f2fe', '#bae6fd', '#7dd3fc');
+      } else if (k.includes('sand') || k === '모래') {
+        inner = isoBlock('#fef3c7', '#fde68a', '#fcd34d');
+      } else if (k.includes('diamond') || k === '다이아') {
+        inner = `<rect x="5" y="2" width="6" height="2" fill="#cffafe"/><rect x="3" y="4" width="10" height="7" fill="#22d3ee"/><rect x="5" y="11" width="6" height="2" fill="#0891b2"/><rect x="5" y="4" width="3" height="3" fill="#ffffff"/>`;
+      } else if (k.includes('emerald') || k === '에메랄드') {
+        inner = `<rect x="5" y="2" width="6" height="12" fill="#10b981"/><rect x="3" y="4" width="10" height="8" fill="#34d399"/><rect x="5" y="4" width="3" height="4" fill="#d1fae5"/>`;
+      } else if (k.includes('amethyst')) {
+        inner = `<rect x="5" y="2" width="6" height="12" fill="#9333ea"/><rect x="3" y="5" width="10" height="6" fill="#c084fc"/><rect x="5" y="4" width="3" height="3" fill="#f3e8ff"/>`;
+      } else if (k.includes('iron') || k === '철괴' || k === '철블록' || k === '철조각') {
+        inner = `<rect x="3" y="5" width="10" height="6" fill="#e2e8f0"/><rect x="4" y="4" width="8" height="2" fill="#ffffff"/><rect x="4" y="10" width="8" height="2" fill="#64748b"/>`;
+      } else if (k.includes('gold') || k === '금괴' || k === '금블록' || k === '금조각') {
+        inner = `<rect x="3" y="5" width="10" height="6" fill="#facc15"/><rect x="4" y="4" width="8" height="2" fill="#fef9c3"/><rect x="4" y="10" width="8" height="2" fill="#b45309"/>`;
+      } else if (k.includes('copper')) {
+        inner = `<rect x="3" y="5" width="10" height="6" fill="#d97745"/><rect x="4" y="4" width="8" height="2" fill="#fdba74"/><rect x="4" y="10" width="8" height="2" fill="#9a3412"/>`;
+      } else if (k.includes('netherite') || k === '네더라이트') {
+        inner = `<rect x="3" y="5" width="10" height="6" fill="#57534e"/><rect x="4" y="4" width="8" height="2" fill="#a8a29e"/><rect x="4" y="10" width="8" height="2" fill="#1c1917"/>`;
+      } else if (k.includes('leather') || k === '가죽') {
+        inner = `<rect x="3" y="4" width="10" height="8" fill="#a16207"/><rect x="5" y="5" width="6" height="6" fill="#ca8a04"/>`;
+      } else if (k.includes('coal') || k.includes('charcoal') || k === '석탄') {
+        inner = `<rect x="4" y="4" width="8" height="8" fill="#1e293b"/><rect x="5" y="5" width="3" height="3" fill="#475569"/>`;
+      } else if (k.includes('redstone') || k === '레드스톤' || k.includes('repeater') || k.includes('comparator')) {
+        inner = `<rect x="4" y="5" width="8" height="7" fill="#ef4444"/><rect x="5" y="4" width="5" height="2" fill="#fca5a5"/><rect x="6" y="7" width="4" height="4" fill="#991b1b"/>`;
+      } else if (k.includes('lapis') || k === '청금석') {
+        inner = `<rect x="4" y="4" width="8" height="8" fill="#2563eb"/><rect x="5" y="5" width="3" height="3" fill="#93c5fd"/>`;
+      } else if (k.includes('quartz') || k === '석영' || k.includes('bone') || k === '뼈') {
+        inner = `<rect x="4" y="4" width="8" height="8" fill="#f8fafc"/><rect x="5" y="5" width="3" height="3" fill="#cbd5e1"/>`;
+      } else if (k.includes('barrier') || k.includes('deny')) {
+        inner = `<circle cx="8" cy="8" r="6" fill="none" stroke="#ef4444" stroke-width="2"/><line x1="4" y1="4" x2="12" y2="12" stroke="#ef4444" stroke-width="2"/>`;
+      } else if (k.includes('ender') || k === '엔더진주' || k === '엔더의눈') {
+        inner = `<rect x="4" y="4" width="8" height="8" fill="#0f766e"/><rect x="5" y="5" width="6" height="6" fill="#2dd4bf"/><rect x="7" y="6" width="2" height="4" fill="#042f2e"/>`;
+      } else if (k.includes('blaze') || k === '블레이즈') {
+        inner = `<rect x="10" y="2" width="3" height="4" fill="#fde047"/><rect x="7" y="6" width="3" height="4" fill="#f59e0b"/><rect x="4" y="10" width="3" height="4" fill="#ea580c"/>`;
+      } else if (k.includes('breeze') || k === '브리즈막대') {
+        inner = `<rect x="10" y="2" width="3" height="4" fill="#a5f3fc"/><rect x="7" y="6" width="3" height="4" fill="#38bdf8"/><rect x="4" y="10" width="3" height="4" fill="#818cf8"/>`;
+      } else if (k.includes('heavy_core') || k === '무거운코어') {
+        inner = isoBlock('#64748b', '#475569', '#1e293b', `<rect x="6" y="4" width="4" height="3" fill="#94a3b8"/>`);
+      } else if (k.includes('template') || k === '강화형판') {
+        inner = `<rect x="3" y="2" width="10" height="12" fill="#4c1d95"/><rect x="5" y="4" width="6" height="8" fill="#7c3aed"/><rect x="6" y="5" width="4" height="3" fill="#c084fc"/>`;
+      } else if (k.includes('shulker') || k === '셜커껍질') {
+        inner = `<rect x="3" y="5" width="10" height="7" fill="#a855f7"/><rect x="5" y="3" width="6" height="3" fill="#d8b4fe"/>`;
+      } else if (k.includes('apple') || k.includes('사과')) {
+        const c = k.includes('gold') || k.includes('황금') ? '#facc15' : '#ef4444';
+        inner = `<rect x="7" y="2" width="2" height="2" fill="#8b5a2b"/><rect x="4" y="4" width="8" height="8" fill="${c}"/><rect x="5" y="5" width="2" height="2" fill="#ffffff"/>`;
+      } else if (k.includes('carrot') || k === '당근') {
+        const c = k.includes('gold') ? '#facc15' : '#f97316';
+        inner = `<rect x="10" y="2" width="3" height="3" fill="#22c55e"/><rect x="7" y="5" width="4" height="4" fill="${c}"/><rect x="4" y="8" width="4" height="4" fill="${c}"/><rect x="2" y="11" width="3" height="3" fill="${c}"/>`;
+      } else if (k.includes('bread') || k === '빵' || k === '밀' || k.includes('wheat') || k.includes('beef') || k.includes('cake')) {
+        inner = `<rect x="2" y="5" width="12" height="6" fill="#d97706"/><rect x="4" y="4" width="8" height="3" fill="#f59e0b"/><rect x="5" y="6" width="6" height="2" fill="#fde68a"/>`;
+      } else if (k.includes('book') || k === '책' || k.includes('map') || k.includes('compass') || k.includes('clock')) {
+        inner = `<rect x="3" y="3" width="10" height="10" fill="#7c2d12"/><rect x="5" y="4" width="7" height="8" fill="#f8fafc"/>`;
+      } else if (k.includes('enchant') || k === '마법') {
+        inner = `<rect x="2" y="6" width="12" height="7" fill="#1e1b4b"/><rect x="2" y="5" width="12" height="2" fill="#dc2626"/><rect x="5" y="2" width="6" height="3" fill="#fef08a"/>`;
+      } else if (k.includes('anvil') || k === '모루') {
+        inner = `<rect x="2" y="3" width="12" height="3" fill="#475569"/><rect x="5" y="6" width="6" height="4" fill="#334155"/><rect x="3" y="10" width="10" height="3" fill="#1e293b"/>`;
+      } else if (k.includes('brewing')) {
+        inner = `<rect x="7" y="2" width="2" height="10" fill="#facc15"/><rect x="3" y="10" width="10" height="3" fill="#64748b"/>`;
+      } else if (k.includes('totem') || k === '토템') {
+        inner = `<rect x="5" y="3" width="6" height="10" fill="#facc15"/><rect x="2" y="6" width="12" height="3" fill="#eab308"/><rect x="6" y="5" width="1" height="2" fill="#10b981"/><rect x="9" y="5" width="1" height="2" fill="#10b981"/>`;
+      } else if (k.includes('beacon') || k.includes('nether_star') || k.includes('conduit') || k === '네더의별') {
+        inner = isoBlock('#bae6fd', '#38bdf8', '#0284c7', `<rect x="6" y="6" width="4" height="4" fill="#ffffff"/>`);
+      } else if (k.includes('elytra')) {
+        inner = `<rect x="3" y="3" width="4" height="9" fill="#94a3b8"/><rect x="9" y="3" width="4" height="9" fill="#94a3b8"/><rect x="6" y="3" width="4" height="3" fill="#64748b"/>`;
+      } else if (k.includes('bottle')) {
+        inner = `<rect x="6" y="2" width="4" height="3" fill="#cbd5e1"/><rect x="4" y="5" width="8" height="8" fill="#84cc16"/>`;
+      } else if (k.includes('egg')) {
+        inner = `<rect x="5" y="2" width="6" height="12" fill="#22c55e"/><rect x="4" y="5" width="8" height="7" fill="#16a34a"/><rect x="6" y="6" width="2" height="2" fill="#0f172a"/><rect x="9" y="6" width="2" height="2" fill="#0f172a"/>`;
+      } else {
+        inner = isoBlock('#a855f7', '#7e22ce', '#581c87');
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" class="shrink-0 drop-shadow">${inner}</svg>`;
+    }
+
+    // =========================================================================
+    // 3. ALL MINECRAFT COMMANDS (130+ Commands for PC & PE)
     // =========================================================================
     const COMMANDS = [
-      { name: '/gamemode', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어의 게임 모드를 변경합니다.', syntaxJE: '/gamemode <survival|creative|adventure|spectator> [대상]', syntaxBE: '/gamemode <survival|creative|adventure|spectator|0|1|2|6> [대상]', exampleJE: '/gamemode creative @s', exampleBE: '/gamemode creative @s', diffNote: 'PE는 0=서바이벌, 1=크리에이티브, 2=모험, 6=관전 숫자 축약도 지원합니다.' },
-      { name: '/tp', aliases: ['/teleport'], category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어나 엔티티를 지정한 좌표나 다른 플레이어에게 순간이동시킵니다.', syntaxJE: '/tp [대상] <x> <y> <z>', syntaxBE: '/tp [대상] <x> <y> <z>', exampleJE: '/tp @s 0 64 0', exampleBE: '/tp @s ~ ~10 ~', diffNote: '' },
-      { name: '/give', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어에게 아이템을 지정한 개수만큼 지급합니다.', syntaxJE: '/give <대상> <아이템>[컴포넌트] [개수]', syntaxBE: '/give <대상> <아이템> [개수] [데이터값]', exampleJE: '/give @s minecraft:diamond_sword[enchantments={sharpness:5}] 1', exampleBE: '/give @s diamond_sword 1', diffNote: 'PC는 [] 컴포넌트, PE는 개수 뒤에 데이터값을 넣습니다.' },
-      { name: '/clear', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '인벤토리에서 특정 아이템 또는 전체 아이템을 삭제합니다.', syntaxJE: '/clear [대상] [아이템] [최대개수]', syntaxBE: '/clear [대상] [아이템] [데이터값] [최대개수]', exampleJE: '/clear @s minecraft:dirt 64', exampleBE: '/clear @s dirt 0 64', diffNote: '' },
-      { name: '/kill', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '지정한 대상(플레이어, 몹, 떨어진 아이템 등)을 즉시 제거합니다.', syntaxJE: '/kill [대상]', syntaxBE: '/kill [대상]', exampleJE: '/kill @e[type=!player]', exampleBE: '/kill @e[type=!player]', diffNote: '' },
-      { name: '/effect', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '상태 효과(신속, 힘, 야간 투시 등)를 주거나 제거합니다.', syntaxJE: '/effect give|clear <대상> [효과] [초|infinite] [증폭] [입자숨김]', syntaxBE: '/effect <대상> <효과|clear> [초|infinite] [증폭] [입자숨김]', exampleJE: '/effect give @s minecraft:night_vision infinite 0 true', exampleBE: '/effect @s night_vision infinite 0 true', diffNote: 'PC는 give/clear 먼저, PE는 대상을 먼저 입력합니다.' },
-      { name: '/enchant', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '손에 들고 있는 아이템에 마법을 부여합니다.', syntaxJE: '/enchant <대상> <마법부여> [레벨]', syntaxBE: '/enchant <대상> <마법부여> [레벨]', exampleJE: '/enchant @s minecraft:sharpness 5', exampleBE: '/enchant @s sharpness 5', diffNote: '' },
-      { name: '/xp', aliases: ['/experience'], category: '플레이어', editions: ['JE', 'BE'], summary: '경험치 포인트나 레벨을 추가하거나 설정합니다.', syntaxJE: '/xp add|set|query <대상> <수치> [levels|points]', syntaxBE: '/xp <수치>[L] [대상]', exampleJE: '/xp add @s 10 levels', exampleBE: '/xp 10L @s', diffNote: 'PE는 숫자 뒤에 L을 붙이면 레벨입니다.' },
-      { name: '/spawnpoint', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어의 개인 리스폰 지점을 설정합니다.', syntaxJE: '/spawnpoint [대상] [x y z]', syntaxBE: '/spawnpoint [대상] [x y z]', exampleJE: '/spawnpoint @a ~ ~ ~', exampleBE: '/spawnpoint @a ~ ~ ~', diffNote: '' },
-      { name: '/clearspawnpoint', aliases: [], category: '플레이어', editions: ['BE'], summary: '개인 스폰 지점을 초기화합니다.', syntaxBE: '/clearspawnpoint [대상]', exampleBE: '/clearspawnpoint @a', diffNote: 'PE 전용입니다.' },
-      { name: '/ability', aliases: [], category: '플레이어', editions: ['BE'], summary: '비행(mayfly), 월드빌더 등 특수 능력을 켜거나 끕니다.', syntaxBE: '/ability <대상> <mayfly|mute|worldbuilder> <true|false>', exampleBE: '/ability @s mayfly true', diffNote: 'PE(Education 기능 활성화 시) 전용입니다.' },
-      { name: '/spectate', aliases: [], category: '플레이어', editions: ['JE'], summary: '관전 모드 플레이어가 다른 대상의 시점으로 보게 합니다.', syntaxJE: '/spectate [대상] [플레이어]', exampleJE: '/spectate @e[type=creeper,limit=1] @s', diffNote: 'PC 전용입니다.' },
-      { name: '/recipe', aliases: [], category: '플레이어', editions: ['JE', 'BE'], summary: '제작법 책의 조합법을 해금하거나 잠급니다.', syntaxJE: '/recipe give|take <대상> <조합법|*>', syntaxBE: '/recipe give|take <대상> <조합법|*>', exampleJE: '/recipe give @s *', exampleBE: '/recipe give @s *', diffNote: '' },
-      { name: '/advancement', aliases: [], category: '플레이어', editions: ['JE'], summary: '발전 과제를 승인하거나 취소합니다.', syntaxJE: '/advancement grant|revoke <대상> everything', exampleJE: '/advancement grant @s everything', diffNote: 'PC 전용입니다.' },
-      { name: '/seed', aliases: [], category: '플레이어', editions: ['JE'], summary: '현재 월드의 시드 번호를 확인합니다.', syntaxJE: '/seed', exampleJE: '/seed', diffNote: 'PC 전용(PE는 설정창에서 확인).' },
-      { name: '/time', aliases: [], category: '세계·환경', editions: ['JE', 'BE'], summary: '월드의 시간을 설정하거나 더합니다.', syntaxJE: '/time set|add|query <day|noon|night|midnight|틱>', syntaxBE: '/time set|add|query <day|noon|night|midnight|틱>', exampleJE: '/time set day', exampleBE: '/time set day', diffNote: '' },
-      { name: '/alwaysday', aliases: ['/daylock'], category: '세계·환경', editions: ['BE'], summary: '낮과 밤 주기를 고정합니다.', syntaxBE: '/alwaysday [true|false]', exampleBE: '/alwaysday true', diffNote: 'PE 전용(PC는 gamerule 사용).' },
-      { name: '/weather', aliases: [], category: '세계·환경', editions: ['JE', 'BE'], summary: '날씨를 맑음, 비, 뇌우로 바꿉니다.', syntaxJE: '/weather <clear|rain|thunder> [초]', syntaxBE: '/weather <clear|rain|thunder|query> [초]', exampleJE: '/weather clear', exampleBE: '/weather clear', diffNote: '' },
-      { name: '/difficulty', aliases: [], category: '세계·환경', editions: ['JE', 'BE'], summary: '난이도(평화로움~어려움)를 변경합니다.', syntaxJE: '/difficulty [peaceful|easy|normal|hard]', syntaxBE: '/difficulty <peaceful|easy|normal|hard>', exampleJE: '/difficulty peaceful', exampleBE: '/difficulty peaceful', diffNote: '' },
-      { name: '/gamerule', aliases: [], category: '세계·환경', editions: ['JE', 'BE'], summary: '인벤세이브 등 월드 규칙을 설정합니다.', syntaxJE: '/gamerule <규칙> [값]', syntaxBE: '/gamerule <규칙> [값]', exampleJE: '/gamerule keepInventory true', exampleBE: '/gamerule keepinventory true', diffNote: 'PC 최신은 snake_case, PE는 소문자.' },
-      { name: '/setworldspawn', aliases: [], category: '세계·환경', editions: ['JE', 'BE'], summary: '월드의 기본 스폰 지점을 설정합니다.', syntaxJE: '/setworldspawn [x y z]', syntaxBE: '/setworldspawn [x y z]', exampleJE: '/setworldspawn ~ ~ ~', exampleBE: '/setworldspawn ~ ~ ~', diffNote: '' },
-      { name: '/locate', aliases: [], category: '세계·환경', editions: ['JE', 'BE'], summary: '가장 가까운 구조물이나 바이옴 좌표를 찾습니다.', syntaxJE: '/locate structure|biome|poi <ID>', syntaxBE: '/locate structure|biome <ID>', exampleJE: '/locate structure minecraft:village_plains', exampleBE: '/locate structure village', diffNote: 'PC와 PE의 구조물 ID 이름이 다릅니다.' },
-      { name: '/worldborder', aliases: [], category: '세계·환경', editions: ['JE'], summary: '월드 경계 크기를 설정합니다.', syntaxJE: '/worldborder set <크기>', exampleJE: '/worldborder set 500', diffNote: 'PC 전용입니다.' },
-      { name: '/forceload', aliases: [], category: '세계·환경', editions: ['JE'], summary: '지정 청크를 항상 로드 상태로 유지합니다.', syntaxJE: '/forceload add <x1 z1>', exampleJE: '/forceload add ~ ~', diffNote: 'PC 전용(PE는 /tickingarea).' },
-      { name: '/tickingarea', aliases: [], category: '세계·환경', editions: ['BE'], summary: '항상 작동하는 상시 로드 구역을 지정합니다.', syntaxBE: '/tickingarea add <from> <to> <이름>', exampleBE: '/tickingarea add ~-10 ~-10 ~-10 ~10 ~10 ~10 spawn', diffNote: 'PE 전용(PC는 /forceload).' },
-      { name: '/fillbiome', aliases: [], category: '세계·환경', editions: ['JE'], summary: '선택 구역의 바이옴만 변경합니다.', syntaxJE: '/fillbiome <시작> <끝> <바이옴>', exampleJE: '/fillbiome ~-10 ~-10 ~-10 ~10 ~10 ~10 minecraft:cherry_grove', diffNote: 'PC 전용입니다.' },
-      { name: '/mobevent', aliases: [], category: '세계·환경', editions: ['BE'], summary: '습격/떠돌이 상인 이벤트를 켜고 끕니다.', syntaxBE: '/mobevent <이벤트> <true|false>', exampleBE: '/mobevent minecraft:pillager_patrols_event false', diffNote: 'PE 전용입니다.' },
-      { name: '/setblock', aliases: [], category: '블록·건축', editions: ['JE', 'BE'], summary: '지정 좌표에 블록 1개를 설치합니다.', syntaxJE: '/setblock <x y z> <블록> [모드]', syntaxBE: '/setblock <x y z> <블록> [모드]', exampleJE: '/setblock ~ ~-1 ~ minecraft:diamond_block', exampleBE: '/setblock ~ ~-1 ~ diamond_block', diffNote: '' },
-      { name: '/fill', aliases: [], category: '블록·건축', editions: ['JE', 'BE'], summary: '직육면체 구역을 지정 블록으로 한 번에 채웁니다.', syntaxJE: '/fill <x1 y1 z1> <x2 y2 z2> <블록> [모드]', syntaxBE: '/fill <x1 y1 z1> <x2 y2 z2> <블록> [모드]', exampleJE: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 minecraft:stone', exampleBE: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 stone', diffNote: '최대 32,768블록까지 한 번에 채울 수 있습니다.' },
-      { name: '/clone', aliases: [], category: '블록·건축', editions: ['JE', 'BE'], summary: '지정 구역의 건축물을 다른 좌표로 복사합니다.', syntaxJE: '/clone <시작> <끝> <목적지> [masked|replace]', syntaxBE: '/clone <시작> <끝> <목적지> [masked|replace]', exampleJE: '/clone 0 64 0 10 74 10 50 64 50 masked', exampleBE: '/clone 0 64 0 10 74 10 50 64 50 masked', diffNote: '' },
-      { name: '/place', aliases: [], category: '블록·건축', editions: ['JE', 'BE'], summary: '자연 구조물이나 지형을 즉시 생성합니다.', syntaxJE: '/place structure <ID> [좌표]', syntaxBE: '/place structure <ID> [좌표]', exampleJE: '/place structure minecraft:village_plains ~ ~ ~', exampleBE: '/place structure minecraft:igloo ~ ~ ~', diffNote: '' },
-      { name: '/structure', aliases: [], category: '블록·건축', editions: ['BE'], summary: '명령어로 건축물을 저장하거나 불러옵니다.', syntaxBE: '/structure save|load <이름> <좌표>', exampleBE: '/structure load my_house ~ ~ ~', diffNote: 'PE 전용입니다.' },
-      { name: '/summon', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '지정 좌표에 몹이나 번개 등 엔티티를 소환합니다.', syntaxJE: '/summon <엔티티> [x y z] [NBT]', syntaxBE: '/summon <엔티티> [x y z] [회전] [이벤트]', exampleJE: '/summon minecraft:lightning_bolt ~ ~ ~', exampleBE: '/summon lightning_bolt ~ ~ ~', diffNote: '' },
-      { name: '/damage', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '지정 대상에게 피해를 입힙니다.', syntaxJE: '/damage <대상> <피해량> [유형]', syntaxBE: '/damage <대상> <피해량> [원인]', exampleJE: '/damage @p 5 minecraft:magic', exampleBE: '/damage @p 5 magic', diffNote: '' },
-      { name: '/ride', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '한 개체를 다른 개체에 태우거나 내립니다.', syntaxJE: '/ride <탑승자> mount|dismount [탈것]', syntaxBE: '/ride <탑승자> start_riding|stop_riding [탈것]', exampleJE: '/ride @s mount @e[type=pig,limit=1,sort=nearest]', exampleBE: '/ride @s start_riding @e[type=pig,c=1]', diffNote: 'PC는 mount, PE는 start_riding을 씁니다.' },
-      { name: '/spreadplayers', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '플레이어들을 지정 반경 안에 무작위로 흩어놓습니다.', syntaxJE: '/spreadplayers <x> <z> <거리> <범위> <팀유지> <대상>', syntaxBE: '/spreadplayers <x> <z> <거리> <범위> <대상>', exampleJE: '/spreadplayers 0 0 10 100 false @a', exampleBE: '/spreadplayers 0 0 10 100 @a', diffNote: '' },
-      { name: '/particle', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '지정 위치에 파티클(입자) 효과를 생성합니다.', syntaxJE: '/particle <파티클> <x y z> [dx dy dz] [속도] [개수]', syntaxBE: '/particle <파티클> <x y z>', exampleJE: '/particle minecraft:heart ~ ~2 ~ 0.5 0.5 0.5 0 10', exampleBE: '/particle minecraft:heart_particle ~ ~2 ~', diffNote: '파티클 ID가 서로 다릅니다.' },
-      { name: '/playsound', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '게임 내 효과음이나 소리를 재생합니다.', syntaxJE: '/playsound <소리> <소스> <대상>', syntaxBE: '/playsound <소리> [대상]', exampleJE: '/playsound minecraft:entity.player.levelup master @a', exampleBE: '/playsound random.levelup @a', diffNote: '' },
-      { name: '/stopsound', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '재생 중인 소리를 멈춥니다.', syntaxJE: '/stopsound <대상> [소스] [소리]', syntaxBE: '/stopsound <대상> [소리]', exampleJE: '/stopsound @a', exampleBE: '/stopsound @a', diffNote: '' },
-      { name: '/attribute', aliases: [], category: '개체·몹', editions: ['JE'], summary: '체력, 속도, 크기(scale) 등 엔티티 능력치를 바꿉니다.', syntaxJE: '/attribute <대상> <속성> base set <값>', exampleJE: '/attribute @s minecraft:scale base set 2', diffNote: 'PC 전용입니다.' },
-      { name: '/data', aliases: [], category: '개체·몹', editions: ['JE'], summary: '엔티티·블록의 NBT 데이터를 읽거나 수정합니다.', syntaxJE: '/data get|merge|modify <대상> ...', exampleJE: '/data get entity @s SelectedItem', diffNote: 'PC 전용입니다.' },
-      { name: '/item', aliases: [], category: '개체·몹', editions: ['JE'], summary: '특정 인벤토리 슬롯 아이템을 교체합니다.', syntaxJE: '/item replace entity <대상> <슬롯> with <아이템>', exampleJE: '/item replace entity @s armor.head with minecraft:carved_pumpkin', diffNote: 'PC 전용(PE는 /replaceitem).' },
-      { name: '/replaceitem', aliases: [], category: '개체·몹', editions: ['BE'], summary: '특정 슬롯에 아이템을 강제로 넣습니다.', syntaxBE: '/replaceitem entity <대상> <슬롯> <번호> <아이템>', exampleBE: '/replaceitem entity @s slot.armor.head 0 carved_pumpkin', diffNote: 'PE 전용(PC는 /item).' },
-      { name: '/loot', aliases: [], category: '개체·몹', editions: ['JE', 'BE'], summary: '전리품 테이블에서 아이템을 생성합니다.', syntaxJE: '/loot give <대상> loot <테이블>', syntaxBE: '/loot give <대상> loot <테이블>', exampleJE: '/loot give @s loot minecraft:chests/end_city_treasure', exampleBE: '/loot give @s loot "chests/end_city_treasure"', diffNote: '' },
-      { name: '/playanimation', aliases: [], category: '개체·몹', editions: ['BE'], summary: '엔티티에게 특정 애니메이션을 재생합니다.', syntaxBE: '/playanimation <대상> <애니메이션>', exampleBE: '/playanimation @s animation.player.sleeping', diffNote: 'PE 전용입니다.' },
-      { name: '/event', aliases: [], category: '개체·몹', editions: ['BE'], summary: '엔티티 행동 팩 이벤트를 발생시킵니다.', syntaxBE: '/event entity <대상> <이벤트>', exampleBE: '/event entity @e[type=creeper] minecraft:start_exploding', diffNote: 'PE 전용입니다.' },
-      { name: '/execute', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '실행 주체, 위치, 조건(if/unless)을 바꿔 명령어를 실행합니다.', syntaxJE: '/execute as|at|if ... run <명령어>', syntaxBE: '/execute as|at|if ... run <명령어>', exampleJE: '/execute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s speed 2 1', exampleBE: '/execute as @a at @s if block ~ ~-1 ~ gold_block run effect @s speed 2 1', diffNote: '' },
-      { name: '/scoreboard', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '점수판 목표와 점수를 관리합니다.', syntaxJE: '/scoreboard objectives|players ...', syntaxBE: '/scoreboard objectives|players ...', exampleJE: '/scoreboard objectives add money dummy "돈"', exampleBE: '/scoreboard objectives add money dummy "돈"', diffNote: '' },
-      { name: '/tag', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '엔티티에 식별 태그를 붙이거나 뗍니다.', syntaxJE: '/tag <대상> add|remove|list <태그>', syntaxBE: '/tag <대상> add|remove|list <태그>', exampleJE: '/tag @s add vip', exampleBE: '/tag @s add vip', diffNote: '' },
-      { name: '/function', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '데이터 팩/행동 팩의 .mcfunction 파일을 실행합니다.', syntaxJE: '/function <네임스페이스:경로>', syntaxBE: '/function <경로>', exampleJE: '/function mypack:start_game', exampleBE: '/function start_game', diffNote: '' },
-      { name: '/schedule', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '함수 실행을 예약합니다(PC: 시간 / PE: 영역 로드).', syntaxJE: '/schedule function <함수> <시간>', syntaxBE: '/schedule on_area_loaded add tickingarea <이름> <함수>', exampleJE: '/schedule function mypack:tick 5s', exampleBE: '/schedule on_area_loaded add tickingarea spawn my_func', diffNote: '작동 방식이 서로 다릅니다.' },
-      { name: '/title', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '화면 중앙, 부제목, 액션바에 글자를 띄웁니다.', syntaxJE: '/title <대상> title|subtitle|actionbar <JSON>', syntaxBE: '/title <대상> title|subtitle|actionbar <텍스트>', exampleJE: '/title @a title {"text":"게임 시작!","color":"gold"}', exampleBE: '/title @a title §6게임 시작!', diffNote: 'PE에서 JSON 쓰려면 /titleraw 사용.' },
-      { name: '/titleraw', aliases: [], category: '고급·로직', editions: ['BE'], summary: '화면 타이틀에 점수판 등이 포함된 rawtext JSON을 띄웁니다.', syntaxBE: '/titleraw <대상> actionbar <rawtext>', exampleBE: '/titleraw @a actionbar {"rawtext":[{"text":"점수: "},{"score":{"name":"*","objective":"money"}}]}', diffNote: 'PE 전용입니다.' },
-      { name: '/tellraw', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '서식이 들어간 JSON 채팅 메시지를 보냅니다.', syntaxJE: '/tellraw <대상> <JSON>', syntaxBE: '/tellraw <대상> <rawtext JSON>', exampleJE: '/tellraw @a {"text":"[공지] 반갑습니다!","color":"aqua"}', exampleBE: '/tellraw @a {"rawtext":[{"text":"§b[공지] 반갑습니다!"}]}', diffNote: '' },
-      { name: '/team', aliases: [], category: '고급·로직', editions: ['JE'], summary: '팀 색상, 아군 공격 금지 등을 설정합니다.', syntaxJE: '/team add|join|modify ...', exampleJE: '/team add red "레드팀"', diffNote: 'PC 전용입니다.' },
-      { name: '/bossbar', aliases: [], category: '고급·로직', editions: ['JE'], summary: '화면 상단에 커스텀 보스 체력 바를 만듭니다.', syntaxJE: '/bossbar add|set|remove ...', exampleJE: '/bossbar add boss1 "보스"', diffNote: 'PC 전용입니다.' },
-      { name: '/trigger', aliases: [], category: '고급·로직', editions: ['JE'], summary: 'OP 없는 플레이어도 허용된 스코어보드를 조작하게 합니다.', syntaxJE: '/trigger <목표> [set <값>]', exampleJE: '/trigger home set 1', diffNote: 'PC 전용입니다.' },
-      { name: '/return', aliases: [], category: '고급·로직', editions: ['JE'], summary: '함수에서 반환값을 넘깁니다.', syntaxJE: '/return <값>', exampleJE: '/return 1', diffNote: 'PC 전용입니다.' },
-      { name: '/random', aliases: [], category: '고급·로직', editions: ['JE'], summary: '지정 범위에서 무작위 난수를 뽑습니다.', syntaxJE: '/random roll <최소..최대>', exampleJE: '/random roll 1..6', diffNote: 'PC 전용(PE는 scoreboard players random).' },
-      { name: '/reload', aliases: [], category: '고급·로직', editions: ['JE', 'BE'], summary: '데이터 팩/행동 팩 함수를 다시 불러옵니다.', syntaxJE: '/reload', syntaxBE: '/reload', exampleJE: '/reload', exampleBE: '/reload', diffNote: '' },
-      { name: '/scriptevent', aliases: [], category: '고급·로직', editions: ['BE'], summary: 'Script API(JS)로 커스텀 이벤트를 보냅니다.', syntaxBE: '/scriptevent <ID> <메시지>', exampleBE: '/scriptevent mypack:heal 10', diffNote: 'PE 전용입니다.' },
-      { name: '/dialogue', aliases: [], category: '고급·로직', editions: ['BE'], summary: 'NPC 대화창을 엽니다.', syntaxBE: '/dialogue open <npc> <플레이어>', exampleBE: '/dialogue open @e[type=npc,c=1] @s', diffNote: 'PE 전용입니다.' },
-      { name: '/tick', aliases: [], category: '고급·로직', editions: ['JE'], summary: '게임 틱 속도를 멈추거나 가속합니다.', syntaxJE: '/tick freeze|unfreeze|rate', exampleJE: '/tick freeze', diffNote: 'PC 전용입니다.' },
-      { name: '/camera', aliases: [], category: 'PE 전용 연출', editions: ['BE'], summary: '카메라 시점, 위치, 페이드 효과를 제어합니다.', syntaxBE: '/camera <대상> set|fade|clear ...', exampleBE: '/camera @s fade time 1 1 1 color 0 0 0', diffNote: 'PE 전용 연출 명령어입니다.' },
-      { name: '/camerashake', aliases: [], category: 'PE 전용 연출', editions: ['BE'], summary: '지진/폭발처럼 화면을 흔듭니다.', syntaxBE: '/camerashake add|stop <대상> [강도] [초]', exampleBE: '/camerashake add @a 0.5 2 rotational', diffNote: 'PE 전용입니다.' },
-      { name: '/fog', aliases: [], category: 'PE 전용 연출', editions: ['BE'], summary: '안개(Fog) 효과를 적용하거나 제거합니다.', syntaxBE: '/fog <대상> push|pop <안개ID> <이름>', exampleBE: '/fog @a push minecraft:fog_crimson_forest my_fog', diffNote: 'PE 전용입니다.' },
-      { name: '/hud', aliases: [], category: 'PE 전용 연출', editions: ['BE'], summary: '체력바, 핫바 등 화면 UI를 숨깁니다.', syntaxBE: '/hud <대상> hide|reset [요소]', exampleBE: '/hud @a hide hotbar', diffNote: 'PE 전용입니다.' },
-      { name: '/music', aliases: [], category: 'PE 전용 연출', editions: ['BE'], summary: '배경 음악(BGM)을 재생하거나 정지합니다.', syntaxBE: '/music play|stop <트랙>', exampleBE: '/music play record.otherside 1 0 loop', diffNote: 'PE 전용입니다.' },
-      { name: '/inputpermission', aliases: [], category: 'PE 전용 연출', editions: ['BE'], summary: '플레이어의 이동/카메라 입력을 잠급니다.', syntaxBE: '/inputpermission set <대상> <movement|camera> <enabled|disabled>', exampleBE: '/inputpermission set @s movement disabled', diffNote: 'PE 전용입니다.' },
-      { name: '/op', aliases: [], category: '서버·관리', editions: ['JE', 'BE'], summary: '관리자(OP) 권한을 부여합니다.', syntaxJE: '/op <플레이어>', syntaxBE: '/op <플레이어>', exampleJE: '/op Steve', exampleBE: '/op Steve', diffNote: '' },
-      { name: '/deop', aliases: [], category: '서버·관리', editions: ['JE', 'BE'], summary: '관리자(OP) 권한을 회수합니다.', syntaxJE: '/deop <플레이어>', syntaxBE: '/deop <플레이어>', exampleJE: '/deop Steve', exampleBE: '/deop Steve', diffNote: '' },
-      { name: '/kick', aliases: [], category: '서버·관리', editions: ['JE', 'BE'], summary: '플레이어를 서버에서 추방합니다.', syntaxJE: '/kick <대상> [사유]', syntaxBE: '/kick <대상> [사유]', exampleJE: '/kick Steve 규칙 위반', exampleBE: '/kick Steve 규칙 위반', diffNote: '' },
-      { name: '/ban', aliases: ['/ban-ip', '/banlist', '/pardon'], category: '서버·관리', editions: ['JE'], summary: '플레이어/IP를 영구 차단하거나 해제(/pardon)합니다.', syntaxJE: '/ban <대상> [사유]', exampleJE: '/ban Steve', diffNote: 'PC 서버 전용입니다.' },
-      { name: '/whitelist', aliases: ['/allowlist'], category: '서버·관리', editions: ['JE', 'BE'], summary: '허용된 플레이어 목록을 관리합니다.', syntaxJE: '/whitelist add|remove <플레이어>', syntaxBE: '/allowlist add|remove <플레이어>', exampleJE: '/whitelist add Steve', exampleBE: '/allowlist add Steve', diffNote: 'PC는 /whitelist, PE 전용 서버는 /allowlist.' },
-      { name: '/msg', aliases: ['/tell', '/w'], category: '서버·관리', editions: ['JE', 'BE'], summary: '특정 플레이어에게 귓속말을 보냅니다.', syntaxJE: '/msg <대상> <메시지>', syntaxBE: '/msg <대상> <메시지>', exampleJE: '/msg Steve 비밀이야!', exampleBE: '/msg Steve 비밀이야!', diffNote: '' },
-      { name: '/say', aliases: ['/me'], category: '서버·관리', editions: ['JE', 'BE'], summary: '모든 플레이어에게 공지(/say) 또는 행동(/me)을 보냅니다.', syntaxJE: '/say <메시지>', syntaxBE: '/say <메시지>', exampleJE: '/say 곧 서버가 재시작됩니다.', exampleBE: '/say 곧 서버가 재시작됩니다.', diffNote: '' },
-      { name: '/list', aliases: ['/help', '/?'], category: '서버·관리', editions: ['JE', 'BE'], summary: '접속 중인 플레이어 목록(/list) 또는 명령어 도움말(/help)을 봅니다.', syntaxJE: '/list', syntaxBE: '/list', exampleJE: '/list', exampleBE: '/list', diffNote: '' },
-      { name: '/publish', aliases: ['/unpublish'], category: '서버·관리', editions: ['JE'], summary: '싱글플레이 월드를 LAN 멀티플레이로 열거나 닫습니다.', syntaxJE: '/publish [치트] [모드] [포트]', exampleJE: '/publish true survival 25565', diffNote: 'PC 싱글플레이 전용입니다.' },
-      { name: '/stop', aliases: ['/save-all'], category: '서버·관리', editions: ['JE', 'BE'], summary: '전용 서버를 안전하게 종료(/stop)하거나 저장(/save-all, PC)합니다.', syntaxJE: '/stop', syntaxBE: '/stop', exampleJE: '/stop', exampleBE: '/stop', diffNote: '' },
-      { name: '/transfer', aliases: ['/transferserver'], category: '서버·관리', editions: ['JE', 'BE'], summary: '플레이어를 다른 서버 주소로 이동시킵니다.', syntaxJE: '/transfer <호스트> [포트]', syntaxBE: '/transferserver <서버주소> <포트>', exampleJE: '/transfer play.example.com 25565', exampleBE: '/transferserver play.example.com 19132', diffNote: '' },
-      { name: '/setmaxplayers', aliases: ['/changesetting', '/connect', '/party'], category: '서버·관리', editions: ['BE'], summary: '최대 인원 설정, 실시간 서버 설정 변경, 웹소켓 연결, 파티 채팅.', syntaxBE: '/setmaxplayers <인원>', exampleBE: '/setmaxplayers 10', diffNote: 'PE 전용 서버·파티 명령어입니다.' },
-      { name: '/datapack', aliases: ['/debug', '/jfr', '/perf', '/version'], category: '서버·관리', editions: ['JE'], summary: '데이터 팩 관리, 성능 디버그, 게임 버전 확인.', syntaxJE: '/datapack list|enable|disable <이름>', exampleJE: '/datapack list', diffNote: 'PC 전용입니다.' }
+      // 플레이어
+      { name: '/gamemode', category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어의 게임 모드를 변경합니다.', syntaxJE: '/gamemode <survival|creative|adventure|spectator> [대상]', syntaxBE: '/gamemode <survival|creative|adventure|spectator|0|1|2|6> [대상]', exampleJE: '/gamemode creative @s', exampleBE: '/gamemode creative @s', diffNote: 'PE는 0=서바이벌, 1=크리에이티브, 2=모험, 6=관전 숫자 축약 지원.' },
+      { name: '/tp', category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어나 엔티티를 지정 좌표/대상으로 순간이동시킵니다.', syntaxJE: '/tp [대상] <x> <y> <z>', syntaxBE: '/tp [대상] <x> <y> <z>', exampleJE: '/tp @s 0 64 0', exampleBE: '/tp @s ~ ~10 ~', diffNote: '/teleport 와 동일합니다.' },
+      { name: '/teleport', category: '플레이어', editions: ['JE', 'BE'], summary: '지정 좌표나 대상으로 순간이동시킵니다(/tp의 정식 명칭).', syntaxJE: '/teleport [대상] <x> <y> <z>', syntaxBE: '/teleport [대상] <x> <y> <z>', exampleJE: '/teleport @a 0 100 0', exampleBE: '/teleport @a 0 100 0', diffNote: '' },
+      { name: '/give', category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어에게 아이템을 지정한 개수만큼 지급합니다.', syntaxJE: '/give <대상> <아이템>[컴포넌트] [개수]', syntaxBE: '/give <대상> <아이템> [개수] [데이터값]', exampleJE: '/give @s minecraft:diamond_sword[enchantments={sharpness:5}] 1', exampleBE: '/give @s diamond_sword 1', diffNote: 'PC는 [] 컴포넌트, PE는 개수 뒤에 데이터값을 씁니다.' },
+      { name: '/clear', category: '플레이어', editions: ['JE', 'BE'], summary: '인벤토리에서 특정 아이템 또는 전체 아이템을 삭제합니다.', syntaxJE: '/clear [대상] [아이템] [최대개수]', syntaxBE: '/clear [대상] [아이템] [데이터값] [최대개수]', exampleJE: '/clear @s minecraft:dirt 64', exampleBE: '/clear @s dirt 0 64', diffNote: '' },
+      { name: '/kill', category: '플레이어', editions: ['JE', 'BE'], summary: '지정한 대상(플레이어, 몹, 아이템 등)을 즉시 제거합니다.', syntaxJE: '/kill [대상]', syntaxBE: '/kill [대상]', exampleJE: '/kill @e[type=!player]', exampleBE: '/kill @e[type=!player]', diffNote: '' },
+      { name: '/effect', category: '플레이어', editions: ['JE', 'BE'], summary: '상태 효과(신속, 힘, 야간 투시 등)를 주거나 제거합니다.', syntaxJE: '/effect give|clear <대상> [효과] [초|infinite] [증폭]', syntaxBE: '/effect <대상> <효과|clear> [초|infinite] [증폭]', exampleJE: '/effect give @s minecraft:night_vision infinite 0 true', exampleBE: '/effect @s night_vision infinite 0 true', diffNote: 'PC는 give/clear 먼저, PE는 대상을 먼저 씁니다.' },
+      { name: '/enchant', category: '플레이어', editions: ['JE', 'BE'], summary: '손에 들고 있는 아이템에 마법을 부여합니다.', syntaxJE: '/enchant <대상> <마법부여> [레벨]', syntaxBE: '/enchant <대상> <마법부여> [레벨]', exampleJE: '/enchant @s minecraft:sharpness 5', exampleBE: '/enchant @s sharpness 5', diffNote: '' },
+      { name: '/xp', category: '플레이어', editions: ['JE', 'BE'], summary: '경험치 포인트나 레벨을 추가/설정합니다.', syntaxJE: '/xp add|set|query <대상> <수치> [levels|points]', syntaxBE: '/xp <수치>[L] [대상]', exampleJE: '/xp add @s 10 levels', exampleBE: '/xp 10L @s', diffNote: 'PE는 숫자 뒤에 L을 붙이면 레벨입니다.' },
+      { name: '/experience', category: '플레이어', editions: ['JE'], summary: '경험치 포인트나 레벨을 관리합니다(/xp의 PC 정식 명칭).', syntaxJE: '/experience add|set|query <대상> <수치> [levels|points]', exampleJE: '/experience set @s 30 levels', diffNote: 'PC 전용 별칭(PE는 /xp 사용).' },
+      { name: '/spawnpoint', category: '플레이어', editions: ['JE', 'BE'], summary: '플레이어의 개인 리스폰 지점을 설정합니다.', syntaxJE: '/spawnpoint [대상] [x y z]', syntaxBE: '/spawnpoint [대상] [x y z]', exampleJE: '/spawnpoint @a ~ ~ ~', exampleBE: '/spawnpoint @a ~ ~ ~', diffNote: '' },
+      { name: '/clearspawnpoint', category: '플레이어', editions: ['BE'], summary: '개인 스폰 지점을 초기화합니다.', syntaxBE: '/clearspawnpoint [대상]', exampleBE: '/clearspawnpoint @a', diffNote: 'PE 전용입니다.' },
+      { name: '/ability', category: '플레이어', editions: ['BE'], summary: '비행(mayfly), 월드빌더 등 특수 능력을 켜고 끕니다.', syntaxBE: '/ability <대상> <mayfly|mute|worldbuilder> <true|false>', exampleBE: '/ability @s mayfly true', diffNote: 'PE(Education 기능 활성화 시) 전용입니다.' },
+      { name: '/spectate', category: '플레이어', editions: ['JE'], summary: '관전 모드 플레이어가 다른 대상의 시점으로 보게 합니다.', syntaxJE: '/spectate [대상] [플레이어]', exampleJE: '/spectate @e[type=creeper,limit=1] @s', diffNote: 'PC 전용입니다.' },
+      { name: '/recipe', category: '플레이어', editions: ['JE', 'BE'], summary: '제작법 책의 조합법을 해금하거나 잠급니다.', syntaxJE: '/recipe give|take <대상> <조합법|*>', syntaxBE: '/recipe give|take <대상> <조합법|*>', exampleJE: '/recipe give @s *', exampleBE: '/recipe give @s *', diffNote: '' },
+      { name: '/advancement', category: '플레이어', editions: ['JE'], summary: '발전 과제를 승인하거나 취소합니다.', syntaxJE: '/advancement grant|revoke <대상> everything', exampleJE: '/advancement grant @s everything', diffNote: 'PC 전용입니다.' },
+      { name: '/seed', category: '플레이어', editions: ['JE'], summary: '현재 월드의 시드 번호를 확인합니다.', syntaxJE: '/seed', exampleJE: '/seed', diffNote: 'PC 전용(PE는 설정창에서 확인).' },
+      // 세계·환경
+      { name: '/time', category: '세계·환경', editions: ['JE', 'BE'], summary: '월드의 시간을 설정하거나 더합니다.', syntaxJE: '/time set|add|query <day|noon|night|midnight|틱>', syntaxBE: '/time set|add|query <day|noon|night|midnight|틱>', exampleJE: '/time set day', exampleBE: '/time set day', diffNote: '' },
+      { name: '/alwaysday', category: '세계·환경', editions: ['BE'], summary: '낮과 밤 주기를 고정합니다.', syntaxBE: '/alwaysday [true|false]', exampleBE: '/alwaysday true', diffNote: 'PE 전용(/daylock과 동일).' },
+      { name: '/daylock', category: '세계·환경', editions: ['BE'], summary: '낮과 밤 주기를 고정합니다(/alwaysday 별칭).', syntaxBE: '/daylock [true|false]', exampleBE: '/daylock true', diffNote: 'PE 전용입니다.' },
+      { name: '/weather', category: '세계·환경', editions: ['JE', 'BE'], summary: '날씨를 맑음, 비, 뇌우로 바꿉니다.', syntaxJE: '/weather <clear|rain|thunder> [초]', syntaxBE: '/weather <clear|rain|thunder|query> [초]', exampleJE: '/weather clear', exampleBE: '/weather clear', diffNote: '' },
+      { name: '/difficulty', category: '세계·환경', editions: ['JE', 'BE'], summary: '난이도(평화로움~어려움)를 변경합니다.', syntaxJE: '/difficulty [peaceful|easy|normal|hard]', syntaxBE: '/difficulty <peaceful|easy|normal|hard>', exampleJE: '/difficulty peaceful', exampleBE: '/difficulty peaceful', diffNote: '' },
+      { name: '/gamerule', category: '세계·환경', editions: ['JE', 'BE'], summary: '인벤세이브 등 월드 규칙을 설정합니다.', syntaxJE: '/gamerule <규칙> [값]', syntaxBE: '/gamerule <규칙> [값]', exampleJE: '/gamerule keepInventory true', exampleBE: '/gamerule keepinventory true', diffNote: 'PC 최신은 snake_case, PE는 소문자.' },
+      { name: '/setworldspawn', category: '세계·환경', editions: ['JE', 'BE'], summary: '월드의 기본 스폰 지점을 설정합니다.', syntaxJE: '/setworldspawn [x y z]', syntaxBE: '/setworldspawn [x y z]', exampleJE: '/setworldspawn ~ ~ ~', exampleBE: '/setworldspawn ~ ~ ~', diffNote: '' },
+      { name: '/locate', category: '세계·환경', editions: ['JE', 'BE'], summary: '가장 가까운 구조물이나 바이옴 좌표를 찾습니다.', syntaxJE: '/locate structure|biome|poi <ID>', syntaxBE: '/locate structure|biome <ID>', exampleJE: '/locate structure minecraft:village_plains', exampleBE: '/locate structure village', diffNote: 'PC와 PE의 구조물 ID 이름이 다릅니다.' },
+      { name: '/worldborder', category: '세계·환경', editions: ['JE'], summary: '월드 경계 크기를 설정합니다.', syntaxJE: '/worldborder set <크기>', exampleJE: '/worldborder set 500', diffNote: 'PC 전용입니다.' },
+      { name: '/forceload', category: '세계·환경', editions: ['JE'], summary: '지정 청크를 항상 로드 상태로 유지합니다.', syntaxJE: '/forceload add <x1 z1>', exampleJE: '/forceload add ~ ~', diffNote: 'PC 전용(PE는 /tickingarea).' },
+      { name: '/tickingarea', category: '세계·환경', editions: ['BE'], summary: '항상 작동하는 상시 로드 구역을 지정합니다.', syntaxBE: '/tickingarea add <from> <to> <이름>', exampleBE: '/tickingarea add ~-10 ~-10 ~-10 ~10 ~10 ~10 spawn', diffNote: 'PE 전용(PC는 /forceload).' },
+      { name: '/fillbiome', category: '세계·환경', editions: ['JE'], summary: '선택 구역의 바이옴만 변경합니다.', syntaxJE: '/fillbiome <시작> <끝> <바이옴>', exampleJE: '/fillbiome ~-10 ~-10 ~-10 ~10 ~10 ~10 minecraft:cherry_grove', diffNote: 'PC 전용입니다.' },
+      { name: '/mobevent', category: '세계·환경', editions: ['BE'], summary: '습격/떠돌이 상인 이벤트를 켜고 끕니다.', syntaxBE: '/mobevent <이벤트> <true|false>', exampleBE: '/mobevent minecraft:pillager_patrols_event false', diffNote: 'PE 전용입니다.' },
+      // 블록·건축
+      { name: '/setblock', category: '블록·건축', editions: ['JE', 'BE'], summary: '지정 좌표에 블록 1개를 설치합니다.', syntaxJE: '/setblock <x y z> <블록> [모드]', syntaxBE: '/setblock <x y z> <블록> [모드]', exampleJE: '/setblock ~ ~-1 ~ minecraft:diamond_block', exampleBE: '/setblock ~ ~-1 ~ diamond_block', diffNote: '' },
+      { name: '/fill', category: '블록·건축', editions: ['JE', 'BE'], summary: '직육면체 구역을 지정 블록으로 한 번에 채웁니다.', syntaxJE: '/fill <x1 y1 z1> <x2 y2 z2> <블록> [모드]', syntaxBE: '/fill <x1 y1 z1> <x2 y2 z2> <블록> [모드]', exampleJE: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 minecraft:stone', exampleBE: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 stone', diffNote: '최대 32,768블록까지 한 번에 채울 수 있습니다.' },
+      { name: '/clone', category: '블록·건축', editions: ['JE', 'BE'], summary: '지정 구역의 건축물을 다른 좌표로 복사합니다.', syntaxJE: '/clone <시작> <끝> <목적지> [masked|replace]', syntaxBE: '/clone <시작> <끝> <목적지> [masked|replace]', exampleJE: '/clone 0 64 0 10 74 10 50 64 50 masked', exampleBE: '/clone 0 64 0 10 74 10 50 64 50 masked', diffNote: '' },
+      { name: '/place', category: '블록·건축', editions: ['JE', 'BE'], summary: '자연 구조물이나 지형을 즉시 생성합니다.', syntaxJE: '/place structure <ID> [좌표]', syntaxBE: '/place structure <ID> [좌표]', exampleJE: '/place structure minecraft:village_plains ~ ~ ~', exampleBE: '/place structure minecraft:igloo ~ ~ ~', diffNote: '' },
+      { name: '/structure', category: '블록·건축', editions: ['BE'], summary: '명령어로 건축물을 저장하거나 불러옵니다.', syntaxBE: '/structure save|load <이름> <좌표>', exampleBE: '/structure load my_house ~ ~ ~', diffNote: 'PE 전용입니다.' },
+      { name: '/volumearea', category: '블록·건축', editions: ['BE'], summary: '크리에이터 볼륨 영역을 추가·조회·제거합니다.', syntaxBE: '/volumearea add|list|remove ...', exampleBE: '/volumearea list', diffNote: 'PE 전용입니다.' },
+      // 개체·몹
+      { name: '/summon', category: '개체·몹', editions: ['JE', 'BE'], summary: '지정 좌표에 몹이나 번개 등 엔티티를 소환합니다.', syntaxJE: '/summon <엔티티> [x y z] [NBT]', syntaxBE: '/summon <엔티티> [x y z] [회전] [이벤트]', exampleJE: '/summon minecraft:lightning_bolt ~ ~ ~', exampleBE: '/summon lightning_bolt ~ ~ ~', diffNote: '' },
+      { name: '/damage', category: '개체·몹', editions: ['JE', 'BE'], summary: '지정 대상에게 피해를 입힙니다.', syntaxJE: '/damage <대상> <피해량> [유형]', syntaxBE: '/damage <대상> <피해량> [원인]', exampleJE: '/damage @p 5 minecraft:magic', exampleBE: '/damage @p 5 magic', diffNote: '' },
+      { name: '/ride', category: '개체·몹', editions: ['JE', 'BE'], summary: '한 개체를 다른 개체에 태우거나 내립니다.', syntaxJE: '/ride <탑승자> mount|dismount [탈것]', syntaxBE: '/ride <탑승자> start_riding|stop_riding [탈것]', exampleJE: '/ride @s mount @e[type=pig,limit=1,sort=nearest]', exampleBE: '/ride @s start_riding @e[type=pig,c=1]', diffNote: 'PC는 mount, PE는 start_riding을 씁니다.' },
+      { name: '/spreadplayers', category: '개체·몹', editions: ['JE', 'BE'], summary: '플레이어들을 지정 반경 안에 무작위로 흩어놓습니다.', syntaxJE: '/spreadplayers <x> <z> <거리> <범위> <팀유지> <대상>', syntaxBE: '/spreadplayers <x> <z> <거리> <범위> <대상>', exampleJE: '/spreadplayers 0 0 10 100 false @a', exampleBE: '/spreadplayers 0 0 10 100 @a', diffNote: '' },
+      { name: '/particle', category: '개체·몹', editions: ['JE', 'BE'], summary: '지정 위치에 파티클(입자) 효과를 생성합니다.', syntaxJE: '/particle <파티클> <x y z> [dx dy dz] [속도] [개수]', syntaxBE: '/particle <파티클> <x y z>', exampleJE: '/particle minecraft:heart ~ ~2 ~ 0.5 0.5 0.5 0 10', exampleBE: '/particle minecraft:heart_particle ~ ~2 ~', diffNote: '파티클 ID가 서로 다릅니다.' },
+      { name: '/playsound', category: '개체·몹', editions: ['JE', 'BE'], summary: '게임 내 효과음이나 소리를 재생합니다.', syntaxJE: '/playsound <소리> <소스> <대상>', syntaxBE: '/playsound <소리> [대상]', exampleJE: '/playsound minecraft:entity.player.levelup master @a', exampleBE: '/playsound random.levelup @a', diffNote: '' },
+      { name: '/stopsound', category: '개체·몹', editions: ['JE', 'BE'], summary: '재생 중인 소리를 멈춥니다.', syntaxJE: '/stopsound <대상> [소스] [소리]', syntaxBE: '/stopsound <대상> [소리]', exampleJE: '/stopsound @a', exampleBE: '/stopsound @a', diffNote: '' },
+      { name: '/attribute', category: '개체·몹', editions: ['JE'], summary: '체력, 속도, 크기(scale) 등 엔티티 능력치를 바꿉니다.', syntaxJE: '/attribute <대상> <속성> base set <값>', exampleJE: '/attribute @s minecraft:scale base set 2', diffNote: 'PC 전용입니다.' },
+      { name: '/data', category: '개체·몹', editions: ['JE'], summary: '엔티티·블록의 NBT 데이터를 읽거나 수정합니다.', syntaxJE: '/data get|merge|modify <대상> ...', exampleJE: '/data get entity @s SelectedItem', diffNote: 'PC 전용입니다.' },
+      { name: '/item', category: '개체·몹', editions: ['JE'], summary: '특정 인벤토리 슬롯 아이템을 교체합니다.', syntaxJE: '/item replace entity <대상> <슬롯> with <아이템>', exampleJE: '/item replace entity @s armor.head with minecraft:carved_pumpkin', diffNote: 'PC 전용(PE는 /replaceitem).' },
+      { name: '/replaceitem', category: '개체·몹', editions: ['BE'], summary: '특정 슬롯에 아이템을 강제로 넣습니다.', syntaxBE: '/replaceitem entity <대상> <슬롯> <번호> <아이템>', exampleBE: '/replaceitem entity @s slot.armor.head 0 carved_pumpkin', diffNote: 'PE 전용(PC는 /item).' },
+      { name: '/loot', category: '개체·몹', editions: ['JE', 'BE'], summary: '전리품 테이블에서 아이템을 생성합니다.', syntaxJE: '/loot give <대상> loot <테이블>', syntaxBE: '/loot give <대상> loot <테이블>', exampleJE: '/loot give @s loot minecraft:chests/end_city_treasure', exampleBE: '/loot give @s loot "chests/end_city_treasure"', diffNote: '' },
+      { name: '/playanimation', category: '개체·몹', editions: ['BE'], summary: '엔티티에게 특정 애니메이션을 재생합니다.', syntaxBE: '/playanimation <대상> <애니메이션>', exampleBE: '/playanimation @s animation.player.sleeping', diffNote: 'PE 전용입니다.' },
+      { name: '/event', category: '개체·몹', editions: ['BE'], summary: '엔티티 행동 팩 이벤트를 발생시킵니다.', syntaxBE: '/event entity <대상> <이벤트>', exampleBE: '/event entity @e[type=creeper] minecraft:start_exploding', diffNote: 'PE 전용입니다.' },
+      { name: '/swing', category: '개체·몹', editions: ['JE'], summary: '공격 없이 팔을 휘두르는 동작만 재생합니다.', syntaxJE: '/swing [대상] [mainhand|offhand]', exampleJE: '/swing @s mainhand', diffNote: 'PC(자바 26.1+) 전용입니다.' },
+      { name: '/rotate', category: '개체·몹', editions: ['JE'], summary: '엔티티가 바라보는 시선 방향만 회전시킵니다.', syntaxJE: '/rotate <대상> <각도>', exampleJE: '/rotate @s 0 0', diffNote: 'PC(자바 1.21.2+) 전용입니다.' },
+      // 고급·로직
+      { name: '/execute', category: '고급·로직', editions: ['JE', 'BE'], summary: '실행 주체, 위치, 조건(if/unless)을 바꿔 명령어를 실행합니다.', syntaxJE: '/execute as|at|if ... run <명령어>', syntaxBE: '/execute as|at|if ... run <명령어>', exampleJE: '/execute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s speed 2 1', exampleBE: '/execute as @a at @s if block ~ ~-1 ~ gold_block run effect @s speed 2 1', diffNote: '' },
+      { name: '/scoreboard', category: '고급·로직', editions: ['JE', 'BE'], summary: '점수판 목표와 점수를 관리합니다.', syntaxJE: '/scoreboard objectives|players ...', syntaxBE: '/scoreboard objectives|players ...', exampleJE: '/scoreboard objectives add money dummy "돈"', exampleBE: '/scoreboard objectives add money dummy "돈"', diffNote: '' },
+      { name: '/tag', category: '고급·로직', editions: ['JE', 'BE'], summary: '엔티티에 식별 태그를 붙이거나 뗍니다.', syntaxJE: '/tag <대상> add|remove|list <태그>', syntaxBE: '/tag <대상> add|remove|list <태그>', exampleJE: '/tag @s add vip', exampleBE: '/tag @s add vip', diffNote: '' },
+      { name: '/function', category: '고급·로직', editions: ['JE', 'BE'], summary: '데이터 팩/행동 팩의 .mcfunction 파일을 실행합니다.', syntaxJE: '/function <네임스페이스:경로>', syntaxBE: '/function <경로>', exampleJE: '/function mypack:start_game', exampleBE: '/function start_game', diffNote: '' },
+      { name: '/schedule', category: '고급·로직', editions: ['JE', 'BE'], summary: '함수 실행을 예약합니다(PC: 시간 / PE: 영역 로드).', syntaxJE: '/schedule function <함수> <시간>', syntaxBE: '/schedule on_area_loaded add tickingarea <이름> <함수>', exampleJE: '/schedule function mypack:tick 5s', exampleBE: '/schedule on_area_loaded add tickingarea spawn my_func', diffNote: '작동 방식이 서로 다릅니다.' },
+      { name: '/title', category: '고급·로직', editions: ['JE', 'BE'], summary: '화면 중앙, 부제목, 액션바에 글자를 띄웁니다.', syntaxJE: '/title <대상> title|subtitle|actionbar <JSON>', syntaxBE: '/title <대상> title|subtitle|actionbar <텍스트>', exampleJE: '/title @a title {"text":"게임 시작!","color":"gold"}', exampleBE: '/title @a title §6게임 시작!', diffNote: 'PE에서 JSON 쓰려면 /titleraw 사용.' },
+      { name: '/titleraw', category: '고급·로직', editions: ['BE'], summary: '화면 타이틀에 점수판 등이 포함된 rawtext JSON을 띄웁니다.', syntaxBE: '/titleraw <대상> actionbar <rawtext>', exampleBE: '/titleraw @a actionbar {"rawtext":[{"text":"점수: "},{"score":{"name":"*","objective":"money"}}]}', diffNote: 'PE 전용입니다.' },
+      { name: '/tellraw', category: '고급·로직', editions: ['JE', 'BE'], summary: '서식이 들어간 JSON 채팅 메시지를 보냅니다.', syntaxJE: '/tellraw <대상> <JSON>', syntaxBE: '/tellraw <대상> <rawtext JSON>', exampleJE: '/tellraw @a {"text":"[공지] 반갑습니다!","color":"aqua"}', exampleBE: '/tellraw @a {"rawtext":[{"text":"§b[공지] 반갑습니다!"}]}', diffNote: '' },
+      { name: '/team', category: '고급·로직', editions: ['JE'], summary: '팀 색상, 아군 공격 금지 등을 설정합니다.', syntaxJE: '/team add|join|modify ...', exampleJE: '/team add red "레드팀"', diffNote: 'PC 전용입니다.' },
+      { name: '/bossbar', category: '고급·로직', editions: ['JE'], summary: '화면 상단에 커스텀 보스 체력 바를 만듭니다.', syntaxJE: '/bossbar add|set|remove ...', exampleJE: '/bossbar add boss1 "보스"', diffNote: 'PC 전용입니다.' },
+      { name: '/trigger', category: '고급·로직', editions: ['JE'], summary: 'OP 없는 플레이어도 허용된 스코어보드를 조작하게 합니다.', syntaxJE: '/trigger <목표> [set <값>]', exampleJE: '/trigger home set 1', diffNote: 'PC 전용입니다.' },
+      { name: '/return', category: '고급·로직', editions: ['JE'], summary: '함수에서 반환값을 넘깁니다.', syntaxJE: '/return <값>', exampleJE: '/return 1', diffNote: 'PC 전용입니다.' },
+      { name: '/random', category: '고급·로직', editions: ['JE'], summary: '지정 범위에서 무작위 난수를 뽑습니다.', syntaxJE: '/random roll <최소..최대>', exampleJE: '/random roll 1..6', diffNote: 'PC 전용(PE는 scoreboard players random).' },
+      { name: '/reload', category: '고급·로직', editions: ['JE', 'BE'], summary: '데이터 팩/행동 팩 함수를 다시 불러옵니다.', syntaxJE: '/reload', syntaxBE: '/reload', exampleJE: '/reload', exampleBE: '/reload', diffNote: '' },
+      { name: '/scriptevent', category: '고급·로직', editions: ['BE'], summary: 'Script API(JS)로 커스텀 이벤트를 보냅니다.', syntaxBE: '/scriptevent <ID> <메시지>', exampleBE: '/scriptevent mypack:heal 10', diffNote: 'PE 전용입니다.' },
+      { name: '/dialogue', category: '고급·로직', editions: ['BE'], summary: 'NPC 대화창을 엽니다.', syntaxBE: '/dialogue open <npc> <플레이어>', exampleBE: '/dialogue open @e[type=npc,c=1] @s', diffNote: 'PE 전용입니다.' },
+      { name: '/dialog', category: '고급·로직', editions: ['JE'], summary: 'PC 1.21.6+ 커스텀 대화 창(Dialog)을 표시합니다.', syntaxJE: '/dialog show|clear <대상> [다이얼로그]', exampleJE: '/dialog clear @s', diffNote: 'PC 전용입니다.' },
+      { name: '/tick', category: '고급·로직', editions: ['JE'], summary: '게임 틱 속도를 멈추거나 가속합니다.', syntaxJE: '/tick freeze|unfreeze|rate', exampleJE: '/tick freeze', diffNote: 'PC 전용입니다.' },
+      { name: '/stopwatch', category: '고급·로직', editions: ['JE'], summary: '스톱워치 타이머를 생성하고 제어합니다.', syntaxJE: '/stopwatch <ID> create|query|restart', exampleJE: '/stopwatch race create', diffNote: 'PC 전용입니다.' },
+      // PE 전용 연출
+      { name: '/camera', category: 'PE 전용 연출', editions: ['BE'], summary: '카메라 시점, 위치, 페이드 효과를 제어합니다.', syntaxBE: '/camera <대상> set|fade|clear ...', exampleBE: '/camera @s fade time 1 1 1 color 0 0 0', diffNote: 'PE 전용 연출 명령어입니다.' },
+      { name: '/camerashake', category: 'PE 전용 연출', editions: ['BE'], summary: '지진/폭발처럼 화면을 흔듭니다.', syntaxBE: '/camerashake add|stop <대상> [강도] [초]', exampleBE: '/camerashake add @a 0.5 2 rotational', diffNote: 'PE 전용입니다.' },
+      { name: '/fog', category: 'PE 전용 연출', editions: ['BE'], summary: '안개(Fog) 효과를 적용하거나 제거합니다.', syntaxBE: '/fog <대상> push|pop <안개ID> <이름>', exampleBE: '/fog @a push minecraft:fog_crimson_forest my_fog', diffNote: 'PE 전용입니다.' },
+      { name: '/hud', category: 'PE 전용 연출', editions: ['BE'], summary: '체력바, 핫바 등 화면 UI를 숨깁니다.', syntaxBE: '/hud <대상> hide|reset [요소]', exampleBE: '/hud @a hide hotbar', diffNote: 'PE 전용입니다.' },
+      { name: '/music', category: 'PE 전용 연출', editions: ['BE'], summary: '배경 음악(BGM)을 재생하거나 정지합니다.', syntaxBE: '/music play|stop <트랙>', exampleBE: '/music play record.otherside 1 0 loop', diffNote: 'PE 전용입니다.' },
+      { name: '/inputpermission', category: 'PE 전용 연출', editions: ['BE'], summary: '플레이어의 이동/카메라 입력을 잠급니다.', syntaxBE: '/inputpermission set <대상> <movement|camera> <enabled|disabled>', exampleBE: '/inputpermission set @s movement disabled', diffNote: 'PE 전용입니다.' },
+      { name: '/aimassist', category: 'PE 전용 연출', editions: ['BE'], summary: '조준 보조(Aim Assist) 설정을 적용합니다.', syntaxBE: '/aimassist <대상> set|clear ...', exampleBE: '/aimassist @s clear', diffNote: 'PE 전용입니다.' },
+      // 서버·관리
+      { name: '/op', category: '서버·관리', editions: ['JE', 'BE'], summary: '관리자(OP) 권한을 부여합니다.', syntaxJE: '/op <플레이어>', syntaxBE: '/op <플레이어>', exampleJE: '/op Steve', exampleBE: '/op Steve', diffNote: '' },
+      { name: '/deop', category: '서버·관리', editions: ['JE', 'BE'], summary: '관리자(OP) 권한을 회수합니다.', syntaxJE: '/deop <플레이어>', syntaxBE: '/deop <플레이어>', exampleJE: '/deop Steve', exampleBE: '/deop Steve', diffNote: '' },
+      { name: '/kick', category: '서버·관리', editions: ['JE', 'BE'], summary: '플레이어를 서버에서 추방합니다.', syntaxJE: '/kick <대상> [사유]', syntaxBE: '/kick <대상> [사유]', exampleJE: '/kick Steve 규칙 위반', exampleBE: '/kick Steve 규칙 위반', diffNote: '' },
+      { name: '/ban', category: '서버·관리', editions: ['JE'], summary: '플레이어를 서버에서 영구 차단합니다.', syntaxJE: '/ban <대상> [사유]', exampleJE: '/ban Steve', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/ban-ip', category: '서버·관리', editions: ['JE'], summary: '특정 IP 주소를 서버에서 영구 차단합니다.', syntaxJE: '/ban-ip <IP|플레이어> [사유]', exampleJE: '/ban-ip 192.168.0.1', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/banlist', category: '서버·관리', editions: ['JE'], summary: '차단된 플레이어 또는 IP 목록을 봅니다.', syntaxJE: '/banlist [ips|players]', exampleJE: '/banlist players', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/pardon', category: '서버·관리', editions: ['JE'], summary: '차단된 플레이어의 차단을 해제합니다.', syntaxJE: '/pardon <플레이어>', exampleJE: '/pardon Steve', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/pardon-ip', category: '서버·관리', editions: ['JE'], summary: '차단된 IP 주소의 차단을 해제합니다.', syntaxJE: '/pardon-ip <IP>', exampleJE: '/pardon-ip 192.168.0.1', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/whitelist', category: '서버·관리', editions: ['JE', 'BE'], summary: '허용된 플레이어 목록을 관리합니다.', syntaxJE: '/whitelist add|remove <플레이어>', syntaxBE: '/whitelist add|remove <플레이어>', exampleJE: '/whitelist add Steve', exampleBE: '/whitelist add Steve', diffNote: 'PE 최신 전용 서버는 /allowlist 사용.' },
+      { name: '/allowlist', category: '서버·관리', editions: ['BE'], summary: 'PE 전용 서버의 화이트리스트를 관리합니다.', syntaxBE: '/allowlist add|remove|list|on|off <플레이어>', exampleBE: '/allowlist add Steve', diffNote: 'PE 전용입니다.' },
+      { name: '/msg', category: '서버·관리', editions: ['JE', 'BE'], summary: '특정 플레이어에게 귓속말을 보냅니다.', syntaxJE: '/msg <대상> <메시지>', syntaxBE: '/msg <대상> <메시지>', exampleJE: '/msg Steve 비밀이야!', exampleBE: '/msg Steve 비밀이야!', diffNote: '/tell, /w 와 동일.' },
+      { name: '/tell', category: '서버·관리', editions: ['JE', 'BE'], summary: '특정 플레이어에게 귓속말을 보냅니다(/msg와 동일).', syntaxJE: '/tell <대상> <메시지>', syntaxBE: '/tell <대상> <메시지>', exampleJE: '/tell Steve 안녕!', exampleBE: '/tell Steve 안녕!', diffNote: '' },
+      { name: '/w', category: '서버·관리', editions: ['JE', 'BE'], summary: '짧게 쓰는 귓속말 명령어(/msg와 동일).', syntaxJE: '/w <대상> <메시지>', syntaxBE: '/w <대상> <메시지>', exampleJE: '/w Steve 여기야!', exampleBE: '/w Steve 여기야!', diffNote: '' },
+      { name: '/say', category: '서버·관리', editions: ['JE', 'BE'], summary: '모든 플레이어에게 서버 공지 메시지를 보냅니다.', syntaxJE: '/say <메시지>', syntaxBE: '/say <메시지>', exampleJE: '/say 곧 서버가 재시작됩니다.', exampleBE: '/say 곧 서버가 재시작됩니다.', diffNote: '' },
+      { name: '/me', category: '서버·관리', editions: ['JE', 'BE'], summary: '"* 닉네임 내용" 형식의 3인칭 행동 메시지를 보냅니다.', syntaxJE: '/me <내용>', syntaxBE: '/me <내용>', exampleJE: '/me 다이아몬드를 발견했다!', exampleBE: '/me 다이아몬드를 발견했다!', diffNote: '' },
+      { name: '/teammsg', category: '서버·관리', editions: ['JE'], summary: '같은 팀원들에게만 채팅 메시지를 보냅니다.', syntaxJE: '/teammsg <메시지>', exampleJE: '/teammsg B지점으로 모여!', diffNote: 'PC 전용(/tm과 동일).' },
+      { name: '/tm', category: '서버·관리', editions: ['JE'], summary: '/teammsg 의 짧은 별칭입니다.', syntaxJE: '/tm <메시지>', exampleJE: '/tm 도와줘!', diffNote: 'PC 전용입니다.' },
+      { name: '/list', category: '서버·관리', editions: ['JE', 'BE'], summary: '접속 중인 플레이어 목록을 보여줍니다.', syntaxJE: '/list [uuids]', syntaxBE: '/list', exampleJE: '/list', exampleBE: '/list', diffNote: '' },
+      { name: '/help', category: '서버·관리', editions: ['JE', 'BE'], summary: '사용 가능한 명령어 도움말을 보여줍니다.', syntaxJE: '/help [명령어]', syntaxBE: '/help [명령어]', exampleJE: '/help give', exampleBE: '/help give', diffNote: '/? 와 동일.' },
+      { name: '/?', category: '서버·관리', editions: ['JE', 'BE'], summary: '/help 와 동일한 명령어 도움말 단축키입니다.', syntaxJE: '/? [명령어]', syntaxBE: '/? [명령어]', exampleJE: '/? tp', exampleBE: '/? tp', diffNote: '' },
+      { name: '/publish', category: '서버·관리', editions: ['JE'], summary: '싱글플레이 월드를 LAN 멀티플레이로 엽니다.', syntaxJE: '/publish [치트] [모드] [포트]', exampleJE: '/publish true survival 25565', diffNote: 'PC 싱글플레이 전용입니다.' },
+      { name: '/unpublish', category: '서버·관리', editions: ['JE'], summary: '열어 둔 LAN 공유를 닫습니다.', syntaxJE: '/unpublish', exampleJE: '/unpublish', diffNote: 'PC(자바 26.2+) 전용입니다.' },
+      { name: '/stop', category: '서버·관리', editions: ['JE', 'BE'], summary: '전용 서버를 안전하게 종료합니다.', syntaxJE: '/stop', syntaxBE: '/stop', exampleJE: '/stop', exampleBE: '/stop', diffNote: '' },
+      { name: '/save-all', category: '서버·관리', editions: ['JE'], summary: '서버 월드를 즉시 디스크에 저장합니다.', syntaxJE: '/save-all [flush]', exampleJE: '/save-all', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/save-off', category: '서버·관리', editions: ['JE'], summary: '서버의 자동 저장을 일시 중지합니다.', syntaxJE: '/save-off', exampleJE: '/save-off', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/save-on', category: '서버·관리', editions: ['JE'], summary: '중지했던 서버의 자동 저장을 다시 켭니다.', syntaxJE: '/save-on', exampleJE: '/save-on', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/defaultgamemode', category: '서버·관리', editions: ['JE'], summary: '신규 접속 플레이어의 기본 게임 모드를 설정합니다.', syntaxJE: '/defaultgamemode <모드>', exampleJE: '/defaultgamemode survival', diffNote: 'PC 전용입니다.' },
+      { name: '/setidletimeout', category: '서버·관리', editions: ['JE'], summary: '잠수(AFK) 플레이어 자동 추방 시간(분)을 설정합니다.', syntaxJE: '/setidletimeout <분>', exampleJE: '/setidletimeout 15', diffNote: 'PC 서버 전용입니다.' },
+      { name: '/transfer', category: '서버·관리', editions: ['JE'], summary: '플레이어를 다른 PC 서버 주소로 이동시킵니다.', syntaxJE: '/transfer <호스트> [포트]', exampleJE: '/transfer play.example.com 25565', diffNote: 'PC(자바 1.20.5+) 전용.' },
+      { name: '/transferserver', category: '서버·관리', editions: ['BE'], summary: '플레이어를 다른 PE 서버 주소로 이동시킵니다.', syntaxBE: '/transferserver <서버주소> <포트>', exampleBE: '/transferserver play.example.com 19132', diffNote: 'PE 전용입니다.' },
+      { name: '/setmaxplayers', category: '서버·관리', editions: ['BE'], summary: '최대 동시 접속 인원수를 변경합니다.', syntaxBE: '/setmaxplayers <인원>', exampleBE: '/setmaxplayers 10', diffNote: 'PE 전용입니다.' },
+      { name: '/changesetting', category: '서버·관리', editions: ['BE'], summary: '서버 재시작 없이 난이도·치트 설정을 바꿉니다.', syntaxBE: '/changesetting <설정> <값>', exampleBE: '/changesetting difficulty normal', diffNote: 'PE 전용입니다.' },
+      { name: '/connect', category: '서버·관리', editions: ['BE'], summary: '외부 웹소켓(WebSocket) 서버에 연결합니다.', syntaxBE: '/connect <서버URI>', exampleBE: '/connect localhost:8080', diffNote: 'PE 전용(/wsserver와 동일).' },
+      { name: '/wsserver', category: '서버·관리', editions: ['BE'], summary: '/connect 의 별칭(웹소켓 연결)입니다.', syntaxBE: '/wsserver <서버URI>', exampleBE: '/wsserver localhost:8080', diffNote: 'PE 전용입니다.' },
+      { name: '/permission', category: '서버·관리', editions: ['BE'], summary: '서버 permissions.json 권한 설정을 관리합니다.', syntaxBE: '/permission list|reload', exampleBE: '/permission reload', diffNote: 'PE 전용입니다.' },
+      { name: '/party', category: '서버·관리', editions: ['BE'], summary: '베드락 파티 채팅에 메시지를 보냅니다.', syntaxBE: '/party <메시지>', exampleBE: '/party 다들 들어왔어?', diffNote: 'PE 전용입니다.' },
+      { name: '/datapack', category: '서버·관리', editions: ['JE'], summary: '데이터 팩을 목록 조회·활성화·비활성화합니다.', syntaxJE: '/datapack list|enable|disable <이름>', exampleJE: '/datapack list', diffNote: 'PC 전용입니다.' },
+      { name: '/debug', category: '서버·관리', editions: ['JE'], summary: '성능 프로파일링 디버그를 시작/종료합니다.', syntaxJE: '/debug start|stop', exampleJE: '/debug start', diffNote: 'PC 전용입니다.' },
+      { name: '/jfr', category: '서버·관리', editions: ['JE'], summary: 'Java Flight Recorder 성능 기록을 시작/종료합니다.', syntaxJE: '/jfr start|stop', exampleJE: '/jfr start', diffNote: 'PC 전용입니다.' },
+      { name: '/perf', category: '서버·관리', editions: ['JE'], summary: '10초간 서버 성능 메트릭을 수집합니다.', syntaxJE: '/perf start|stop', exampleJE: '/perf start', diffNote: 'PC 전용입니다.' },
+      { name: '/version', category: '서버·관리', editions: ['JE'], summary: '현재 마인크래프트 게임/서버 버전을 출력합니다.', syntaxJE: '/version', exampleJE: '/version', diffNote: 'PC 전용입니다.' },
+      { name: '/fetchprofile', category: '서버·관리', editions: ['JE'], summary: '이름·UUID로 플레이어 스킨 프로필을 가져옵니다.', syntaxJE: '/fetchprofile name|id <값>', exampleJE: '/fetchprofile name Steve', diffNote: 'PC(1.21.9+) 전용입니다.' },
+      { name: '/posteffect', category: '서버·관리', editions: ['JE'], summary: '화면에 흐림 등 후처리 효과를 적용합니다.', syntaxJE: '/posteffect add|remove <대상> <효과>', exampleJE: '/posteffect add @s minecraft:blur', diffNote: 'PC(26.3+) 전용입니다.' },
+      { name: '/waypoint', category: '서버·관리', editions: ['JE'], summary: '위치 표시기 웨이포인트를 관리합니다.', syntaxJE: '/waypoint list|modify <대상>', exampleJE: '/waypoint list', diffNote: 'PC 전용입니다.' },
+      { name: '/test', category: '서버·관리', editions: ['JE'], summary: 'PC 게임 테스트(GameTest)를 실행합니다.', syntaxJE: '/test runall', exampleJE: '/test runall', diffNote: 'PC 전용(PE는 /gametest).' },
+      { name: '/gametest', category: '서버·관리', editions: ['BE'], summary: 'PE 게임 테스트(GameTest)를 실행합니다.', syntaxBE: '/gametest runall', exampleBE: '/gametest runall', diffNote: 'PE 전용(PC는 /test).' },
+      { name: '/chase', category: '서버·관리', editions: ['JE'], summary: '테스트 환경에서 몹 추격 디버그 모드를 시작/중지합니다.', syntaxJE: '/chase [lead|follow] [ip] [port]', exampleJE: '/chase', diffNote: 'PC 전용 디버그 명령어.' },
+      { name: '/debugconfig', category: '서버·관리', editions: ['JE'], summary: '플레이어의 네트워크 설정(Configuration) 디버그를 제어합니다.', syntaxJE: '/debugconfig config|unconfig <대상>', exampleJE: '/debugconfig config @s', diffNote: 'PC 전용 디버그 명령어.' },
+      { name: '/raid', category: '서버·관리', editions: ['JE'], summary: '마을 습격(Raid)을 강제 시작·중단·확인합니다.', syntaxJE: '/raid start|stop|check|sound|spawnleader <레벨>', exampleJE: '/raid start 1', diffNote: 'PC 전용 디버그/테스트 명령어.' },
+      { name: '/serverpack', category: '서버·관리', editions: ['JE'], summary: '서버 리소스 팩을 푸시하거나 제거합니다.', syntaxJE: '/serverpack push|pop <URL>', exampleJE: '/serverpack pop <UUID>', diffNote: 'PC 전용입니다.' },
+      { name: '/spawn_armor_trims', category: '서버·관리', editions: ['JE'], summary: '모든 갑옷 형판(Armor Trim) 조합을 한꺼번에 소환합니다.', syntaxJE: '/spawn_armor_trims', exampleJE: '/spawn_armor_trims', diffNote: 'PC 전용 테스트 명령어.' },
+      { name: '/warden_spawn_tracker', category: '서버·관리', editions: ['JE'], summary: '워든 스폰 경고 단계(0~4)를 조회하거나 초기화합니다.', syntaxJE: '/warden_spawn_tracker clear|set <경고단계>', exampleJE: '/warden_spawn_tracker clear', diffNote: 'PC 전용입니다.' }
     ];
 
     // =========================================================================
-    // 3. CRAFTING RECIPES DATASET (조합대 3x3 그리드)
+    // 4. CRAFTING RECIPES (Individual materials: 나무, 돌, 철, 금, 다이아, 네더라이트, 가죽)
     // =========================================================================
-    const RECIPES = [
-      {
-        name: '작업대 (Crafting Table)',
-        category: '기본·생존',
-        station: '인벤토리 2×2 제작칸',
-        itemId: 'crafting_table',
-        grid: ['목재', '목재', '', '목재', '목재', '', '', '', ''],
-        desc: '3×3 조합을 가능하게 해주는 가장 첫 번째 필수 블록입니다. 아무 나무 판자 4개로 만듭니다.'
-      },
-      {
-        name: '막대기 (Stick)',
-        category: '기본·생존',
-        station: '인벤토리 2×2 / 작업대',
-        itemId: 'stick',
-        grid: ['목재', '', '', '목재', '', '', '', '', ''],
-        desc: '모든 도구, 무기, 횃불, 사다리 등의 손잡이가 되는 기본 재료(4개 생성).'
-      },
-      {
-        name: '횃불 (Torch)',
-        category: '기본·생존',
-        station: '인벤토리 2×2 / 작업대',
-        itemId: 'torch',
-        grid: ['석탄', '', '', '막대', '', '', '', '', ''],
-        desc: '주변을 밝혀 적대적 몹(좀비, 스켈레톤, 크리퍼) 스폰을 막아줍니다(4개 생성).'
-      },
-      {
-        name: '화로 (Furnace)',
-        category: '기능성 블록',
-        station: '작업대 3×3',
-        itemId: 'furnace',
-        grid: ['조약돌', '조약돌', '조약돌', '조약돌', '', '조약돌', '조약돌', '조약돌', '조약돌'],
-        desc: '철·금·구리 원석을 굽거나 고기를 익히고 목탄을 만드는 필수 블록입니다.'
-      },
-      {
-        name: '상자 (Chest)',
-        category: '기능성 블록',
-        station: '작업대 3×3',
-        itemId: 'chest',
-        grid: ['목재', '목재', '목재', '목재', '', '목재', '목재', '목재', '목재'],
-        desc: '아이템 27칸을 보관하며, 두 개를 나란히 놓으면 54칸 대형 상자가 됩니다.'
-      },
-      {
-        name: '침대 (Bed)',
-        category: '기본·생존',
-        station: '작업대 3×3',
-        itemId: 'white_bed',
-        grid: ['', '', '', '양털', '양털', '양털', '목재', '목재', '목재'],
-        desc: '밤을 건너뛰고 사망 시 부활 위치(스폰 포인트)를 저장합니다.'
-      },
-      {
-        name: '곡괭이 (Pickaxe)',
-        category: '도구·무기',
-        station: '작업대 3×3',
-        itemId: 'diamond_pickaxe',
-        grid: ['광물', '광물', '광물', '', '막대', '', '', '막대', ''],
-        desc: '돌, 광물, 흑요석 등을 캐는 필수 도구. 나무→돌→철→다이아몬드 순으로 업그레이드하세요.'
-      },
-      {
-        name: '검 (Sword)',
-        category: '도구·무기',
-        station: '작업대 3×3',
-        itemId: 'diamond_sword',
-        grid: ['', '광물', '', '', '광물', '', '', '막대', ''],
-        desc: '몹과 싸울 때 쓰는 주무기입니다. 거미줄도 빠르게 부술 수 있습니다.'
-      },
-      {
-        name: '도끼 (Axe)',
-        category: '도구·무기',
-        station: '작업대 3×3',
-        itemId: 'diamond_axe',
-        grid: ['광물', '광물', '', '광물', '막대', '', '', '막대', ''],
-        desc: '나무 원목과 목재 블록을 빠르게 캐고, PC에서는 방패를 무력화할 수도 있습니다.'
-      },
-      {
-        name: '방패 (Shield)',
-        category: '도구·무기',
-        station: '작업대 3×3',
-        itemId: 'shield',
-        grid: ['목재', '철괴', '목재', '목재', '목재', '목재', '', '목재', ''],
-        desc: '우클릭(PC) 또는 웅크리기(PE)로 스켈레톤 화살과 크리퍼 폭발 피해를 막아냅니다!'
-      },
-      {
-        name: '양동이 (Bucket)',
-        category: '도구·무기',
-        station: '작업대 3×3',
-        itemId: 'bucket',
-        grid: ['', '', '', '철괴', '', '철괴', '', '철괴', ''],
-        desc: '물이나 용암을 퍼 담습니다. 물 양동이는 낙하 데미지 방지와 네더 포탈 제작에 필수!'
-      },
-      {
-        name: '마법 부여대 (Enchanting Table)',
-        category: '양조·마법',
-        station: '작업대 3×3',
-        itemId: 'enchanting_table',
-        grid: ['', '책', '', '다이아', '흑요석', '다이아', '흑요석', '흑요석', '흑요석'],
-        desc: '주변에 책장 15개를 두르면 최대 30레벨 강력한 인챈트(행운, 효율, 수선 제외 등)를 부여합니다.'
-      },
-      {
-        name: '모루 (Anvil)',
-        category: '양조·마법',
-        station: '작업대 3×3',
-        itemId: 'anvil',
-        grid: ['철블록', '철블록', '철블록', '', '철괴', '', '철괴', '철괴', '철괴'],
-        desc: '마법 부여된 책(수선 등)을 장비에 합치거나 아이템 이름을 바꿉니다.'
-      },
-      {
-        name: '엔더의 눈 (Eye of Ender)',
-        category: '양조·마법',
-        station: '인벤토리 2×2 / 작업대',
-        itemId: 'ender_eye',
-        grid: ['블레이즈가루', '엔더진주', '', '', '', '', '', '', ''],
-        desc: '엔더 드래곤이 있는 요새(Stronghold) 방향을 찾고 엔드 차원문을 여는 핵심 아이템.'
-      }
+    const BASE_RECIPES = [
+      { name: '작업대', category: '기본·생존', station: '인벤토리 2×2', itemId: 'crafting_table', grid: ['목재', '목재', '', '목재', '목재', '', '', '', ''], desc: '3×3 조합을 가능하게 해주는 첫 번째 필수 블록.' },
+      { name: '막대기', category: '기본·생존', station: '인벤토리 2×2', itemId: 'stick', grid: ['목재', '', '', '목재', '', '', '', '', ''], desc: '모든 도구와 무기, 횃불의 손잡이(4개).' },
+      { name: '횃불', category: '기본·생존', station: '인벤토리 2×2', itemId: 'torch', grid: ['석탄', '', '', '막대', '', '', '', '', ''], desc: '주변을 밝혀 몬스터 스폰을 막아줍니다(4개).' },
+      { name: '랜턴', category: '기본·생존', station: '작업대 3×3', itemId: 'lantern', grid: ['철조각', '철조각', '철조각', '철조각', '횃불', '철조각', '철조각', '철조각', '철조각'], desc: '횃불보다 밝고 인테리어용으로 예쁜 조명.' },
+      { name: '모닥불', category: '기본·생존', station: '작업대 3×3', itemId: 'campfire', grid: ['', '막대', '', '막대', '석탄', '막대', '원목', '원목', '원목'], desc: '연료 없이 고기를 굽고 연기를 피우는 캠핑 블록.' },
+      { name: '침대', category: '기본·생존', station: '작업대 3×3', itemId: 'white_bed', grid: ['', '', '', '양털', '양털', '양털', '목재', '목재', '목재'], desc: '밤을 건너뛰고 사망 시 부활 지점을 저장.' },
+      { name: '사다리', category: '기본·생존', station: '작업대 3×3', itemId: 'stick', grid: ['막대', '', '막대', '막대', '막대', '막대', '막대', '', '막대'], desc: '수직 벽면을 오르내립니다(3개).' },
+      { name: '문', category: '기본·생존', station: '작업대 3×3', itemId: 'oak_door', grid: ['목재', '목재', '', '목재', '목재', '', '목재', '목재', ''], desc: '집 출입구용 문(3개).' },
+      { name: '보트', category: '이동·수송', station: '작업대 3×3', itemId: 'oak_boat', grid: ['', '', '', '목재', '', '목재', '목재', '목재', '목재'], desc: '바다·강을 빠르게 건너고 몹을 태울 수 있습니다.' },
+      { name: '광산 수레', category: '이동·수송', station: '작업대 3×3', itemId: 'minecart', grid: ['', '', '', '철괴', '', '철괴', '철괴', '철괴', '철괴'], desc: '레일 위를 달리는 수레.' },
+      { name: '레일', category: '이동·수송', station: '작업대 3×3', itemId: 'rail', grid: ['철괴', '', '철괴', '철괴', '막대', '철괴', '철괴', '', '철괴'], desc: '광산 수레가 달리는 철로(16개).' },
+      { name: '전동(가속) 레일', category: '이동·수송', station: '작업대 3×3', itemId: 'powered_rail', grid: ['금괴', '', '금괴', '금괴', '막대', '금괴', '금괴', '레드스톤', '금괴'], desc: '레드스톤 신호로 수레를 빠르게 가속(6개).' },
+      { name: '화로', category: '기능성 블록', station: '작업대 3×3', itemId: 'furnace', grid: ['조약돌', '조약돌', '조약돌', '조약돌', '', '조약돌', '조약돌', '조약돌', '조약돌'], desc: '광물을 제련하거나 음식을 굽는 필수 블록.' },
+      { name: '용광로', category: '기능성 블록', station: '작업대 3×3', itemId: 'blast_furnace', grid: ['철괴', '철괴', '철괴', '철괴', '화로', '철괴', '돌', '돌', '돌'], desc: '광물을 일반 화로보다 2배 빠르게 제련합니다.' },
+      { name: '훈연기', category: '기능성 블록', station: '작업대 3×3', itemId: 'smoker', grid: ['', '원목', '', '원목', '화로', '원목', '', '원목', ''], desc: '음식을 일반 화로보다 2배 빠르게 익힙니다.' },
+      { name: '상자', category: '기능성 블록', station: '작업대 3×3', itemId: 'chest', grid: ['목재', '목재', '목재', '목재', '', '목재', '목재', '목재', '목재'], desc: '아이템 27칸(두 개 붙이면 54칸) 보관.' },
+      { name: '통 (Barrel)', category: '기능성 블록', station: '작업대 3×3', itemId: 'barrel', grid: ['목재', '반블록', '목재', '목재', '', '목재', '목재', '반블록', '목재'], desc: '위에 블록이 있어도 열리는 어부 직업 블록.' },
+      { name: '엔더 상자', category: '기능성 블록', station: '작업대 3×3', itemId: 'ender_chest', grid: ['흑요석', '흑요석', '흑요석', '흑요석', '엔더의눈', '흑요석', '흑요석', '흑요석', '흑요석'], desc: '어디서 열어도 똑같은 개인 공유 창고가 열립니다.' },
+      { name: '셜커 상자', category: '기능성 블록', station: '작업대 3×3', itemId: 'shulker_box', grid: ['', '셜커껍질', '', '', '상자', '', '', '셜커껍질', ''], desc: '부숴도 내용물이 그대로 보관되는 휴대용 가방!' },
+      { name: '숫돌', category: '기능성 블록', station: '작업대 3×3', itemId: 'grindstone', grid: ['막대', '반블록', '막대', '목재', '', '목재', '', '', ''], desc: '장비 수리 및 마법 부여 제거(경험치 회수).' },
+      { name: '대장장이 작업대', category: '기능성 블록', station: '작업대 3×3', itemId: 'smithing_table', grid: ['철괴', '철괴', '', '목재', '목재', '', '목재', '목재', ''], desc: '다이아 장비를 네더라이트로 업그레이드합니다.' },
+      { name: '철퇴 (Mace)', category: '도구·무기', station: '작업대 3×3', itemId: 'mace', grid: ['', '무거운코어', '', '', '브리즈막대', '', '', '', ''], desc: '높은 곳에서 떨어지며 때리면 폭딜을 넣는 1.21 무기.' },
+      { name: '방패', category: '도구·무기', station: '작업대 3×3', itemId: 'shield', grid: ['목재', '철괴', '목재', '목재', '목재', '목재', '', '목재', ''], desc: '화살과 크리퍼 폭발 피해를 완벽 방어.' },
+      { name: '활', category: '도구·무기', station: '작업대 3×3', itemId: 'bow', grid: ['', '막대', '실', '막대', '', '실', '', '막대', '실'], desc: '원거리 화살 발사 무기.' },
+      { name: '화살', category: '도구·무기', station: '작업대 3×3', itemId: 'arrow', grid: ['', '부싯돌', '', '', '막대', '', '', '깃털', ''], desc: '활·석궁의 탄약(4개).' },
+      { name: '양동이', category: '도구·무기', station: '작업대 3×3', itemId: 'bucket', grid: ['', '', '', '철괴', '', '철괴', '', '철괴', ''], desc: '물·용암·우유를 퍼 담습니다.' },
+      { name: '부싯돌과 부시', category: '도구·무기', station: '인벤토리 2×2', itemId: 'flint_and_steel', grid: ['철괴', '', '', '', '부싯돌', '', '', '', ''], desc: '불을 붙이고 네더 포탈을 점화합니다.' },
+      { name: '피스톤', category: '레드스톤·기계', station: '작업대 3×3', itemId: 'piston', grid: ['목재', '목재', '목재', '조약돌', '철괴', '조약돌', '조약돌', '레드스톤', '조약돌'], desc: '신호를 받으면 앞 블록을 밀어냅니다.' },
+      { name: '관측기 (Observer)', category: '레드스톤·기계', station: '작업대 3×3', itemId: 'observer', grid: ['조약돌', '조약돌', '조약돌', '레드스톤', '레드스톤', '석영', '조약돌', '조약돌', '조약돌'], desc: '앞 블록의 상태 변화를 감지해 신호를 보냅니다.' },
+      { name: '발사기 (Dispenser)', category: '레드스톤·기계', station: '작업대 3×3', itemId: 'dispenser', grid: ['조약돌', '조약돌', '조약돌', '조약돌', '활', '조약돌', '조약돌', '레드스톤', '조약돌'], desc: '화살, 물 양동이, TNT 등을 작동시켜 발사합니다.' },
+      { name: 'TNT', category: '레드스톤·기계', station: '작업대 3×3', itemId: 'tnt', grid: ['화약', '모래', '화약', '모래', '화약', '모래', '화약', '모래', '화약'], desc: '폭발 블록.' },
+      { name: '호퍼', category: '레드스톤·기계', station: '작업대 3×3', itemId: 'hopper', grid: ['철괴', '', '철괴', '철괴', '상자', '철괴', '', '철괴', ''], desc: '아이템을 빨아들여 자동 이송합니다.' },
+      { name: '마법 부여대', category: '양조·마법', station: '작업대 3×3', itemId: 'enchanting_table', grid: ['', '책', '', '다이아', '흑요석', '다이아', '흑요석', '흑요석', '흑요석'], desc: '장비에 강력한 마법 부여.' },
+      { name: '모루', category: '양조·마법', station: '작업대 3×3', itemId: 'anvil', grid: ['철블록', '철블록', '철블록', '', '철괴', '', '철괴', '철괴', '철괴'], desc: '마법책 합성 및 장비 수리.' },
+      { name: '양조기', category: '양조·마법', station: '작업대 3×3', itemId: 'brewing_stand', grid: ['', '', '', '', '블레이즈', '', '조약돌', '조약돌', '조약돌'], desc: '물약(포션) 제조.' },
+      { name: '신호기 (Beacon)', category: '양조·마법', station: '작업대 3×3', itemId: 'beacon', grid: ['유리', '유리', '유리', '유리', '네더의별', '유리', '흑요석', '흑요석', '흑요석'], desc: '광물 피라미드 위에 올려 성급함·신속 등 영구 버프!' },
+      { name: '엔더의 눈', category: '양조·마법', station: '인벤토리 2×2', itemId: 'ender_eye', grid: ['블레이즈', '엔더진주', '', '', '', '', '', '', ''], desc: '요새 찾기 및 엔드 포탈 열기.' },
+      { name: '황금 사과', category: '음식·농사', station: '작업대 3×3', itemId: 'golden_apple', grid: ['금괴', '금괴', '금괴', '금괴', '사과', '금괴', '금괴', '금괴', '금괴'], desc: '재생·흡수 버프 및 좀비 주민 치료.' },
+      { name: '황금 당근', category: '음식·농사', station: '작업대 3×3', itemId: 'golden_carrot', grid: ['금조각', '금조각', '금조각', '금조각', '당근', '금조각', '금조각', '금조각', '금조각'], desc: '포만감 1위 최고급 식량 및 야간 투시 물약 재료.' },
+      { name: '빵', category: '음식·농사', station: '작업대 3×3', itemId: 'bread', grid: ['', '', '', '밀', '밀', '밀', '', '', ''], desc: '밀 3개로 만드는 기본 식량.' }
     ];
 
-    // =========================================================================
-    // 4. ITEMS ENCYCLOPEDIA DATASET
-    // =========================================================================
-    const ITEMS = [
-      { name: '참나무 원목', category: '블록·자원', idJE: 'minecraft:oak_log', idBE: 'oak_log', where: '숲/평원 바이옴 나무', use: '판자 4개로 분해해 모든 건축·도구 시작 재료로 사용' },
-      { name: '석탄 / 숯', category: '블록·자원', idJE: 'minecraft:coal', idBE: 'coal', where: '산·동굴 암석층(Y=0~256) 또는 화로에 원목 굽기', use: '횃불 제작 및 화로 연료(1개당 8개 제련)' },
-      { name: '철 주괴', category: '광물·장비', idJE: 'minecraft:iron_ingot', idBE: 'iron_ingot', where: 'Y=16 부근/산악 지대 철 원석 채굴 후 화로 제련', use: '철 곡괭이, 철 갑옷, 방패, 양동이, 모루 제작' },
-      { name: '다이아몬드', category: '광물·장비', idJE: 'minecraft:diamond', idBE: 'diamond', where: '지하 깊은 곳(추천: Y=-58 ~ -59 심층암층)에서 철 곡괭이 이상으로 채굴', use: '최상급 도구/갑옷, 마법 부여대, 주크박스 제작' },
-      { name: '네더라이트 주괴', category: '광물·장비', idJE: 'minecraft:netherite_ingot', idBE: 'netherite_ingot', where: '네더 Y=15 고대 잔해 채굴 → 파편 제련 + 금 주괴 4개 조합', use: '대장장이 작업대에서 다이아 장비 업그레이드(용암 면역)' },
-      { name: '흑요석', category: '블록·자원', idJE: 'minecraft:obsidian', idBE: 'obsidian', where: '용암 원천에 물을 부어 생성, 다이아 곡괭이 이상으로만 채굴 가능', use: '네더 차원문(최소 10개), 마법 부여대, 엔더 상자 제작' },
-      { name: '블레이즈 막대', category: '네더·엔드', idJE: 'minecraft:blaze_rod', idBE: 'blaze_rod', where: '네더 요새(Nether Fortress)의 블레이즈 처치', use: '양조기 제작 및 엔더의 눈 재료(블레이즈 가루)' },
-      { name: '엔더 진주', category: '네더·엔드', idJE: 'minecraft:ender_pearl', idBE: 'ender_pearl', where: '엔더맨 처치 또는 네더 뒤틀린 숲/피글린 물물교환', use: '던져서 순간이동 및 엔더의 눈 제작' },
-      { name: '겉날개 (Elytra)', category: '네더·엔드', idJE: 'minecraft:elytra', idBE: 'elytra', where: '엔더 드래곤 처치 후 엔드 도시(End City) 배 안의 액자', use: '폭죽 로켓과 함께 하늘을 자유롭게 활공' },
-      { name: '불사의 토템', category: '특수·커맨드', idJE: 'minecraft:totem_of_undying', idBE: 'totem_of_undying', where: '삼림 대저택 또는 마을 습격의 소환사(Evoker) 처치', use: '손에 들고 있으면 죽을 위기에서 1회 부활' },
-      { name: '명령 블록', category: '특수·커맨드', idJE: 'minecraft:command_block', idBE: 'command_block', where: '서바이벌 획득 불가 — /give 명령어로만 지급', use: '레드스톤 신호나 반복 실행으로 자동 명령어 시스템 구축' },
-      { name: '구운 소고기 (스테이크)', category: '음식·생존', idJE: 'minecraft:cooked_beef', idBE: 'cooked_beef', where: '소 처치 후 화로/모닥불에 굽기', use: '배고픔 8칸과 높은 포만감을 회복하는 최고의 가성비 음식' }
+    // 재료별 도구·무기(5종×5재료=25개) + 네더라이트(5개) + 방어구(4종×4재료=16개) + 네더라이트(4개) 개별 조합법 생성
+    const TOOL_TIERS = [
+      { ko: '나무', id: 'wooden', mat: '목재', desc: '초반 맨 처음 만드는 기본 도구' },
+      { ko: '돌', id: 'stone', mat: '조약돌', desc: '나무 다음 단계, 철 원석 채굴 가능' },
+      { ko: '철', id: 'iron', mat: '철괴', desc: '다이아·금·레드스톤 채굴 가능한 주력 도구' },
+      { ko: '금', id: 'golden', mat: '금괴', desc: '채굴 속도는 가장 빠르지만 내구도가 낮음' },
+      { ko: '다이아몬드', id: 'diamond', mat: '다이아', desc: '흑요석 채굴 가능·고내구도 상급 도구' }
+    ];
+    const TOOL_SHAPES = [
+      { ko: '곡괭이', id: 'pickaxe', grid: (m) => [m, m, m, '', '막대', '', '', '막대', ''] },
+      { ko: '검', id: 'sword', grid: (m) => ['', m, '', '', m, '', '', '막대', ''] },
+      { ko: '도끼', id: 'axe', grid: (m) => [m, m, '', m, '막대', '', '', '막대', ''] },
+      { ko: '삽', id: 'shovel', grid: (m) => ['', m, '', '', '막대', '', '', '막대', ''] },
+      { ko: '괭이', id: 'hoe', grid: (m) => [m, m, '', '', '막대', '', '', '막대', ''] }
+    ];
+    const ARMOR_TIERS = [
+      { ko: '가죽', id: 'leather', mat: '가죽', desc: '염색 가능·가루눈 빠짐 방지(부츠)' },
+      { ko: '철', id: 'iron', mat: '철괴', desc: '가성비 최고의 초반·중반 표준 방어구' },
+      { ko: '금', id: 'golden', mat: '금괴', desc: '네더 피글린 선공 방지용(부츠/투구 추천)' },
+      { ko: '다이아몬드', id: 'diamond', mat: '다이아', desc: '높은 방어력과 내구도를 가진 상급 방어구' }
+    ];
+    const ARMOR_SHAPES = [
+      { ko: '투구', id: 'helmet', grid: (m) => [m, m, m, m, '', m, '', '', ''] },
+      { ko: '흉갑', id: 'chestplate', grid: (m) => [m, '', m, m, m, m, m, m, m] },
+      { ko: '레깅스', id: 'leggings', grid: (m) => [m, m, m, m, '', m, m, '', m] },
+      { ko: '부츠', id: 'boots', grid: (m) => ['', '', '', m, '', m, m, '', m] }
     ];
 
+    const TIERED_RECIPES = [];
+    TOOL_TIERS.forEach(t => {
+      TOOL_SHAPES.forEach(s => {
+        TIERED_RECIPES.push({
+          name: `${t.ko} ${s.ko}`,
+          category: '도구·무기',
+          station: '작업대 3×3',
+          itemId: `${t.id}_${s.id}`,
+          grid: s.grid(t.mat),
+          desc: `${t.mat} + 막대기로 제작. ${t.desc}.`
+        });
+      });
+    });
+    TOOL_SHAPES.forEach(s => {
+      TIERED_RECIPES.push({
+        name: `네더라이트 ${s.ko}`,
+        category: '도구·무기',
+        station: '대장장이 작업대',
+        itemId: `netherite_${s.id}`,
+        grid: ['', '강화형판', '', `다이아${s.ko}`, '네더라이트', '', '', '', ''],
+        desc: `대장장이 작업대에서 다이아몬드 ${s.ko} + 네더라이트 주괴 + 강화 형판으로 업그레이드(용암 면역).`
+      });
+    });
+    ARMOR_TIERS.forEach(t => {
+      ARMOR_SHAPES.forEach(s => {
+        TIERED_RECIPES.push({
+          name: `${t.ko} ${s.ko}`,
+          category: '방어구',
+          station: '작업대 3×3',
+          itemId: `${t.id}_${s.id}`,
+          grid: s.grid(t.mat),
+          desc: `${t.mat} 재료로 제작. ${t.desc}.`
+        });
+      });
+    });
+    ARMOR_SHAPES.forEach(s => {
+      TIERED_RECIPES.push({
+        name: `네더라이트 ${s.ko}`,
+        category: '방어구',
+        station: '대장장이 작업대',
+        itemId: `netherite_${s.id}`,
+        grid: ['', '강화형판', '', `다이아${s.ko}`, '네더라이트', '', '', '', ''],
+        desc: `대장장이 작업대에서 다이아몬드 ${s.ko} + 네더라이트 주괴 + 강화 형판으로 업그레이드.`
+      });
+    });
+
+    const RECIPES = [...BASE_RECIPES, ...TIERED_RECIPES];
+
     // =========================================================================
-    // 5. SURVIVAL & HOW-TO GUIDE ("어떻게 어디서 뭘 해야 하는지")
+    // 5. EXPANDED ITEMS CATALOG (Including all individual tiers & command-only items!)
     // =========================================================================
+    const RAW_ITEMS = [
+      // 명령어 전용·크리에이티브 아이템
+      ['명령 블록', '명령어 전용', 'command_block', '서바이벌 획득 불가 (/give 전용)', '레드스톤 신호로 명령어 자동 실행'],
+      ['연쇄 명령 블록', '명령어 전용', 'chain_command_block', '서바이벌 획득 불가 (/give 전용)', '앞 명령 블록에 이어서 연쇄 실행'],
+      ['반복 명령 블록', '명령어 전용', 'repeating_command_block', '서바이벌 획득 불가 (/give 전용)', '매 틱(초당 20회) 명령어 반복 실행'],
+      ['명령 블록 광산 수레', '명령어 전용', 'command_block_minecart', '서바이벌 획득 불가 (/give 전용)', '레일을 타고 움직이며 명령어 실행'],
+      ['방벽 (Barrier)', '명령어 전용', 'barrier', '서바이벌 획득 불가 (/give 전용)', '투명하지만 통과할 수 없는 투명 벽'],
+      ['빛 블록 (Light)', '명령어 전용', 'light', '서바이벌 획득 불가 (/give 전용)', '보이지 않는 투명 광원(밝기 0~15)'],
+      ['구조물 블록', '명령어 전용', 'structure_block', '서바이벌 획득 불가 (/give 전용)', '건축물을 저장하고 불러오는 블록'],
+      ['구조물 공허', '명령어 전용', 'structure_void', '서바이벌 획득 불가 (/give 전용)', '구조물 불러올 때 덮어쓰지 않을 빈 공간'],
+      ['직소 블록', '명령어 전용', 'jigsaw', '서바이벌 획득 불가 (/give 전용)', '마을 등 무작위 구조물 연결 생성용'],
+      ['디버그 막대기 (PC)', '명령어 전용', 'debug_stick', 'PC 전용 /give 획득', '우클릭으로 블록 상태(방향·모양) 강제 변경'],
+      ['지식 책 (PC)', '명령어 전용', 'knowledge_book', 'PC 전용 /give 획득', '우클릭 시 지정된 조합법 해금'],
+      ['경계 블록 (PE)', '명령어 전용', 'border_block', 'PE 전용 /give 획득', '위아래 끝까지 이동을 막는 빨간 장벽'],
+      ['허용 블록 (PE)', '명령어 전용', 'allow', 'PE 전용 /give 획득', '방문자도 위에서 블록을 설치·파괴 가능'],
+      ['거부 블록 (PE)', '명령어 전용', 'deny', 'PE 전용 /give 획득', 'OP 외 플레이어의 블록 설치·파괴 금지'],
+      ['NPC 스폰 알 (PE)', '명령어 전용', 'npc_spawn_egg', 'PE 전용 /give 획득', '대화창과 명령어를 실행하는 NPC 소환'],
+      ['기반암 (Bedrock)', '명령어 전용', 'bedrock', '크리에이티브 / /give 획득', '서바이벌에서 절대 부술 수 없는 최하층 블록'],
+      ['몬스터 생성기', '명령어 전용', 'spawner', '크리에이티브 / /give 획득', '스폰 알을 넣어 원하는 몹 무한 생성'],
+      ['시련 생성기', '명령어 전용', 'trial_spawner', '시련의 전당 / /give', '플레이어 수에 맞춰 몹 소환 후 보상 드롭'],
+      ['인챈트 병', '명령어 전용', 'experience_bottle', '주민 거래 / /give', '던지면 경험치 구슬 생성'],
+      ['크리퍼 스폰 알', '명령어 전용', 'creeper_spawn_egg', '크리에이티브 / /give', '크리퍼 즉시 소환 (모든 몹 스폰 알 가능)'],
+      // 자연·블록
+      ['잔디 블록', '블록·건축', 'grass_block', '섬세한 손길 곡괭이로 채굴', '자연 지형·동물 목장 바닥'],
+      ['흙', '블록·건축', 'dirt', '지표면 어디서나 삽으로 채굴', '농사 경작지 및 임시 발판'],
+      ['조약돌', '블록·건축', 'cobblestone', '돌 채굴', '돌 도구, 화로, 피스톤, 건축'],
+      ['돌', '블록·건축', 'stone', '화로에 조약돌 굽기', '석재 벽돌, 용광로, 버튼 제작'],
+      ['심층암', '블록·건축', 'deepslate', 'Y=0 이하 지하 채굴', '어두운 건축 및 조약돌 대체'],
+      ['모래', '블록·건축', 'sand', '해변·사막에서 채굴', '유리 제련 및 TNT 제작'],
+      ['자갈', '블록·건축', 'gravel', '동굴·강바닥 채굴', '부싯돌 채집 및 콘크리트 제작'],
+      ['유리', '블록·건축', 'glass', '모래 화로 제련', '창문, 신호기, 물약병 제작'],
+      ['참나무 원목', '블록·건축', 'oak_log', '숲/평원 나무', '판자 4개로 분해·모든 제작 시작'],
+      ['참나무 판자', '블록·건축', 'oak_planks', '원목 분해', '작업대, 상자, 막대기, 집 건축'],
+      ['자작나무 원목', '블록·건축', 'birch_log', '자작나무 숲', '밝은 톤 건축 목재'],
+      ['가문비나무 원목', '블록·건축', 'spruce_log', '타이가 숲', '어두운 고급 건축 목재'],
+      ['벚나무 원목', '블록·건축', 'cherry_log', '벚나무 숲', '분홍빛 인기 인테리어 목재'],
+      ['양털 (하양)', '블록·건축', 'white_wool', '양 털 깎기 / 처치', '침대, 카펫, 그림 제작'],
+      ['흑요석', '블록·건축', 'obsidian', '용암+물 (다이아 곡괭이 채굴)', '네더 포탈, 마법 부여대, 엔더 상자'],
+      ['우는 흑요석', '블록·건축', 'crying_obsidian', '무너진 차원문 / 피글린 거래', '리스폰 정박기 제작'],
+      ['발광석', '블록·건축', 'glowstone', '네더 천장 채굴', '밝은 조명 블록 및 물약 강화'],
+      ['책장', '블록·건축', 'bookshelf', '목재 6 + 책 3', '마법 부여대 주변 배치(15개)'],
+      // 광물·주괴
+      ['석탄', '광물·주괴', 'coal', '산·동굴 채굴', '횃불 및 화로 연료'],
+      ['목탄', '광물·주괴', 'charcoal', '원목 화로 굽기', '석탄 대용 횃불·연료'],
+      ['구리 주괴', '광물·주괴', 'copper_ingot', '구리 원석 제련', '망원경, 피뢰침, 구리 전구'],
+      ['철 주괴', '광물·주괴', 'iron_ingot', '철 원석 제련', '철 장비, 방패, 양동이, 호퍼, 모루'],
+      ['금 주괴', '광물·주괴', 'gold_ingot', '금 원석 제련', '황금 사과, 가속 레일, 피글린 거래'],
+      ['다이아몬드', '광물·주괴', 'diamond', '지하 Y=-58 ~ -59 채굴', '최상급 도구·갑옷, 마법 부여대'],
+      ['에메랄드', '광물·주괴', 'emerald', '주민 거래 / 산악 채굴', '주민 거래 화폐'],
+      ['청금석', '광물·주괴', 'lapis_lazuli', '지하 Y=0 부근 채굴', '마법 부여대 인챈트 필수 재료'],
+      ['레드스톤 가루', '광물·주괴', 'redstone', '지하 Y=-59 부근 채굴', '모든 자동화 회로·기계'],
+      ['네더 석영', '광물·주괴', 'quartz', '네더 전역 채굴', '관측기, 비교기, 햇빛 감지기'],
+      ['자수정 조각', '광물·주괴', 'amethyst_shard', '지하 자수정 정동', '망원경, 색유리, 스컬크 센서 조율'],
+      ['네더라이트 주괴', '광물·주괴', 'netherite_ingot', '네더 Y=15 고대 잔해 + 금 4', '다이아 장비 최종 업그레이드'],
+      ['부싯돌', '광물·주괴', 'flint', '자갈 채굴 시 확률 드롭', '화살, 부싯돌과 부시 제작'],
+      // 특수 무기·도구
+      ['철퇴 (Mace)', '도구·무기', 'mace', '무거운 코어 + 브리즈 막대', '낙하 공격 시 엄청난 폭발 데미지'],
+      ['삼지창 (Trident)', '도구·무기', 'trident', '드라운드 처치 드롭', '집전(번개)·급류(수중 비행) 인챈트'],
+      ['활', '도구·무기', 'bow', '막대 3 + 실 3', '원거리 공격 주무기'],
+      ['석궁', '도구·무기', 'crossbow', '막대3+철괴+실2+철사덫', '폭죽 로켓 장전 발사 가능'],
+      ['화살', '도구·무기', 'arrow', '부싯돌 + 막대 + 깃털', '활·석궁 탄약'],
+      ['방패', '도구·무기', 'shield', '목재 6 + 철괴 1', '화살·크리퍼 폭발 방어'],
+      ['물 양동이', '도구·무기', 'water_bucket', '양동이 + 물', '낙하 데미지 무효화·용암 굳히기'],
+      ['용암 양동이', '도구·무기', 'lava_bucket', '양동이 + 용암', '화로 최고 지속 연료(100개 제련)'],
+      ['우유 양동이', '도구·무기', 'milk_bucket', '소에게 양동이 사용', '독·위더 등 모든 상태 효과 즉시 해제'],
+      ['부싯돌과 부시', '도구·무기', 'flint_and_steel', '철괴 + 부싯돌', '네더 포탈 점화 및 TNT 점화'],
+      ['가위', '도구·무기', 'shears', '철괴 2개 대각선', '양털, 나뭇잎 온전 채집'],
+      ['낚싯대', '도구·무기', 'fishing_rod', '막대 3 + 실 2', '물고기 및 마법책·안장 낚시'],
+      ['망원경', '도구·무기', 'spyglass', '자수정 1 + 구리 2', '먼 곳 확대 관찰'],
+      ['나침반', '도구·무기', 'compass', '철괴 4 + 레드스톤 1', '월드 스폰 방향 안내'],
+      ['폭죽 로켓', '도구·무기', 'firework_rocket', '종이 + 화약', '겉날개 활공 부스터 필수품'],
+      // 레드스톤·기계
+      ['작업대', '레드스톤·기계', 'crafting_table', '목재 4개', '3×3 조합'],
+      ['화로', '레드스톤·기계', 'furnace', '조약돌 8개', '제련 및 요리'],
+      ['용광로', '레드스톤·기계', 'blast_furnace', '철괴5+화로+매끈한돌3', '광물 2배속 제련'],
+      ['훈연기', '레드스톤·기계', 'smoker', '원목 4 + 화로', '음식 2배속 조리'],
+      ['상자', '레드스톤·기계', 'chest', '목재 8개', '아이템 보관'],
+      ['호퍼', '레드스톤·기계', 'hopper', '철괴 5 + 상자 1', '자동 아이템 이송'],
+      ['피스톤', '레드스톤·기계', 'piston', '목재3+조약돌4+철+레드스톤', '블록 밀기'],
+      ['끈적한 피스톤', '레드스톤·기계', 'sticky_piston', '피스톤 + 슬라임 볼', '블록 밀고 당기기'],
+      ['관측기', '레드스톤·기계', 'observer', '조약돌6+레드스톤2+석영', '블록 변화 감지'],
+      ['TNT', '레드스톤·기계', 'tnt', '화약 5 + 모래 4', '강력 폭발'],
+      ['레일', '레드스톤·기계', 'rail', '철괴 6 + 막대 1', '수레 이동 선로'],
+      ['전동 레일', '레드스톤·기계', 'powered_rail', '금괴6+막대+레드스톤', '수레 가속'],
+      ['광산 수레', '레드스톤·기계', 'minecart', '철괴 5개', '탑승 및 몹 수송'],
+      // 네더·엔드
+      ['블레이즈 막대', '네더·엔드', 'blaze_rod', '네더 요새 블레이즈 처치', '양조기 및 엔더의 눈 재료'],
+      ['엔더 진주', '네더·엔드', 'ender_pearl', '엔더맨 처치 / 피글린 거래', '던져서 순간이동'],
+      ['엔더의 눈', '네더·엔드', 'ender_eye', '블레이즈 가루 + 엔더 진주', '요새 찾기 & 엔드 포탈 오픈'],
+      ['네더의 별', '네더·엔드', 'nether_star', '위더 보스 처치', '신호기 핵심 재료'],
+      ['겉날개 (Elytra)', '네더·엔드', 'elytra', '엔드 도시 배 액자', '폭죽으로 하늘 비행'],
+      ['셜커 상자', '네더·엔드', 'shulker_box', '셜커 껍질 2 + 상자', '내용물 유지 휴대용 가방'],
+      ['엔더 상자', '네더·엔드', 'ender_chest', '흑요석 8 + 엔더의 눈', '어디서나 공유 개인 창고'],
+      ['브리즈 막대', '네더·엔드', 'breeze_rod', '시련의 전당 브리즈 처치', '돌풍구 및 철퇴 제작'],
+      ['무거운 코어', '네더·엔드', 'heavy_core', '불길한 금고', '철퇴 핵심 재료'],
+      // 특수·희귀
+      ['마법 부여대', '특수·희귀', 'enchanting_table', '책+다이아2+흑요석4', '장비 인챈트'],
+      ['모루', '특수·희귀', 'anvil', '철블록 3 + 철괴 4', '마법책 합치기 & 수리'],
+      ['대장장이 작업대', '특수·희귀', 'smithing_table', '철괴 2 + 목재 4', '네더라이트 업그레이드'],
+      ['양조기', '특수·희귀', 'brewing_stand', '블레이즈 막대 + 조약돌 3', '물약 제조'],
+      ['신호기 (Beacon)', '특수·희귀', 'beacon', '유리 5 + 네더의 별 + 흑요석 3', '성급함·신속·힘 영구 버프'],
+      ['전달체 (Conduit)', '특수·희귀', 'conduit', '바다의 심장 + 앵무조개 8', '수중 호흡·채굴·야간투시'],
+      ['불사의 토템', '특수·희귀', 'totem_of_undying', '대저택/습격 소환사 처치', '죽음 직전 1회 부활'],
+      ['드래곤 알', '특수·희귀', 'dragon_egg', '엔더 드래곤 첫 처치', '최고 희귀 트로피 블록'],
+      // 음식·농사
+      ['구운 소고기', '음식·농사', 'cooked_beef', '소고기 화로 구이', '배고픔 8칸 최고 가성비 식량'],
+      ['황금 당근', '음식·농사', 'golden_carrot', '금조각 8 + 당근', '포만감 1위 최고급 식량'],
+      ['황금 사과', '음식·농사', 'golden_apple', '금괴 8 + 사과', '전투 회복 및 좀비 주민 치료'],
+      ['마법 부여된 황금 사과', '특수·희귀', 'enchanted_golden_apple', '고대 도시/보루 상자', '최강의 생존·재생 버프'],
+      ['빵', '음식·농사', 'bread', '밀 3개 조합', '초반 농사 식량'],
+      ['케이크', '음식·농사', 'cake', '밀3+설탕2+우유3+달걀', '설치해서 나눠 먹는 케이크']
+    ];
+
+    // 도구 30종 + 방어구 20종 개별 아이템 자동 추가
+    [...TOOL_TIERS, { ko: '네더라이트', id: 'netherite', mat: '네더라이트', desc: '최종 티어 용암 면역' }].forEach(t => {
+      TOOL_SHAPES.forEach(s => {
+        RAW_ITEMS.push([`${t.ko} ${s.ko}`, '도구·무기', `${t.id}_${s.id}`, `${t.mat} 제작/업그레이드`, t.desc]);
+      });
+    });
+    [...ARMOR_TIERS, { ko: '네더라이트', id: 'netherite', mat: '네더라이트', desc: '최종 티어 밀치기 저항' }].forEach(t => {
+      ARMOR_SHAPES.forEach(s => {
+        RAW_ITEMS.push([`${t.ko} ${s.ko}`, '도구·무기', `${t.id}_${s.id}`, `${t.mat} 제작/업그레이드`, t.desc]);
+      });
+    });
+
+    const ITEMS = RAW_ITEMS.map(([name, category, id, where, use]) => ({
+      name, category, idJE: `minecraft:${id}`, idBE: id, where, use
+    }));
+
     const GUIDE_STEPS = [
-      {
-        step: '1단계 · 첫날 낮 (시작 & 기본 도구)',
-        where: '스폰 지점 주변 숲 / 평원',
-        what: '1) 맨손으로 나무 원목 4~5개 캐기 → 2) 인벤토리 2×2 칸에서 목재와 작업대 만들기 → 3) 작업대를 바닥에 놓고 나무 곡괭이 제작 → 4) 돌 11개를 캐서 돌 곡괭이·돌 검·돌 도끼·화로 만들기.',
-        tip: '석탄이 없으면 화로에 원목을 구워 목탄을 만들어 횃불을 꼭 챙기세요.'
-      },
-      {
-        step: '2단계 · 첫날 밤 (거점 & 생존)',
-        where: '안전한 동굴 입구나 평지 임시 집',
-        what: '양 3마리를 잡아 양털로 침대를 만들고(밤 스킵 + 스폰 저장), 철 원석 3개 이상을 구워 철 곡괭이와 방패를 우선 제작하세요.',
-        tip: '방패만 있어도 스켈레톤과 크리퍼를 거의 피해 없이 상대할 수 있습니다.'
-      },
-      {
-        step: '3단계 · 중반 광질 & 인챈트 (다이아몬드)',
-        where: '지하 Y=-58 ~ -59 (심층암 구간)',
-        what: '철 곡괭이로 다이아몬드와 레드스톤을 캐고, 물 양동이로 용암을 식혀 흑요석 14개 이상을 모읍니다. 마법 부여대와 책장 15개를 만들어 장비에 인챈트를 붙이세요.',
-        tip: '주민(사서) 거래로 "수선(Mending)" 마법책을 구하면 장비가 영구적으로 수리됩니다.'
-      },
-      {
-        step: '4단계 · 네더 지옥 탐험',
-        where: '흑요석 4×5 네더 포탈 너머 네더',
-        what: '금 부츠를 하나 착용해 피글린의 선공을 피하면서 네더 요새를 찾습니다. 블레이즈를 잡아 블레이즈 막대 7개 이상, 엔더맨(또는 피글린 거래)으로 엔더 진주 12개 이상을 모으세요.',
-        tip: '네더에서는 침대를 누르면 폭발하므로 절대 자려고 누우면 안 됩니다!'
-      },
-      {
-        step: '5단계 · 엔드 & 엔더 드래곤 엔딩',
-        where: '엔더의 눈이 안내하는 지하 요새(Stronghold) → 엔드',
-        what: '지상에서 엔더의 눈을 던져 따라가 지하 요새의 엔드 차원문을 엽니다. 엔드에서 흑요석 기둥 위의 엔드 수정을 활/눈덩이로 모두 파괴한 뒤 엔더 드래곤을 처치하세요.',
-        tip: '침대나 물 양동이, 활(무한/힘), 느린 낙하 물약을 챙기면 훨씬 안전합니다.'
-      }
+      { step: '1단계 · 첫날 낮 (시작 & 기본 도구)', where: '스폰 지점 주변 숲 / 평원', what: '1) 나무 원목 4~5개 캐기 → 2) 인벤토리 2×2에서 목재·작업대 제작 → 3) 작업대로 나무 곡괭이 제작 → 4) 돌 11개를 캐서 돌 곡괭이·돌 검·돌 도끼·화로 만들기.', tip: '석탄이 없으면 화로에 원목을 구워 목탄을 만들어 횃불을 꼭 챙기세요.' },
+      { step: '2단계 · 첫날 밤 (거점 & 생존)', where: '안전한 동굴 입구나 평지 임시 집', what: '양 3마리를 잡아 침대를 만들고(밤 스킵 + 스폰 저장), 철 원석 3개 이상을 구워 철 곡괭이와 방패를 우선 제작하세요.', tip: '방패만 있어도 스켈레톤과 크리퍼를 거의 피해 없이 막을 수 있습니다.' },
+      { step: '3단계 · 중반 광질 & 인챈트 (다이아몬드)', where: '지하 Y=-58 ~ -59 (심층암 구간)', what: '철 곡괭이로 다이아몬드와 레드스톤을 캐고, 물 양동이로 용암을 식혀 흑요석 14개 이상을 모읍니다. 마법 부여대와 책장 15개를 만들어 장비에 인챈트를 붙이세요.', tip: '주민(사서) 거래로 "수선(Mending)" 마법책을 구하면 장비가 영구적으로 수리됩니다.' },
+      { step: '4단계 · 네더 지옥 탐험', where: '흑요석 4×5 네더 포탈 너머 네더', what: '금 부츠를 하나 착용해 피글린 선공을 피하면서 네더 요새를 찾습니다. 블레이즈 막대 7개 이상, 엔더 진주 12개 이상을 모으세요.', tip: '네더에서는 침대를 누르면 폭발하므로 절대 자려고 누우면 안 됩니다!' },
+      { step: '5단계 · 엔드 & 엔더 드래곤 엔딩', where: '지하 요새(Stronghold) → 엔드', what: '지상에서 엔더의 눈을 던져 따라가 지하 요새의 엔드 차원문을 엽니다. 엔드 수정들을 파괴한 뒤 엔더 드래곤을 처치하세요.', tip: '물 양동이, 활(무한/힘), 느린 낙하 물약을 챙기면 훨씬 안전합니다.' }
     ];
 
     const GAMERULES = [
@@ -612,32 +895,21 @@
     ];
 
     const COMMAND_CATS = ['전체', '플레이어', '세계·환경', '블록·건축', '개체·몹', '고급·로직', 'PE 전용 연출', '서버·관리'];
-    const CRAFTING_CATS = ['전체', '기본·생존', '도구·무기', '기능성 블록', '양조·마법'];
-    const ITEM_CATS = ['전체', '블록·자원', '광물·장비', '네더·엔드', '음식·생존', '특수·커맨드'];
+    const CRAFTING_CATS = ['전체', '기본·생존', '이동·수송', '기능성 블록', '도구·무기', '방어구', '레드스톤·기계', '양조·마법', '음식·농사'];
+    const ITEM_CATS = ['전체', '명령어 전용', '블록·건축', '광물·주괴', '도구·무기', '레드스톤·기계', '네더·엔드', '특수·희귀', '음식·농사'];
 
     // =========================================================================
     // 6. STATE & STORAGE
     // =========================================================================
-    let state = {
-      tab: 'commands', // 'commands' | 'crafting' | 'items' | 'guide' | 'gamerules' | 'selectors'
-      edition: 'ALL',  // 'ALL' | 'BOTH' | 'JE' | 'BE' | 'FAV'
-      category: '전체',
-      query: '',
-      favorites: []
-    };
-
+    let state = { tab: 'commands', edition: 'ALL', category: '전체', query: '', favorites: [] };
     try {
       const saved = localStorage.getItem('mc_cmd_favorites');
       if (saved) state.favorites = JSON.parse(saved);
     } catch (e) {}
-
     function saveFavorites() {
       try { localStorage.setItem('mc_cmd_favorites', JSON.stringify(state.favorites)); } catch (e) {}
     }
 
-    // =========================================================================
-    // 7. DOM HELPERS & COPY
-    // =========================================================================
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const categoryFiltersEl = document.getElementById('categoryFilters');
@@ -661,18 +933,12 @@
     function escapeHtml(str) {
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
     function showToast(msg) {
       toastTextEl.textContent = msg;
-      toastEl.classList.remove('hidden');
-      toastEl.classList.add('flex', 'toast-anim');
+      toastEl.classList.remove('hidden'); toastEl.classList.add('flex', 'toast-anim');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.add('hidden');
-        toastEl.classList.remove('flex', 'toast-anim');
-      }, 1900);
+      toastTimer = setTimeout(() => { toastEl.classList.add('hidden'); toastEl.classList.remove('flex', 'toast-anim'); }, 1900);
     }
-
     function copyText(text, btnEl) {
       const done = () => {
         showToast('복사됨: ' + text);
@@ -681,90 +947,50 @@
           btnEl.dataset.origText = orig;
           btnEl.innerHTML = '✓ 복사됨';
           btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
-          setTimeout(() => {
-            btnEl.innerHTML = orig;
-            btnEl.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-500');
-          }, 1200);
+          setTimeout(() => { btnEl.innerHTML = orig; btnEl.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-500'); }, 1200);
         }
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      else fallbackCopy(text, done);
     }
-
     function fallbackCopy(text, cb) {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      cb();
+      document.body.removeChild(ta); cb();
     }
 
-    // =========================================================================
-    // 8. RENDER FUNCTIONS
-    // =========================================================================
     function renderTopControls() {
       favCountEl.textContent = state.favorites.length;
       clearSearchBtn.classList.toggle('hidden', state.query.length === 0);
 
-      // Top PE & PC Cards
       document.querySelectorAll('.edition-top-card').forEach((card) => {
-        const ed = card.dataset.edition;
-        const active = state.edition === ed;
-        if (ed === 'BE') {
-          card.className = active
-            ? 'edition-top-card text-left rounded-xl p-3.5 border-2 border-sky-400 bg-sky-950/60 shadow-lg transition flex items-center justify-between gap-3'
-            : 'edition-top-card text-left rounded-xl p-3.5 border border-white/15 bg-slate-950/60 hover:border-sky-400/60 transition flex items-center justify-between gap-3';
-        } else {
-          card.className = active
-            ? 'edition-top-card text-left rounded-xl p-3.5 border-2 border-emerald-400 bg-emerald-950/60 shadow-lg transition flex items-center justify-between gap-3'
-            : 'edition-top-card text-left rounded-xl p-3.5 border border-white/15 bg-slate-950/60 hover:border-emerald-400/60 transition flex items-center justify-between gap-3';
-        }
+        const ed = card.dataset.edition, active = state.edition === ed;
+        card.className = ed === 'BE'
+          ? (active ? 'edition-top-card text-left rounded-xl p-3.5 border-2 border-sky-400 bg-sky-950/60 shadow-lg transition flex items-center justify-between gap-3' : 'edition-top-card text-left rounded-xl p-3.5 border border-white/15 bg-slate-950/60 hover:border-sky-400/60 transition flex items-center justify-between gap-3')
+          : (active ? 'edition-top-card text-left rounded-xl p-3.5 border-2 border-emerald-400 bg-emerald-950/60 shadow-lg transition flex items-center justify-between gap-3' : 'edition-top-card text-left rounded-xl p-3.5 border border-white/15 bg-slate-950/60 hover:border-emerald-400/60 transition flex items-center justify-between gap-3');
       });
 
-      // Edition Pills
       document.querySelectorAll('.edition-btn').forEach((btn) => {
         const active = btn.dataset.edition === state.edition;
-        btn.className = active
-          ? 'edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow transition'
-          : 'edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition';
+        btn.className = active ? 'edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow transition' : 'edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition';
       });
 
-      // Edition Tip Banner
       if (state.edition === 'BE') {
-        editionTipBannerEl.innerHTML = `
-          <span>📱 <strong>PE(베드락) 사용법:</strong> 월드 설정 → <strong>치트 활성화</strong> 켜기 (주의: 치트를 켜면 해당 월드의 도전과제/업적이 비활성화됩니다). 채팅 아이콘 누르고 <code class="text-sky-300 font-mono">/</code> 붙여 입력!</span>
-        `;
+        editionTipBannerEl.innerHTML = `<span>📱 <strong>PE(베드락) 사용법:</strong> 월드 설정 → <strong>치트 활성화</strong> 켜기 (주의: 치트를 켜면 업적이 비활성화됩니다). 채팅창에 <code class="text-sky-300 font-mono">/</code> 붙여 입력!</span>`;
       } else if (state.edition === 'JE') {
-        editionTipBannerEl.innerHTML = `
-          <span>💻 <strong>PC(자바) 사용법:</strong> 새 월드 생성 시 <strong>명령어 허용</strong> 켜기 (이미 만든 월드는 <code class="text-emerald-300 font-mono">Esc → LAN 서버 열기 → 치트 허용</code>). 채팅창(<code class="text-emerald-300 font-mono">T</code>)에서 <code class="text-emerald-300 font-mono">Tab</code> 자동완성 지원!</span>
-        `;
+        editionTipBannerEl.innerHTML = `<span>💻 <strong>PC(자바) 사용법:</strong> 새 월드 생성 시 <strong>명령어 허용</strong> 켜기 (기존 월드는 <code class="text-emerald-300 font-mono">Esc → LAN 서버 열기 → 치트 허용</code>). 채팅(<code class="text-emerald-300 font-mono">T</code>)에서 <code class="text-emerald-300 font-mono">Tab</code> 자동완성!</span>`;
       } else {
-        editionTipBannerEl.innerHTML = `
-          <span>💡 <strong>공통 팁:</strong> 채팅창에서는 맨 앞에 <code class="text-emerald-300 font-mono">/</code> 를 붙이고, <strong>명령 블록</strong> 안에서는 <code class="text-emerald-300 font-mono">/</code> 를 빼도 작동합니다. 위의 <strong>PE 칸 / PC 칸</strong>을 누르면 버전에 맞게 걸러집니다.</span>
-        `;
+        editionTipBannerEl.innerHTML = `<span>💡 <strong>공통 팁:</strong> 채팅창에서는 맨 앞에 <code class="text-emerald-300 font-mono">/</code> 를 붙이고, <strong>명령 블록</strong> 안에서는 <code class="text-emerald-300 font-mono">/</code> 를 빼도 작동합니다.</span>`;
       }
 
-      // Main Tabs
       document.querySelectorAll('.main-tab').forEach((btn) => {
         const active = btn.dataset.tab === state.tab;
-        btn.className = active
-          ? 'main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition'
-          : 'main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition';
+        btn.className = active ? 'main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition' : 'main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition';
       });
 
-      // Category Sub-filters
-      let cats = [];
-      if (state.tab === 'commands') cats = COMMAND_CATS;
-      else if (state.tab === 'crafting') cats = CRAFTING_CATS;
-      else if (state.tab === 'items') cats = ITEM_CATS;
-
+      let cats = state.tab === 'commands' ? COMMAND_CATS : state.tab === 'crafting' ? CRAFTING_CATS : state.tab === 'items' ? ITEM_CATS : [];
       if (cats.length > 0) {
         if (!cats.includes(state.category)) state.category = '전체';
         categoryFiltersEl.classList.remove('hidden');
@@ -786,18 +1012,15 @@
         if (state.edition === 'FAV' && !state.favorites.includes(cmd.name)) return false;
         if (state.category !== '전체' && cmd.category !== state.category) return false;
         if (!q) return true;
-        return [cmd.name, ...(cmd.aliases || []), cmd.category, cmd.summary, cmd.syntaxJE || '', cmd.syntaxBE || '', cmd.exampleJE || '', cmd.exampleBE || '', cmd.diffNote || ''].join(' ').toLowerCase().includes(q);
+        return [cmd.name, cmd.category, cmd.summary, cmd.syntaxJE || '', cmd.syntaxBE || '', cmd.exampleJE || '', cmd.exampleBE || '', cmd.diffNote || ''].join(' ').toLowerCase().includes(q);
       });
 
       resultCountTextEl.textContent = `명령어 ${list.length}개`;
       emptyStateEl.classList.toggle('hidden', list.length > 0);
 
       views.commands.innerHTML = list.map((cmd) => {
-        const isFav = state.favorites.includes(cmd.name);
-        const hasJE = cmd.editions.includes('JE');
-        const hasBE = cmd.editions.includes('BE');
-        const showJE = hasJE && state.edition !== 'BE';
-        const showBE = hasBE && state.edition !== 'JE';
+        const isFav = state.favorites.includes(cmd.name), hasJE = cmd.editions.includes('JE'), hasBE = cmd.editions.includes('BE');
+        const showJE = hasJE && state.edition !== 'BE', showBE = hasBE && state.edition !== 'JE';
         const quickCopy = state.edition === 'BE' && hasBE ? cmd.exampleBE : (cmd.exampleJE || cmd.exampleBE);
 
         return `
@@ -805,10 +1028,7 @@
             <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="font-mono text-base sm:text-lg font-bold text-white">${escapeHtml(cmd.name)}</h3>
-                    ${(cmd.aliases || []).map(a => `<span class="font-mono text-xs text-slate-400">${escapeHtml(a)}</span>`).join('')}
-                  </div>
+                  <h3 class="font-mono text-base sm:text-lg font-bold text-white">${escapeHtml(cmd.name)}</h3>
                   <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                     ${hasJE ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">PC (Java)</span>` : ''}
                     ${hasBE ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">PE (Bedrock)</span>` : ''}
@@ -820,34 +1040,12 @@
                   <button type="button" data-copy="${escapeHtml(quickCopy)}" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-white/10 hover:bg-emerald-600 text-white transition">복사</button>
                 </div>
               </div>
-
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(cmd.summary)}</p>
-
               <div class="space-y-2">
-                ${showJE ? `
-                  <div class="rounded-xl bg-slate-950/85 border border-white/10 p-2.5 space-y-1">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-emerald-400">PC (Java)</span>
-                      <button type="button" data-copy="${escapeHtml(cmd.exampleJE)}" class="copy-btn text-[11px] px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:bg-emerald-600 text-slate-200 transition">복사</button>
-                    </div>
-                    <div class="font-mono text-[11px] text-slate-400 break-all">${escapeHtml(cmd.syntaxJE)}</div>
-                    <div class="font-mono text-xs text-emerald-300 break-all select-all">${escapeHtml(cmd.exampleJE)}</div>
-                  </div>
-                ` : ''}
-
-                ${showBE ? `
-                  <div class="rounded-xl bg-slate-950/85 border border-white/10 p-2.5 space-y-1">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-bold text-sky-400">PE (Bedrock)</span>
-                      <button type="button" data-copy="${escapeHtml(cmd.exampleBE)}" class="copy-btn text-[11px] px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:bg-sky-600 text-slate-200 transition">복사</button>
-                    </div>
-                    <div class="font-mono text-[11px] text-slate-400 break-all">${escapeHtml(cmd.syntaxBE)}</div>
-                    <div class="font-mono text-xs text-sky-300 break-all select-all">${escapeHtml(cmd.exampleBE)}</div>
-                  </div>
-                ` : ''}
+                ${showJE ? `<div class="rounded-xl bg-slate-950/85 border border-white/10 p-2.5 space-y-1"><div class="flex items-center justify-between"><span class="text-[11px] font-bold text-emerald-400">PC (Java)</span><button type="button" data-copy="${escapeHtml(cmd.exampleJE)}" class="copy-btn text-[11px] px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:bg-emerald-600 text-slate-200 transition">복사</button></div><div class="font-mono text-[11px] text-slate-400 break-all">${escapeHtml(cmd.syntaxJE)}</div><div class="font-mono text-xs text-emerald-300 break-all select-all">${escapeHtml(cmd.exampleJE)}</div></div>` : ''}
+                ${showBE ? `<div class="rounded-xl bg-slate-950/85 border border-white/10 p-2.5 space-y-1"><div class="flex items-center justify-between"><span class="text-[11px] font-bold text-sky-400">PE (Bedrock)</span><button type="button" data-copy="${escapeHtml(cmd.exampleBE)}" class="copy-btn text-[11px] px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:bg-sky-600 text-slate-200 transition">복사</button></div><div class="font-mono text-[11px] text-slate-400 break-all">${escapeHtml(cmd.syntaxBE)}</div><div class="font-mono text-xs text-sky-300 break-all select-all">${escapeHtml(cmd.exampleBE)}</div></div>` : ''}
               </div>
             </div>
-
             ${cmd.diffNote ? `<p class="text-[11px] text-amber-200 bg-amber-950/50 border border-amber-500/30 rounded-lg px-2.5 py-1.5">💡 ${escapeHtml(cmd.diffNote)}</p>` : ''}
           </article>
         `;
@@ -861,35 +1059,32 @@
         if (!q) return true;
         return [r.name, r.category, r.station, r.desc, ...r.grid].join(' ').toLowerCase().includes(q);
       });
-
       resultCountTextEl.textContent = `조합법 ${list.length}개`;
       emptyStateEl.classList.toggle('hidden', list.length > 0);
-
       views.crafting.innerHTML = list.map((r) => {
-        const giveCmd = state.edition === 'JE'
-          ? `/give @s minecraft:${r.itemId} 1`
-          : `/give @s ${r.itemId} 1`;
+        const giveCmd = state.edition === 'JE' ? `/give @s minecraft:${r.itemId} 1` : `/give @s ${r.itemId} 1`;
         return `
           <article class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md p-4 sm:p-5 flex flex-col sm:flex-row gap-4 shadow-lg">
-            <!-- 3x3 Crafting Grid -->
             <div class="shrink-0 flex flex-col items-center justify-center bg-slate-950/90 border border-white/10 rounded-xl p-2.5">
               <div class="grid grid-cols-3 gap-1">
                 ${r.grid.map((cell) => `
-                  <div class="w-12 h-12 rounded-md border ${cell ? 'border-emerald-500/40 bg-slate-800/90 text-emerald-200' : 'border-white/5 bg-slate-900/60 text-slate-600'} flex items-center justify-center text-[10px] font-semibold text-center p-1 leading-tight">
-                    ${cell ? escapeHtml(cell) : ''}
+                  <div class="w-12 h-12 rounded-md border ${cell ? 'border-emerald-500/40 bg-slate-800/90 text-emerald-200' : 'border-white/5 bg-slate-900/60'} flex flex-col items-center justify-center p-0.5">
+                    ${cell ? `${getItemIcon(cell, 24)}<span class="text-[9px] leading-none mt-0.5 truncate max-w-full">${escapeHtml(cell)}</span>` : ''}
                   </div>
                 `).join('')}
               </div>
               <span class="text-[10px] text-slate-400 mt-1.5">${escapeHtml(r.station)}</span>
             </div>
-
             <div class="flex-1 flex flex-col justify-between gap-2">
               <div>
                 <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-base font-bold text-white">${escapeHtml(r.name)}</h3>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-lg bg-slate-950/90 border border-white/15 flex items-center justify-center shrink-0">${getItemIcon(r.itemId, 28)}</div>
+                    <h3 class="text-base font-bold text-white">${escapeHtml(r.name)}</h3>
+                  </div>
                   <span class="px-2 py-0.5 rounded text-[11px] bg-white/10 text-slate-300 shrink-0">${escapeHtml(r.category)}</span>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">${escapeHtml(r.desc)}</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${escapeHtml(r.desc)}</p>
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
                 <code class="font-mono text-[11px] text-emerald-300 truncate">${escapeHtml(giveCmd)}</code>
@@ -908,19 +1103,19 @@
         if (!q) return true;
         return [it.name, it.category, it.idJE, it.idBE, it.where, it.use].join(' ').toLowerCase().includes(q);
       });
-
       resultCountTextEl.textContent = `아이템 ${list.length}개`;
       emptyStateEl.classList.toggle('hidden', list.length > 0);
-
       views.items.innerHTML = list.map((it) => {
-        const giveJE = `/give @s ${it.idJE} 1`;
-        const giveBE = `/give @s ${it.idBE} 1`;
+        const giveJE = `/give @s ${it.idJE} 1`, giveBE = `/give @s ${it.idBE} 1`;
         return `
           <article class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md p-4 flex flex-col justify-between gap-3 shadow-lg">
-            <div class="space-y-2">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-bold text-white">${escapeHtml(it.name)}</h3>
-                <span class="px-2 py-0.5 rounded text-[11px] bg-white/10 text-slate-300">${escapeHtml(it.category)}</span>
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-slate-950/90 border border-white/15 flex items-center justify-center shrink-0">${getItemIcon(it.idBE, 32)}</div>
+                  <h3 class="text-base font-bold text-white truncate">${escapeHtml(it.name)}</h3>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[11px] bg-white/10 text-slate-300 shrink-0">${escapeHtml(it.category)}</span>
               </div>
               <div class="text-xs space-y-1.5 text-slate-300">
                 <p><strong class="text-emerald-400">어디서 얻나:</strong> ${escapeHtml(it.where)}</p>
@@ -986,57 +1181,21 @@
       const list = GAMERULES.filter(g => !q || [g.key, g.legacy, g.be, g.desc].join(' ').toLowerCase().includes(q));
       resultCountTextEl.textContent = `게임 규칙 ${list.length}개`;
       emptyStateEl.classList.toggle('hidden', list.length > 0);
-      views.gamerules.innerHTML = `
-        <div class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md overflow-hidden divide-y divide-white/10">
-          ${list.map(g => {
-            const cmdPC = `/gamerule ${g.legacy} ${g.def === 'true' ? 'false' : 'true'}`;
-            const cmdPE = `/gamerule ${g.be} ${g.def === 'true' ? 'false' : 'true'}`;
-            return `
-              <div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-sm font-bold text-emerald-400">${escapeHtml(g.key)}</span>
-                    <span class="font-mono text-xs text-slate-400">PC: ${escapeHtml(g.legacy)}</span>
-                    <span class="font-mono text-xs text-sky-400">PE: ${escapeHtml(g.be)}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-white/10 text-[11px] font-mono">기본: ${escapeHtml(g.def)}</span>
-                  </div>
-                  <p class="text-xs text-slate-300">${escapeHtml(g.desc)}</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" data-copy="${escapeHtml(cmdPC)}" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs border border-white/15 bg-white/10 hover:bg-emerald-600 text-white transition">PC 복사</button>
-                  <button type="button" data-copy="${escapeHtml(cmdPE)}" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs border border-white/15 bg-white/10 hover:bg-sky-600 text-white transition">PE 복사</button>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+      views.gamerules.innerHTML = `<div class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md overflow-hidden divide-y divide-white/10">${list.map(g => {
+        const cmdPC = `/gamerule ${g.legacy} ${g.def === 'true' ? 'false' : 'true'}`, cmdPE = `/gamerule ${g.be} ${g.def === 'true' ? 'false' : 'true'}`;
+        return `<div class="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"><div class="space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="font-mono text-sm font-bold text-emerald-400">${escapeHtml(g.key)}</span><span class="font-mono text-xs text-slate-400">PC: ${escapeHtml(g.legacy)}</span><span class="font-mono text-xs text-sky-400">PE: ${escapeHtml(g.be)}</span><span class="px-1.5 py-0.5 rounded bg-white/10 text-[11px] font-mono">기본: ${escapeHtml(g.def)}</span></div><p class="text-xs text-slate-300">${escapeHtml(g.desc)}</p></div><div class="flex items-center gap-2 shrink-0"><button type="button" data-copy="${escapeHtml(cmdPC)}" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs border border-white/15 bg-white/10 hover:bg-emerald-600 text-white transition">PC 복사</button><button type="button" data-copy="${escapeHtml(cmdPE)}" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs border border-white/15 bg-white/10 hover:bg-sky-600 text-white transition">PE 복사</button></div></div>`;
+      }).join('')}</div>`;
     }
 
     function renderSelectors() {
       emptyStateEl.classList.add('hidden');
       resultCountTextEl.textContent = '대상 선택자 5종';
-      views.selectors.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          ${SELECTORS.map(s => `
-            <div class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md p-4 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-lg font-bold text-emerald-400">${escapeHtml(s.code)}</span>
-                <button type="button" data-copy="${escapeHtml(s.code)}" class="copy-btn px-2.5 py-1 rounded-lg text-xs border border-white/15 bg-white/10 hover:bg-emerald-600 text-white transition">복사</button>
-              </div>
-              <div class="text-sm font-semibold text-white">${escapeHtml(s.title)}</div>
-              <p class="text-xs text-slate-300">${escapeHtml(s.desc)}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      views.selectors.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${SELECTORS.map(s => `<div class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md p-4 space-y-1.5"><div class="flex items-center justify-between"><span class="font-mono text-lg font-bold text-emerald-400">${escapeHtml(s.code)}</span><button type="button" data-copy="${escapeHtml(s.code)}" class="copy-btn px-2.5 py-1 rounded-lg text-xs border border-white/15 bg-white/10 hover:bg-emerald-600 text-white transition">복사</button></div><div class="text-sm font-semibold text-white">${escapeHtml(s.title)}</div><p class="text-xs text-slate-300">${escapeHtml(s.desc)}</p></div>`).join('')}</div>`;
     }
 
     function renderAll() {
       renderTopControls();
-      Object.keys(views).forEach((k) => {
-        views[k].classList.toggle('hidden', k !== state.tab);
-      });
+      Object.keys(views).forEach((k) => views[k].classList.toggle('hidden', k !== state.tab));
       if (state.tab === 'commands') renderCommands();
       else if (state.tab === 'crafting') renderCrafting();
       else if (state.tab === 'items') renderItems();
@@ -1045,75 +1204,43 @@
       else if (state.tab === 'selectors') renderSelectors();
     }
 
-    // =========================================================================
-    // 9. EVENT LISTENERS
-    // =========================================================================
     searchInput.addEventListener('input', (e) => { state.query = e.target.value; renderAll(); });
     clearSearchBtn.addEventListener('click', () => { state.query = ''; searchInput.value = ''; searchInput.focus(); renderAll(); });
-
     document.getElementById('editionTopCards').addEventListener('click', (e) => {
       const card = e.target.closest('.edition-top-card');
       if (!card) return;
       state.edition = state.edition === card.dataset.edition ? 'ALL' : card.dataset.edition;
       renderAll();
     });
-
     document.getElementById('editionFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.edition-btn');
       if (!btn) return;
       state.edition = btn.dataset.edition;
       renderAll();
     });
-
     document.querySelectorAll('.main-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.tab = btn.dataset.tab;
-        state.category = '전체';
-        renderAll();
-      });
+      btn.addEventListener('click', () => { state.tab = btn.dataset.tab; state.category = '전체'; renderAll(); });
     });
-
     categoryFiltersEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.cat-btn');
       if (!btn) return;
       state.category = btn.dataset.cat;
       renderAll();
     });
-
     document.getElementById('resetAllFiltersBtn').addEventListener('click', () => {
-      state.query = '';
-      state.edition = 'ALL';
-      state.category = '전체';
-      searchInput.value = '';
-      renderAll();
+      state.query = ''; state.edition = 'ALL'; state.category = '전체'; searchInput.value = ''; renderAll();
     });
-
     document.querySelector('main').addEventListener('click', (e) => {
       const copyBtn = e.target.closest('.copy-btn');
       if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn); return; }
       const favBtn = e.target.closest('.fav-btn');
       if (favBtn) {
         const name = favBtn.dataset.fav;
-        if (state.favorites.includes(name)) {
-          state.favorites = state.favorites.filter(f => f !== name);
-          showToast(`${name} 즐겨찾기 해제`);
-        } else {
-          state.favorites.push(name);
-          showToast(`${name} 즐겨찾기 추가`);
-        }
-        saveFavorites();
-        renderAll();
+        if (state.favorites.includes(name)) { state.favorites = state.favorites.filter(f => f !== name); showToast(`${name} 즐겨찾기 해제`); }
+        else { state.favorites.push(name); showToast(`${name} 즐겨찾기 추가`); }
+        saveFavorites(); renderAll();
       }
     });
-
-    const githubModal = document.getElementById('githubModal');
-    const openModal = () => { githubModal.classList.remove('hidden'); githubModal.classList.add('flex'); };
-    const closeModal = () => { githubModal.classList.add('hidden'); githubModal.classList.remove('flex'); };
-    document.getElementById('openGithubModalBtn').addEventListener('click', openModal);
-    document.getElementById('closeGithubModalBtn').addEventListener('click', closeModal);
-    document.getElementById('confirmGithubModalBtn').addEventListener('click', closeModal);
-    githubModal.addEventListener('click', (e) => { if (e.target === githubModal) closeModal(); });
-
     renderAll();
   </script>
 </body>
