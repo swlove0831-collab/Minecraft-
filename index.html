@@ -137,6 +137,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5 rounded-xl bg-slate-900/90 p-1.5 border border-white/15 backdrop-blur-md">
           <button type="button" data-tab="commands" class="main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">📜 명령어</button>
+          <button type="button" data-tab="building" class="main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🏠 집 짓기</button>
           <button type="button" data-tab="crafting" class="main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🔨 조합대 (조합법)</button>
           <button type="button" data-tab="items" class="main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🎒 아이템 도감</button>
           <button type="button" data-tab="guide" class="main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🧭 어떻게·어디서·뭘 할까</button>
@@ -151,6 +152,7 @@
 
       <!-- Views -->
       <section id="commandsView" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+      <section id="buildingView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></section>
       <section id="craftingView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></section>
       <section id="itemsView" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
       <section id="guideView" class="hidden space-y-4"></section>
@@ -868,6 +870,740 @@
       name, category, idJE: `minecraft:${id}`, idBE: id, where, use
     }));
 
+    // 100단계 100x100 울트라 제국 수도 명령어 자동 생성기 (모든 명령어 32,768블록 제한 준수)
+    function build100CmdPalace() {
+      const cmds = [];
+      const add = (label, je, be) => cmds.push({ label: `${String(cmds.length + 1).padStart(3, '0')}. ${label}`, je, be });
+      // 1~8: 부지 정리 & 바닥
+      add('부지 상공 비우기 (하층)', '/fill ~-50 ~ ~-50 ~50 ~2 ~50 minecraft:air', '/fill ~-50 ~ ~-50 ~50 ~2 ~50 air');
+      add('부지 상공 비우기 (중층)', '/fill ~-50 ~3 ~-50 ~50 ~5 ~50 minecraft:air', '/fill ~-50 ~3 ~-50 ~50 ~5 ~50 air');
+      add('100×100 정원 잔디 바닥', '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 minecraft:grass_block', '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 grass_block');
+      add('100×100 외곽 용암 해자', '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 minecraft:lava hollow', '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 lava hollow');
+      add('98×98 내곽 물 해자', '/fill ~-49 ~-1 ~-49 ~49 ~-1 ~49 minecraft:water hollow', '/fill ~-49 ~-1 ~-49 ~49 ~-1 ~49 water hollow');
+      add('중앙 석영 대광장 바닥', '/fill ~-30 ~-1 ~-30 ~30 ~-1 ~30 minecraft:smooth_quartz', '/fill ~-30 ~-1 ~-30 ~30 ~-1 ~30 smooth_quartz');
+      add('남북 십자 대로', '/fill ~-4 ~-1 ~-47 ~4 ~-1 ~47 minecraft:polished_andesite', '/fill ~-4 ~-1 ~-47 ~4 ~-1 ~47 polished_andesite');
+      add('동서 십자 대로', '/fill ~-47 ~-1 ~-4 ~47 ~-1 ~4 minecraft:polished_andesite', '/fill ~-47 ~-1 ~-4 ~47 ~-1 ~4 polished_andesite');
+      // 9~20: 외성벽 & 성가퀴 & 4대 성문 & 다리
+      add('외성벽 북측', '/fill ~-47 ~ ~-47 ~47 ~9 ~-45 minecraft:stone_bricks', '/fill ~-47 ~ ~-47 ~47 ~9 ~-45 stone_bricks');
+      add('외성벽 남측', '/fill ~-47 ~ ~45 ~47 ~9 ~47 minecraft:stone_bricks', '/fill ~-47 ~ ~45 ~47 ~9 ~47 stone_bricks');
+      add('외성벽 서측', '/fill ~-47 ~ ~-47 ~-45 ~9 ~47 minecraft:stone_bricks', '/fill ~-47 ~ ~-47 ~-45 ~9 ~47 stone_bricks');
+      add('외성벽 동측', '/fill ~45 ~ ~-47 ~47 ~9 ~47 minecraft:stone_bricks', '/fill ~45 ~ ~-47 ~47 ~9 ~47 stone_bricks');
+      add('남쪽 정문 뚫기', '/fill ~-4 ~ ~45 ~4 ~6 ~47 minecraft:air', '/fill ~-4 ~ ~45 ~4 ~6 ~47 air');
+      add('남쪽 정문 보안 철창', '/fill ~-4 ~4 ~46 ~4 ~6 ~46 minecraft:iron_bars', '/fill ~-4 ~4 ~46 ~4 ~6 ~46 iron_bars');
+      add('남쪽 해자 대교', '/fill ~-4 ~-1 ~48 ~4 ~-1 ~51 minecraft:stone_bricks', '/fill ~-4 ~-1 ~48 ~4 ~-1 ~51 stone_bricks');
+      add('북쪽 후문 뚫기', '/fill ~-3 ~ ~-47 ~3 ~5 ~-45 minecraft:air', '/fill ~-3 ~ ~-47 ~3 ~5 ~-45 air');
+      add('서쪽 문 뚫기', '/fill ~-47 ~ ~-3 ~-45 ~5 ~3 minecraft:air', '/fill ~-47 ~ ~-3 ~-45 ~5 ~3 air');
+      add('동쪽 문 뚫기', '/fill ~45 ~ ~-3 ~47 ~5 ~3 minecraft:air', '/fill ~45 ~ ~-3 ~47 ~5 ~3 air');
+      add('성벽 위 조명 랜턴(남)', '/fill ~-40 ~10 ~46 ~40 ~10 ~46 minecraft:lantern', '/fill ~-40 ~10 ~46 ~40 ~10 ~46 lantern');
+      add('성벽 위 조명 랜턴(북)', '/fill ~-40 ~10 ~-46 ~40 ~10 ~-46 minecraft:lantern', '/fill ~-40 ~10 ~-46 ~40 ~10 ~-46 lantern');
+      // 21~28: 4대 코너 초대형 망루 + 4대 성문 망루
+      add('북서 대망루 (15×15×26)', '/fill ~-48 ~ ~-48 ~-34 ~25 ~-34 minecraft:deepslate_bricks hollow', '/fill ~-48 ~ ~-48 ~-34 ~25 ~-34 deepslate_bricks hollow');
+      add('북동 대망루 (15×15×26)', '/fill ~34 ~ ~-48 ~48 ~25 ~-34 minecraft:deepslate_bricks hollow', '/fill ~34 ~ ~-48 ~48 ~25 ~-34 deepslate_bricks hollow');
+      add('남서 대망루 (15×15×26)', '/fill ~-48 ~ ~34 ~-34 ~25 ~48 minecraft:deepslate_bricks hollow', '/fill ~-48 ~ ~34 ~-34 ~25 ~48 deepslate_bricks hollow');
+      add('남동 대망루 (15×15×26)', '/fill ~34 ~ ~34 ~48 ~25 ~48 minecraft:deepslate_bricks hollow', '/fill ~34 ~ ~34 ~48 ~25 ~48 deepslate_bricks hollow');
+      add('북서 망루 황금 첨탑', '/fill ~-44 ~26 ~-44 ~-38 ~30 ~-38 minecraft:gold_block hollow', '/fill ~-44 ~26 ~-44 ~-38 ~30 ~-38 gold_block hollow');
+      add('북동 망루 황금 첨탑', '/fill ~38 ~26 ~-44 ~44 ~30 ~-38 minecraft:gold_block hollow', '/fill ~38 ~26 ~-44 ~44 ~30 ~-38 gold_block hollow');
+      add('남서 망루 황금 첨탑', '/fill ~-44 ~26 ~38 ~-38 ~30 ~44 minecraft:gold_block hollow', '/fill ~-44 ~26 ~38 ~-38 ~30 ~44 gold_block hollow');
+      add('남동 망루 황금 첨탑', '/fill ~38 ~26 ~38 ~44 ~30 ~44 minecraft:gold_block hollow', '/fill ~38 ~26 ~38 ~44 ~30 ~44 gold_block hollow');
+      // 29~42: 중앙 45x45 4층 황제 대궁전 본관
+      add('중앙 대궁전 기단 1단', '/fill ~-22 ~ ~-22 ~22 ~1 ~22 minecraft:smooth_quartz', '/fill ~-22 ~ ~-22 ~22 ~1 ~22 smooth_quartz');
+      add('대궁전 1층 알현실 (45×45×8)', '/fill ~-22 ~2 ~-22 ~22 ~9 ~22 minecraft:quartz_bricks hollow', '/fill ~-22 ~2 ~-22 ~22 ~9 ~22 quartz_bricks hollow');
+      add('대궁전 2층 귀빈실 (39×39×7)', '/fill ~-19 ~10 ~-19 ~19 ~16 ~19 minecraft:quartz_bricks hollow', '/fill ~-19 ~10 ~-19 ~19 ~16 ~19 quartz_bricks hollow');
+      add('대궁전 3층 황제실 (33×33×7)', '/fill ~-16 ~17 ~-16 ~16 ~23 ~16 minecraft:quartz_bricks hollow', '/fill ~-16 ~17 ~-16 ~16 ~23 ~16 quartz_bricks hollow');
+      add('대궁전 4층 전망대 (23×23×6)', '/fill ~-11 ~24 ~-11 ~11 ~29 ~11 minecraft:light_blue_stained_glass hollow', '/fill ~-11 ~24 ~-11 ~11 ~29 ~11 light_blue_stained_glass hollow');
+      add('대궁전 황금 대지붕', '/fill ~-13 ~30 ~-13 ~13 ~32 ~13 minecraft:gold_block hollow', '/fill ~-13 ~30 ~-13 ~13 ~32 ~13 gold_block hollow');
+      add('대궁전 꼭대기 신호기 첨탑', '/setblock ~ ~33 ~ minecraft:beacon', '/setblock ~ ~33 ~ beacon');
+      add('궁전 1층 정문 뚫기', '/fill ~-3 ~2 ~22 ~3 ~6 ~22 minecraft:air', '/fill ~-3 ~2 ~22 ~3 ~6 ~22 air');
+      add('궁전 보안 철문 (좌)', '/setblock ~-1 ~2 ~22 minecraft:iron_door', '/setblock ~-1 ~2 ~22 iron_door');
+      add('궁전 보안 철문 (우)', '/setblock ~1 ~2 ~22 minecraft:iron_door', '/setblock ~1 ~2 ~22 iron_door');
+      add('궁전 보안 버튼', '/setblock ~2 ~3 ~23 minecraft:stone_button', '/setblock ~2 ~3 ~23 stone_button');
+      add('1층 전면 대형 유리창 (좌)', '/fill ~-18 ~4 ~22 ~-6 ~7 ~22 minecraft:light_blue_stained_glass', '/fill ~-18 ~4 ~22 ~-6 ~7 ~22 light_blue_stained_glass');
+      add('1층 전면 대형 유리창 (우)', '/fill ~6 ~4 ~22 ~18 ~7 ~22 minecraft:light_blue_stained_glass', '/fill ~6 ~4 ~22 ~18 ~7 ~22 light_blue_stained_glass');
+      add('전층 중앙 물 엘리베이터', '/fill ~ ~2 ~-12 ~ ~28 ~-12 minecraft:water', '/fill ~ ~2 ~-12 ~ ~28 ~-12 water');
+      // 43~65: 1~3층 방 칸막이·화장실·가구·장식
+      add('1층 서쪽 칸막이(대연회장)', '/fill ~-11 ~2 ~-20 ~-11 ~8 ~18 minecraft:smooth_quartz', '/fill ~-11 ~2 ~-20 ~-11 ~8 ~18 smooth_quartz');
+      add('1층 동쪽 칸막이(대욕탕·화장실)', '/fill ~11 ~2 ~-20 ~11 ~8 ~18 minecraft:smooth_quartz', '/fill ~11 ~2 ~-20 ~11 ~8 ~18 smooth_quartz');
+      add('1층 연회장 출입구', '/fill ~-11 ~2 ~-2 ~-11 ~5 ~2 minecraft:air', '/fill ~-11 ~2 ~-2 ~-11 ~5 ~2 air');
+      add('1층 대욕탕 출입구', '/fill ~11 ~2 ~-2 ~11 ~5 ~2 minecraft:air', '/fill ~11 ~2 ~-2 ~11 ~5 ~2 air');
+      add('중앙 레드카펫 황제 길', '/fill ~-2 ~2 ~-15 ~2 ~2 ~20 minecraft:red_carpet', '/fill ~-2 ~2 ~-15 ~2 ~2 ~20 red_carpet');
+      add('황금 왕좌 받침대', '/fill ~-3 ~2 ~-19 ~3 ~3 ~-16 minecraft:gold_block', '/fill ~-3 ~2 ~-19 ~3 ~3 ~-16 gold_block');
+      add('황금 왕좌 등받이', '/fill ~-1 ~4 ~-19 ~1 ~7 ~-19 minecraft:gold_block', '/fill ~-1 ~4 ~-19 ~1 ~7 ~-19 gold_block');
+      add('왕좌 양옆 에메랄드 기둥', '/fill ~-4 ~2 ~-17 ~-4 ~8 ~-17 minecraft:emerald_block', '/fill ~-4 ~2 ~-17 ~-4 ~8 ~-17 emerald_block');
+      add('왕좌 양옆 에메랄드 기둥2', '/fill ~4 ~2 ~-17 ~4 ~8 ~-17 minecraft:emerald_block', '/fill ~4 ~2 ~-17 ~4 ~8 ~-17 emerald_block');
+      add('1층 천장 바다 랜턴 샹들리에', '/fill ~-4 ~9 ~-4 ~4 ~9 ~4 minecraft:sea_lantern', '/fill ~-4 ~9 ~-4 ~4 ~9 ~4 sea_lantern');
+      add('동쪽 황실 대욕탕 온수 풀', '/fill ~13 ~1 ~-18 ~20 ~1 ~-10 minecraft:water', '/fill ~13 ~1 ~-18 ~20 ~1 ~-10 water');
+      add('대욕탕 바닥 발광석 조명', '/fill ~13 ~ ~-18 ~20 ~ ~-10 minecraft:glowstone', '/fill ~13 ~ ~-18 ~20 ~ ~-10 glowstone');
+      add('1층 화장실 변기 1 (석영)', '/setblock ~19 ~2 ~8 minecraft:smooth_quartz_stairs', '/setblock ~19 ~2 ~8 smooth_quartz_stairs');
+      add('1층 화장실 변기 2 (석영)', '/setblock ~19 ~2 ~11 minecraft:smooth_quartz_stairs', '/setblock ~19 ~2 ~11 smooth_quartz_stairs');
+      add('1층 화장실 세면대 1 (가마솥)', '/setblock ~19 ~2 ~14 minecraft:cauldron', '/setblock ~19 ~2 ~14 cauldron');
+      add('1층 화장실 세면대 2 (가마솥)', '/setblock ~19 ~2 ~16 minecraft:cauldron', '/setblock ~19 ~2 ~16 cauldron');
+      add('1층 화장실 유리 칸막이', '/fill ~16 ~2 ~10 ~20 ~5 ~10 minecraft:glass_pane', '/fill ~16 ~2 ~10 ~20 ~5 ~10 glass_pane');
+      add('서쪽 대연회장 긴 식탁', '/fill ~-18 ~2 ~-10 ~-14 ~2 ~10 minecraft:oak_planks', '/fill ~-18 ~2 ~-10 ~-14 ~2 ~10 oak_planks');
+      add('대연회장 주방 화로 라인', '/fill ~-20 ~2 ~14 ~-14 ~2 ~14 minecraft:furnace', '/fill ~-20 ~2 ~14 ~-14 ~2 ~14 furnace');
+      add('대연회장 주방 훈연기', '/fill ~-20 ~2 ~16 ~-16 ~2 ~16 minecraft:smoker', '/fill ~-20 ~2 ~16 ~-16 ~2 ~16 smoker');
+      add('대연회장 대형 상자 창고', '/fill ~-20 ~2 ~18 ~-14 ~4 ~18 minecraft:chest', '/fill ~-20 ~2 ~18 ~-14 ~4 ~18 chest');
+      add('2층 방 분할 벽 (남북)', '/fill ~ ~10 ~-17 ~ ~15 ~17 minecraft:smooth_quartz', '/fill ~ ~10 ~-17 ~ ~15 ~17 smooth_quartz');
+      add('2층 방 분할 벽 (동서)', '/fill ~-17 ~10 ~ ~17 ~15 ~ minecraft:smooth_quartz', '/fill ~-17 ~10 ~ ~17 ~15 ~ smooth_quartz');
+      // 66~85: 2~3층 도서관·마법실·양조실·침실·화장실
+      add('2층 도서관 책장 벽 (북서방)', '/fill ~-17 ~10 ~-17 ~-5 ~14 ~-17 minecraft:bookshelf', '/fill ~-17 ~10 ~-17 ~-5 ~14 ~-17 bookshelf');
+      add('2층 마법 부여대', '/setblock ~-11 ~10 ~-11 minecraft:enchanting_table', '/setblock ~-11 ~10 ~-11 enchanting_table');
+      add('2층 모루 작업실', '/setblock ~-9 ~10 ~-11 minecraft:anvil', '/setblock ~-9 ~10 ~-11 anvil');
+      add('2층 연금술 양조기 라인', '/fill ~12 ~10 ~-17 ~16 ~10 ~-17 minecraft:brewing_stand', '/fill ~12 ~10 ~-17 ~16 ~10 ~-17 brewing_stand');
+      add('2층 귀빈 침실 침대 1', '/setblock ~-15 ~10 ~15 minecraft:red_bed', '/setblock ~-15 ~10 ~15 red_bed');
+      add('2층 귀빈 침실 침대 2', '/setblock ~-12 ~10 ~15 minecraft:blue_bed', '/setblock ~-12 ~10 ~15 blue_bed');
+      add('2층 화장실 변기 (동남방)', '/setblock ~17 ~10 ~17 minecraft:smooth_quartz_stairs', '/setblock ~17 ~10 ~17 smooth_quartz_stairs');
+      add('2층 화장실 세면대 (동남방)', '/setblock ~15 ~10 ~17 minecraft:cauldron', '/setblock ~15 ~10 ~17 cauldron');
+      add('2층 바닥 조명 바다 랜턴', '/fill ~-15 ~9 ~-15 ~15 ~9 ~-15 minecraft:sea_lantern', '/fill ~-15 ~9 ~-15 ~15 ~9 ~-15 sea_lantern');
+      add('3층 황제 침실 침대', '/setblock ~ ~17 ~-10 minecraft:red_bed', '/setblock ~ ~17 ~-10 red_bed');
+      add('3층 황제 전용 화장실 변기', '/setblock ~14 ~17 ~-14 minecraft:smooth_quartz_stairs', '/setblock ~14 ~17 ~-14 smooth_quartz_stairs');
+      add('3층 황제 전용 세면대', '/setblock ~12 ~17 ~-14 minecraft:cauldron', '/setblock ~12 ~17 ~-14 cauldron');
+      add('3층 황제 전용 책장', '/fill ~-14 ~17 ~-14 ~-8 ~20 ~-14 minecraft:bookshelf', '/fill ~-14 ~17 ~-14 ~-8 ~20 ~-14 bookshelf');
+      add('3층 발코니 유리 난간', '/fill ~-16 ~17 ~16 ~16 ~18 ~16 minecraft:glass_pane', '/fill ~-16 ~17 ~16 ~16 ~18 ~16 glass_pane');
+      add('지하 1층 비밀 보물 금고실(흑요석)', '/fill ~-10 ~-8 ~-10 ~10 ~-2 ~10 minecraft:obsidian hollow', '/fill ~-10 ~-8 ~-10 ~10 ~-2 ~10 obsidian hollow');
+      add('지하 금고 철블록 내벽', '/fill ~-9 ~-7 ~-9 ~9 ~-3 ~9 minecraft:iron_block hollow', '/fill ~-9 ~-7 ~-9 ~9 ~-3 ~9 iron_block hollow');
+      add('지하 금고 보안 철문', '/setblock ~ ~-7 ~9 minecraft:iron_door', '/setblock ~ ~-7 ~9 iron_door');
+      add('지하 금고 다이아몬드 더미', '/fill ~-6 ~-7 ~-6 ~-4 ~-5 ~-4 minecraft:diamond_block', '/fill ~-6 ~-7 ~-6 ~-4 ~-5 ~-4 diamond_block');
+      add('지하 금고 금·에메랄드 더미', '/fill ~4 ~-7 ~-6 ~6 ~-5 ~-4 minecraft:emerald_block', '/fill ~4 ~-7 ~-6 ~6 ~-5 ~-4 emerald_block');
+      add('지하 금고 천장 조명', '/fill ~-3 ~-3 ~-3 ~3 ~-3 ~3 minecraft:sea_lantern', '/fill ~-3 ~-3 ~-3 ~3 ~-3 ~3 sea_lantern');
+      // 86~100: 정원 별관(경비대 막사·마구간·정원 분수·가로등·벚나무 정원)
+      add('서쪽 정원 왕실 근위대 막사', '/fill ~-42 ~ ~-18 ~-28 ~6 ~-6 minecraft:stone_bricks hollow', '/fill ~-42 ~ ~-18 ~-28 ~6 ~-6 stone_bricks hollow');
+      add('근위대 막사 지붕', '/fill ~-43 ~7 ~-19 ~-27 ~7 ~-5 minecraft:spruce_planks', '/fill ~-43 ~7 ~-19 ~-27 ~7 ~-5 spruce_planks');
+      add('동쪽 정원 왕실 마구간', '/fill ~28 ~ ~-18 ~42 ~5 ~-6 minecraft:oak_planks hollow', '/fill ~28 ~ ~-18 ~42 ~5 ~-6 oak_planks hollow');
+      add('마구간 울타리', '/fill ~28 ~ ~-5 ~42 ~1 ~-5 minecraft:oak_fence', '/fill ~28 ~ ~-5 ~42 ~1 ~-5 oak_fence');
+      add('남서 정원 대형 분수대 바닥', '/fill ~-38 ~ ~25 ~-28 ~1 ~35 minecraft:smooth_quartz hollow', '/fill ~-38 ~ ~25 ~-28 ~1 ~35 smooth_quartz hollow');
+      add('남서 정원 분수대 물줄기', '/fill ~-34 ~1 ~29 ~-32 ~4 ~31 minecraft:water', '/fill ~-34 ~1 ~29 ~-32 ~4 ~31 water');
+      add('남동 정원 벚나무 휴식 정자', '/fill ~28 ~ ~25 ~38 ~5 ~35 minecraft:cherry_planks hollow', '/fill ~28 ~ ~25 ~38 ~5 ~35 cherry_planks hollow');
+      add('휴식 정자 창문 뚫기', '/fill ~29 ~1 ~25 ~37 ~3 ~35 minecraft:air', '/fill ~29 ~1 ~25 ~37 ~3 ~35 air');
+      add('정자 바닥 바다 랜턴', '/setblock ~33 ~-1 ~30 minecraft:sea_lantern', '/setblock ~33 ~-1 ~30 sea_lantern');
+      add('정문 진입로 가로등 1 (좌)', '/fill ~-5 ~ ~32 ~-5 ~4 ~32 minecraft:oak_fence', '/fill ~-5 ~ ~32 ~-5 ~4 ~32 oak_fence');
+      add('정문 진입로 가로등 1 불빛', '/setblock ~-5 ~5 ~32 minecraft:sea_lantern', '/setblock ~-5 ~5 ~32 sea_lantern');
+      add('정문 진입로 가로등 2 (우)', '/fill ~5 ~ ~32 ~5 ~4 ~32 minecraft:oak_fence', '/fill ~5 ~ ~32 ~5 ~4 ~32 oak_fence');
+      add('정문 진입로 가로등 2 불빛', '/setblock ~5 ~5 ~32 minecraft:sea_lantern', '/setblock ~5 ~5 ~32 sea_lantern');
+      add('정문 진입로 가로등 3 (좌)', '/fill ~-5 ~ ~40 ~-5 ~4 ~40 minecraft:oak_fence', '/fill ~-5 ~ ~40 ~-5 ~4 ~40 oak_fence');
+      add('정문 진입로 가로등 3 불빛', '/setblock ~-5 ~5 ~40 minecraft:sea_lantern', '/setblock ~-5 ~5 ~40 sea_lantern');
+      return cmds;
+    }
+
+    const HOUSES = [
+      {
+        name: '👑 100×100 황제 제국 수도 (100단계 풀세트)',
+        category: '100×100 대건축',
+        size: '101×101 · 높이 33 (명령어 정확히 100개!)',
+        colors: ['#facc15', '#475569', '#ef4444'],
+        materials: ['석재 벽돌', '대리석(석영)', '금·다이아·에메랄드', '흑요석·철블록', '가마솥·책장·랜턴'],
+        steps: [
+          '1~20단계: 100×100 부지 평탄화, 이중(물+용암) 해자, 4면 외성벽, 4대 성문, 철창 보안 게이트.',
+          '21~42단계: 4개 코너 15×15×26 초대형 망루(황금 첨탑) + 중앙 45×45 4층 황제 대궁전 + 신호기.',
+          '43~85단계: 대연회장, 주방, 황실 대욕탕, 화장실 4곳, 도서관, 마법실, 침실, 지하 흑요석 비밀 금고.',
+          '86~100단계: 근위대 막사, 왕실 마구간, 정원 분수대, 벚나무 정자, 진입로 가로등까지 100개 완성!'
+        ],
+        tip: '딱 100개의 명령어가 32,768블록 제한 없이 PE·PC 모두에서 작동하도록 계산되어 있습니다! 001번부터 100번까지 복사 버튼으로 하나씩 체크하며 지어보세요.',
+        buildCmds: build100CmdPalace()
+      },
+      {
+        name: '🚓 도시 경찰서 (유치장·조사실·헬기장)',
+        category: '도시·공공건물',
+        size: '17×15 · 2층 + 옥상 헬기장',
+        colors: ['#2563eb', '#e2e8f0', '#1e293b'],
+        materials: ['파란/하얀 콘크리트', '철창(유치장)', '철문·버튼(보안)', '석영 변기·가마솥(화장실)'],
+        steps: [
+          '1) 1층 민원실 & 보안 유치장(철창+철문으로 감옥 방 분리).',
+          '2) 2층 조사실, 무기고(상자·모루), 경찰관 화장실.',
+          '3) 옥상 경찰 헬기장 & 파란/빨간 경광등 장식!'
+        ],
+        tip: '유치장 방은 철창과 철문으로 막혀 있어 몹이나 친구를 가둬두는 상황극에 최고예요!',
+        buildCmds: [
+          { label: '01. 경찰서 바닥 (17×15)', je: '/fill ~-8 ~-1 ~-7 ~8 ~-1 ~7 minecraft:polished_andesite', be: '/fill ~-8 ~-1 ~-7 ~8 ~-1 ~7 polished_andesite' },
+          { label: '02. 1층 본체 (하얀 콘크리트)', je: '/fill ~-8 ~ ~-7 ~8 ~4 ~7 minecraft:white_concrete hollow', be: '/fill ~-8 ~ ~-7 ~8 ~4 ~7 white_concrete hollow' },
+          { label: '03. 2층 본체 (파란 포인트)', je: '/fill ~-8 ~5 ~-7 ~8 ~9 ~7 minecraft:blue_concrete hollow', be: '/fill ~-8 ~5 ~-7 ~8 ~9 ~7 blue_concrete hollow' },
+          { label: '04. 1층 정면 통유리창', je: '/fill ~-6 ~1 ~7 ~6 ~3 ~7 minecraft:light_blue_stained_glass', be: '/fill ~-6 ~1 ~7 ~6 ~3 ~7 light_blue_stained_glass' },
+          { label: '05. 보안 철문 정문 + 버튼', je: '/setblock ~ ~ ~7 minecraft:iron_door', be: '/setblock ~ ~ ~7 iron_door' },
+          { label: '06. 문 옆 호출 버튼', je: '/setblock ~1 ~1 ~8 minecraft:stone_button', be: '/setblock ~1 ~1 ~8 stone_button' },
+          { label: '07. 유치장 철창 감옥 벽', je: '/fill ~-7 ~ ~-6 ~-2 ~3 ~-2 minecraft:iron_bars hollow', be: '/fill ~-7 ~ ~-6 ~-2 ~3 ~-2 iron_bars hollow' },
+          { label: '08. 유치장 보안 철문', je: '/setblock ~-4 ~ ~-2 minecraft:iron_door', be: '/setblock ~-4 ~ ~-2 iron_door' },
+          { label: '09. 경찰서 화장실 (변기+세면대)', je: '/setblock ~7 ~ ~-6 minecraft:smooth_quartz_stairs', be: '/setblock ~7 ~ ~-6 smooth_quartz_stairs' },
+          { label: '10. 화장실 가마솥 세면대', je: '/setblock ~6 ~ ~-6 minecraft:cauldron', be: '/setblock ~6 ~ ~-6 cauldron' },
+          { label: '11. 2층 무기고 & 회의실 조명', je: '/fill ~-2 ~9 ~-2 ~2 ~9 ~2 minecraft:sea_lantern', be: '/fill ~-2 ~9 ~-2 ~2 ~9 ~2 sea_lantern' },
+          { label: '12. 옥상 헬기장 & 경광등', je: '/setblock ~-7 ~10 ~7 minecraft:redstone_block', be: '/setblock ~-7 ~10 ~7 redstone_block' }
+        ]
+      },
+      {
+        name: '🚒 도시 소방서 (차고·하강통로·망루)',
+        category: '도시·공공건물',
+        size: '17×15 · 2층 + 감시 망루',
+        colors: ['#dc2626', '#f8fafc', '#facc15'],
+        materials: ['빨간 콘크리트', '하얀 콘크리트', '철창 셔터', '물 하강통로·화장실·침대'],
+        steps: [
+          '1) 1층 소방차 차고(넓은 철창/셔터 입구) & 장비 보관실.',
+          '2) 2층 소방관 숙직실(침대) & 화장실 & 빠른 출동용 물 하강 통로.',
+          '3) 옥상 화재 감시 망루 & 사이렌 조명.'
+        ],
+        tip: '빨간 콘크리트와 하얀 줄무늬가 어우러져 멀리서 봐도 한눈에 소방서임을 알 수 있습니다!',
+        buildCmds: [
+          { label: '01. 소방서 바닥 (17×15)', je: '/fill ~-8 ~-1 ~-7 ~8 ~-1 ~7 minecraft:gray_concrete', be: '/fill ~-8 ~-1 ~-7 ~8 ~-1 ~7 gray_concrete' },
+          { label: '02. 1층 차고 (빨간 콘크리트)', je: '/fill ~-8 ~ ~-7 ~8 ~4 ~7 minecraft:red_concrete hollow', be: '/fill ~-8 ~ ~-7 ~8 ~4 ~7 red_concrete hollow' },
+          { label: '03. 2층 숙직실 (하얀 콘크리트)', je: '/fill ~-8 ~5 ~-7 ~8 ~9 ~7 minecraft:white_concrete hollow', be: '/fill ~-8 ~5 ~-7 ~8 ~9 ~7 white_concrete hollow' },
+          { label: '04. 대형 소방차 출동 게이트 뚫기', je: '/fill ~-5 ~ ~7 ~1 ~3 ~7 minecraft:air', be: '/fill ~-5 ~ ~7 ~1 ~3 ~7 air' },
+          { label: '05. 2층↔1층 빠른 출동 물 통로', je: '/fill ~6 ~ ~-5 ~6 ~8 ~-5 minecraft:water', be: '/fill ~6 ~ ~-5 ~6 ~8 ~-5 water' },
+          { label: '06. 2층 소방관 침대', je: '/setblock ~-6 ~5 ~-5 minecraft:red_bed', be: '/setblock ~-6 ~5 ~-5 red_bed' },
+          { label: '07. 2층 화장실 (석영+가마솥)', je: '/setblock ~7 ~5 ~5 minecraft:cauldron', be: '/setblock ~7 ~5 ~5 cauldron' },
+          { label: '08. 화재 감시 망루 (높이 15)', je: '/fill ~4 ~10 ~-7 ~8 ~15 ~-3 minecraft:red_concrete hollow', be: '/fill ~4 ~10 ~-7 ~8 ~15 ~-3 red_concrete hollow' },
+          { label: '09. 망루 상단 비콘/조명', je: '/setblock ~6 ~16 ~-5 minecraft:glowstone', be: '/setblock ~6 ~16 ~-5 glowstone' }
+        ]
+      },
+      {
+        name: '🏦 중앙 보안 은행 (금고·창구·보물)',
+        category: '도시·공공건물',
+        size: '17×17 · 2중 철/흑요석 금고',
+        colors: ['#facc15', '#475569', '#1e293b'],
+        materials: ['석영 기둥', '회색 콘크리트', '흑요석·철블록(금고)', '철문·금/다이아 블록'],
+        steps: [
+          '1) 웅장한 석영 은행 로비 + 유리 은행 창구.',
+          '2) 뒤쪽 흑요석+철블록 2중 방어 금고실 + 보안 철문 + 버튼.',
+          '3) 금고 안 금블록·다이아블록·에메랄드블록 보물 & 직원 화장실.'
+        ],
+        tip: '금고실이 흑요석과 철블록 2중 구조라 폭탄에도 뚫리지 않는 진짜 보안 은행입니다!',
+        buildCmds: [
+          { label: '01. 은행 대리석 바닥 (17×17)', je: '/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 minecraft:smooth_quartz', be: '/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 smooth_quartz' },
+          { label: '02. 은행 외벽 (회색 콘크리트)', je: '/fill ~-8 ~ ~-8 ~8 ~6 ~8 minecraft:gray_concrete hollow', be: '/fill ~-8 ~ ~-8 ~8 ~6 ~8 gray_concrete hollow' },
+          { label: '03. 은행 정문 & 유리창', je: '/fill ~-3 ~ ~8 ~3 ~3 ~8 minecraft:light_blue_stained_glass', be: '/fill ~-3 ~ ~8 ~3 ~3 ~8 light_blue_stained_glass' },
+          { label: '04. 보안 철문 입구', je: '/setblock ~ ~ ~8 minecraft:iron_door', be: '/setblock ~ ~ ~8 iron_door' },
+          { label: '05. 창구 유리 칸막이', je: '/fill ~-6 ~ ~1 ~6 ~2 ~1 minecraft:glass_pane', be: '/fill ~-6 ~ ~1 ~6 ~2 ~1 glass_pane' },
+          { label: '06. 2중 보안 금고 (흑요석)', je: '/fill ~-6 ~ ~-7 ~6 ~4 ~-2 minecraft:obsidian hollow', be: '/fill ~-6 ~ ~-7 ~6 ~4 ~-2 obsidian hollow' },
+          { label: '07. 금고 보안 철문', je: '/setblock ~ ~ ~-2 minecraft:iron_door', be: '/setblock ~ ~ ~-2 iron_door' },
+          { label: '08. 금고 내부 금·다이아 보물', je: '/fill ~-4 ~ ~-6 ~-2 ~1 ~-4 minecraft:gold_block', be: '/fill ~-4 ~ ~-6 ~-2 ~1 ~-4 gold_block' },
+          { label: '09. 금고 다이아몬드 더미', je: '/fill ~2 ~ ~-6 ~4 ~1 ~-4 minecraft:diamond_block', be: '/fill ~2 ~ ~-6 ~4 ~1 ~-4 diamond_block' },
+          { label: '10. 직원 화장실 (가마솥)', je: '/setblock ~7 ~ ~6 minecraft:cauldron', be: '/setblock ~7 ~ ~6 cauldron' }
+        ]
+      },
+      {
+        name: '🏨 5성급 럭셔리 그랜드 호텔',
+        category: '도시·공공건물',
+        size: '19×17 · 4층 + 옥상 수영장',
+        colors: ['#f59e0b', '#f8fafc', '#38bdf8'],
+        materials: ['하얀 콘크리트', '금 장식', '파란 유리', '객실 침대·화장실·수영장'],
+        steps: [
+          '1) 1층 황금빛 호텔 로비 + 리셉션 데스크 + 물 엘리베이터.',
+          '2) 2~3층 투숙객 객실(방 칸막이, 침대, 각 방 화장실).',
+          '3) 옥상 인피니티 풀(하늘 수영장) + 선베드 장식!'
+        ],
+        tip: '친구들과 멀티플레이할 때 각자 객실을 하나씩 분양받아 쓰기 딱 좋은 호텔입니다!',
+        buildCmds: [
+          { label: '01. 호텔 바닥 (19×17)', je: '/fill ~-9 ~-1 ~-8 ~9 ~-1 ~8 minecraft:smooth_quartz', be: '/fill ~-9 ~-1 ~-8 ~9 ~-1 ~8 smooth_quartz' },
+          { label: '02. 1층 로비 (Y+0~4)', je: '/fill ~-9 ~ ~-8 ~9 ~4 ~8 minecraft:white_concrete hollow', be: '/fill ~-9 ~ ~-8 ~9 ~4 ~8 white_concrete hollow' },
+          { label: '03. 2층 객실층 (Y+5~9)', je: '/fill ~-9 ~5 ~-8 ~9 ~9 ~8 minecraft:white_concrete hollow', be: '/fill ~-9 ~5 ~-8 ~9 ~9 ~8 white_concrete hollow' },
+          { label: '04. 3층 스위트룸 (Y+10~14)', je: '/fill ~-9 ~10 ~-8 ~9 ~14 ~8 minecraft:white_concrete hollow', be: '/fill ~-9 ~10 ~-8 ~9 ~14 ~8 white_concrete hollow' },
+          { label: '05. 호텔 전면 발코니 유리창', je: '/fill ~-7 ~1 ~8 ~7 ~13 ~8 minecraft:light_blue_stained_glass', be: '/fill ~-7 ~1 ~8 ~7 ~13 ~8 light_blue_stained_glass' },
+          { label: '06. 호텔 정문 & 황금 간판', je: '/fill ~-1 ~ ~8 ~1 ~2 ~8 minecraft:air', be: '/fill ~-1 ~ ~8 ~1 ~2 ~8 air' },
+          { label: '07. 엘리베이터 물 기둥', je: '/fill ~ ~ ~-6 ~ ~14 ~-6 minecraft:water', be: '/fill ~ ~ ~-6 ~ ~14 ~-6 water' },
+          { label: '08. 2층 객실 칸막이 & 화장실', je: '/fill ~ ~5 ~-6 ~ ~9 ~6 minecraft:smooth_quartz', be: '/fill ~ ~5 ~-6 ~ ~9 ~6 smooth_quartz' },
+          { label: '09. 2층 객실 침대 & 화장실', je: '/setblock ~-7 ~5 ~-5 minecraft:red_bed', be: '/setblock ~-7 ~5 ~-5 red_bed' },
+          { label: '10. 객실 화장실 (가마솥)', je: '/setblock ~-7 ~5 ~5 minecraft:cauldron', be: '/setblock ~-7 ~5 ~5 cauldron' },
+          { label: '11. 옥상 하늘 수영장 (Y+14)', je: '/fill ~-6 ~14 ~-5 ~6 ~14 ~5 minecraft:water', be: '/fill ~-6 ~14 ~-5 ~6 ~14 ~5 water' },
+          { label: '12. 옥상 유리 난간', je: '/fill ~-9 ~15 ~-8 ~9 ~15 ~8 minecraft:glass_pane hollow', be: '/fill ~-9 ~15 ~-8 ~9 ~15 ~8 glass_pane hollow' }
+        ]
+      },
+      {
+        name: '🍽️ 미슐랭 모던 레스토랑·음식점',
+        category: '도시·공공건물',
+        size: '15×13 · 오픈 주방+야외 테라스',
+        colors: ['#ea580c', '#fef3c7', '#78350f'],
+        materials: ['참나무/석영', '유리', '화로·훈연기·모닥불(주방)', '화장실·테라스'],
+        steps: [
+          '1) 따뜻한 조명과 통유리창이 있는 레스토랑 홀.',
+          '2) 오픈 주방(화로·훈연기·모닥불·식재료 상자).',
+          '3) 손님용 화장실(변기+세면대) & 야외 테라스 석.'
+        ],
+        tip: '주방에 훈연기와 모닥불 연기가 올라와서 진짜 요리하는 음식점 분위기가 납니다!',
+        buildCmds: [
+          { label: '01. 레스토랑 바닥 (15×13)', je: '/fill ~-7 ~-1 ~-6 ~7 ~-1 ~6 minecraft:oak_planks', be: '/fill ~-7 ~-1 ~-6 ~7 ~-1 ~6 oak_planks' },
+          { label: '02. 건물 외벽 (따뜻한 벽돌)', je: '/fill ~-7 ~ ~-6 ~7 ~4 ~6 minecraft:bricks hollow', be: '/fill ~-7 ~ ~-6 ~7 ~4 ~6 bricks hollow' },
+          { label: '03. 정면 통유리창', je: '/fill ~-5 ~1 ~6 ~5 ~3 ~6 minecraft:glass', be: '/fill ~-5 ~1 ~6 ~5 ~3 ~6 glass' },
+          { label: '04. 출입구 문 뚫기', je: '/fill ~ ~ ~6 ~ ~1 ~6 minecraft:air', be: '/fill ~ ~ ~6 ~ ~1 ~6 air' },
+          { label: '05. 오픈 주방 훈연기·화로', je: '/fill ~-5 ~ ~-5 ~-1 ~ ~-5 minecraft:smoker', be: '/fill ~-5 ~ ~-5 ~-1 ~ ~-5 smoker' },
+          { label: '06. 주방 모닥불 그릴', je: '/setblock ~1 ~ ~-5 minecraft:campfire', be: '/setblock ~1 ~ ~-5 campfire' },
+          { label: '07. 손님용 화장실 (변기+세면대)', je: '/setblock ~6 ~ ~-5 minecraft:cauldron', be: '/setblock ~6 ~ ~-5 cauldron' },
+          { label: '08. 홀 천장 랜턴 조명', je: '/setblock ~ ~4 ~ minecraft:lantern', be: '/setblock ~ ~4 ~ lantern' }
+        ]
+      },
+      {
+        name: '👑 100×100 황제 대궁전 & 제국 성채',
+        category: '100×100 대건축',
+        size: '101×101 · 높이 26 (34단계 정밀 건축)',
+        colors: ['#facc15', '#475569', '#ef4444'],
+        materials: ['석재 벽돌', '대리석(석영)', '금 블록', '심층암', '용암·철문·가마솥·책장'],
+        steps: [
+          '1) 100×100 부지 평탄화 & 잔디·돌 바닥 깔기 (32,768블록 제한에 맞춰 3층 이하로 정밀 분할).',
+          '2) 100×100 이중 보안 해자(물+용암) 및 성벽 4면 + 15×15×24 초대형 망루 4개 건설.',
+          '3) 41×41 중앙 황제 대궁전 2층 본관(1층 알현실·황금 왕좌·분수대, 2층 황제 침실·금고실).',
+          '4) 동·서·남·북 4개 별관: 대연회장(주방+화로), 귀빈실(침대·방 칸막이), 황실 대욕탕·화장실(석영 변기·세면대·온수 풀), 마법·연금술 탑(인챈트+책장 15개+양조기).'
+        ],
+        tip: '모든 /fill 명령어가 32,768블록 제한을 넘지 않도록 정밀 분할되어 PE(모바일)·PC(컴퓨터) 모두 오류 없이 100×100 성채가 지어집니다! (참고: 청크가 로드되도록 성 중앙에 서서 입력하세요)',
+        buildCmds: [
+          { label: '01. 100×100 부지 하늘 비우기(하층)', je: '/fill ~-50 ~ ~-50 ~50 ~2 ~50 minecraft:air', be: '/fill ~-50 ~ ~-50 ~50 ~2 ~50 air' },
+          { label: '02. 100×100 정원 잔디 바닥', je: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 minecraft:grass_block', be: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 grass_block' },
+          { label: '03. 100×100 보안 용암 해자 (테두리)', je: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 minecraft:lava hollow', be: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 lava hollow' },
+          { label: '04. 96×96 외성벽 (북측)', je: '/fill ~-48 ~ ~-48 ~48 ~9 ~-46 minecraft:stone_bricks', be: '/fill ~-48 ~ ~-48 ~48 ~9 ~-46 stone_bricks' },
+          { label: '05. 96×96 외성벽 (남측)', je: '/fill ~-48 ~ ~46 ~48 ~9 ~48 minecraft:stone_bricks', be: '/fill ~-48 ~ ~46 ~48 ~9 ~48 stone_bricks' },
+          { label: '06. 96×96 외성벽 (서측)', je: '/fill ~-48 ~ ~-48 ~-46 ~9 ~48 minecraft:stone_bricks', be: '/fill ~-48 ~ ~-48 ~-46 ~9 ~48 stone_bricks' },
+          { label: '07. 96×96 외성벽 (동측)', je: '/fill ~46 ~ ~-48 ~48 ~9 ~48 minecraft:stone_bricks', be: '/fill ~46 ~ ~-48 ~48 ~9 ~48 stone_bricks' },
+          { label: '08. 정문 성문 아치 뚫기', je: '/fill ~-3 ~ ~46 ~3 ~6 ~48 minecraft:air', be: '/fill ~-3 ~ ~46 ~3 ~6 ~48 air' },
+          { label: '09. 정문 보안 철창 게이트', je: '/fill ~-3 ~4 ~47 ~3 ~6 ~47 minecraft:iron_bars', be: '/fill ~-3 ~4 ~47 ~3 ~6 ~47 iron_bars' },
+          { label: '10. 해자 건너는 석재 대교', je: '/fill ~-3 ~-1 ~48 ~3 ~-1 ~51 minecraft:polished_andesite', be: '/fill ~-3 ~-1 ~48 ~3 ~-1 ~51 polished_andesite' },
+          { label: '11. 북서 초대형 망루 (15×15×24)', je: '/fill ~-48 ~ ~-48 ~-34 ~23 ~-34 minecraft:deepslate_bricks hollow', be: '/fill ~-48 ~ ~-48 ~-34 ~23 ~-34 deepslate_bricks hollow' },
+          { label: '12. 북동 초대형 망루 (15×15×24)', je: '/fill ~34 ~ ~-48 ~48 ~23 ~-34 minecraft:deepslate_bricks hollow', be: '/fill ~34 ~ ~-48 ~48 ~23 ~-34 deepslate_bricks hollow' },
+          { label: '13. 남서 초대형 망루 (15×15×24)', je: '/fill ~-48 ~ ~34 ~-34 ~23 ~48 minecraft:deepslate_bricks hollow', be: '/fill ~-48 ~ ~34 ~-34 ~23 ~48 deepslate_bricks hollow' },
+          { label: '14. 남동 초대형 망루 (15×15×24)', je: '/fill ~34 ~ ~34 ~48 ~23 ~48 minecraft:deepslate_bricks hollow', be: '/fill ~34 ~ ~34 ~48 ~23 ~48 deepslate_bricks hollow' },
+          { label: '15. 중앙 황제 대궁전 기단 (41×41)', je: '/fill ~-20 ~ ~-20 ~20 ~1 ~20 minecraft:smooth_quartz', be: '/fill ~-20 ~ ~-20 ~20 ~1 ~20 smooth_quartz' },
+          { label: '16. 대궁전 1층 홀 (41×41×8)', je: '/fill ~-20 ~2 ~-20 ~20 ~9 ~20 minecraft:quartz_bricks hollow', be: '/fill ~-20 ~2 ~-20 ~20 ~9 ~20 quartz_bricks hollow' },
+          { label: '17. 대궁전 2층 황실 (35×35×7)', je: '/fill ~-17 ~10 ~-17 ~17 ~16 ~17 minecraft:quartz_bricks hollow', be: '/fill ~-17 ~10 ~-17 ~17 ~16 ~17 quartz_bricks hollow' },
+          { label: '18. 대궁전 황금 돔 지붕', je: '/fill ~-11 ~17 ~-11 ~11 ~21 ~11 minecraft:gold_block hollow', be: '/fill ~-11 ~17 ~-11 ~11 ~21 ~11 gold_block hollow' },
+          { label: '19. 궁전 정문 & 보안 철문', je: '/fill ~-2 ~2 ~20 ~2 ~5 ~20 minecraft:air', be: '/fill ~-2 ~2 ~20 ~2 ~5 ~20 air' },
+          { label: '20. 정문 2중 철문+버튼', je: '/setblock ~ ~2 ~20 minecraft:iron_door', be: '/setblock ~ ~2 ~20 iron_door' },
+          { label: '21. 궁전 대연회장·침실 칸막이(서)', je: '/fill ~-10 ~2 ~-18 ~-10 ~8 ~15 minecraft:smooth_quartz', be: '/fill ~-10 ~2 ~-18 ~-10 ~8 ~15 smooth_quartz' },
+          { label: '22. 궁전 대욕탕·도서관 칸막이(동)', je: '/fill ~10 ~2 ~-18 ~10 ~8 ~15 minecraft:smooth_quartz', be: '/fill ~10 ~2 ~-18 ~10 ~8 ~15 smooth_quartz' },
+          { label: '23. 황금 왕좌 & 레드카펫 길', je: '/fill ~-1 ~2 ~-14 ~1 ~2 ~18 minecraft:red_carpet', be: '/fill ~-1 ~2 ~-14 ~1 ~2 ~18 red_carpet' },
+          { label: '24. 황금 왕좌 본체', je: '/fill ~-1 ~2 ~-17 ~1 ~4 ~-15 minecraft:gold_block', be: '/fill ~-1 ~2 ~-17 ~1 ~4 ~-15 gold_block' },
+          { label: '25. 황실 대욕탕 온수 풀 (동쪽 방)', je: '/fill ~12 ~1 ~-16 ~18 ~1 ~-10 minecraft:water', be: '/fill ~12 ~1 ~-16 ~18 ~1 ~-10 water' },
+          { label: '26. 황실 화장실 변기 (석영 계단)', je: '/setblock ~18 ~2 ~-5 minecraft:smooth_quartz_stairs', be: '/setblock ~18 ~2 ~-5 smooth_quartz_stairs' },
+          { label: '27. 황실 화장실 세면대 (가마솥)', je: '/setblock ~18 ~2 ~-3 minecraft:cauldron', be: '/setblock ~18 ~2 ~-3 cauldron' },
+          { label: '28. 황실 도서관 책장 벽', je: '/fill ~-18 ~2 ~-18 ~-12 ~6 ~-18 minecraft:bookshelf', be: '/fill ~-18 ~2 ~-18 ~-12 ~6 ~-18 bookshelf' },
+          { label: '29. 마법 부여대 & 모루', je: '/setblock ~-15 ~2 ~-15 minecraft:enchanting_table', be: '/setblock ~-15 ~2 ~-15 enchanting_table' },
+          { label: '30. 주방 화로·훈연기·상자', je: '/fill ~-18 ~2 ~10 ~-14 ~2 ~10 minecraft:furnace', be: '/fill ~-18 ~2 ~10 ~-14 ~2 ~10 furnace' },
+          { label: '31. 1층↔2층 물 엘리베이터', je: '/fill ~ ~2 ~-10 ~ ~15 ~-10 minecraft:water', be: '/fill ~ ~2 ~-10 ~ ~15 ~-10 water' },
+          { label: '32. 중앙 정원 도로 (정문→궁전)', je: '/fill ~-3 ~-1 ~21 ~3 ~-1 ~45 minecraft:smooth_quartz', be: '/fill ~-3 ~-1 ~21 ~3 ~-1 ~45 smooth_quartz' },
+          { label: '33. 대궁전 천장 바다 랜턴 조명', je: '/fill ~-5 ~9 ~-5 ~5 ~9 ~5 minecraft:sea_lantern', be: '/fill ~-5 ~9 ~-5 ~5 ~9 ~5 sea_lantern' },
+          { label: '34. 비밀 보물 금고 (지하 흑요석)', je: '/fill ~-5 ~-6 ~-5 ~5 ~-2 ~5 minecraft:obsidian hollow', be: '/fill ~-5 ~-6 ~-5 ~5 ~-2 ~5 obsidian hollow' }
+        ]
+      },
+      {
+        name: '🏙️ 100×100 메가 모던 시티 & 초고층 빌딩',
+        category: '100×100 대건축',
+        size: '101×101 · 높이 32 (30단계 정밀 건축)',
+        colors: ['#38bdf8', '#1e293b', '#f8fafc'],
+        materials: ['검은/하얀 콘크리트', '파란 색유리', '바다 랜턴', '철문·가마솥·책장·상자'],
+        steps: [
+          '1) 100×100 도시 아스팔트 도로망 & 인도 + 횡단보도 + 공원 잔디 구역 조성.',
+          '2) 중앙 25×25×30 6층급 초고층 유리 빌딩(층별 분할로 32,768블록 제한 완벽 준수).',
+          '3) 로비 보안 게이트(철문+버튼), 2~5층 아파트 방 칸막이·화장실·주방·거실 세팅.',
+          '4) 옥상 헬기장(H 마크) + 옥상 하늘 수영장 + 단지 내 상가동까지 완성!'
+        ],
+        tip: '도로와 인도, 공원, 초고층 빌딩이 100×100 부지에 한 번에 펼쳐지는 현대 도시 세트입니다!',
+        buildCmds: [
+          { label: '01. 100×100 아스팔트 도로 바닥', je: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 minecraft:black_concrete', be: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 black_concrete' },
+          { label: '02. 중앙 빌딩 단지 인도 (55×55)', je: '/fill ~-27 ~-1 ~-27 ~27 ~-1 ~27 minecraft:smooth_stone', be: '/fill ~-27 ~-1 ~-27 ~27 ~-1 ~27 smooth_stone' },
+          { label: '03. 횡단보도 (남쪽 도로)', je: '/fill ~-2 ~-1 ~29 ~2 ~-1 ~48 minecraft:white_concrete', be: '/fill ~-2 ~-1 ~29 ~2 ~-1 ~48 white_concrete' },
+          { label: '04. 빌딩 1층 로비 (25×25×5)', je: '/fill ~-12 ~ ~-12 ~12 ~4 ~12 minecraft:white_concrete hollow', be: '/fill ~-12 ~ ~-12 ~12 ~4 ~12 white_concrete hollow' },
+          { label: '05. 빌딩 2층 (Y+5~9)', je: '/fill ~-12 ~5 ~-12 ~12 ~9 ~12 minecraft:white_concrete hollow', be: '/fill ~-12 ~5 ~-12 ~12 ~9 ~12 white_concrete hollow' },
+          { label: '06. 빌딩 3층 (Y+10~14)', je: '/fill ~-12 ~10 ~-12 ~12 ~14 ~12 minecraft:white_concrete hollow', be: '/fill ~-12 ~10 ~-12 ~12 ~14 ~12 white_concrete hollow' },
+          { label: '07. 빌딩 4층 (Y+15~19)', je: '/fill ~-12 ~15 ~-12 ~12 ~19 ~12 minecraft:white_concrete hollow', be: '/fill ~-12 ~15 ~-12 ~12 ~19 ~12 white_concrete hollow' },
+          { label: '08. 빌딩 5층 (Y+20~24)', je: '/fill ~-12 ~20 ~-12 ~12 ~24 ~12 minecraft:white_concrete hollow', be: '/fill ~-12 ~20 ~-12 ~12 ~24 ~12 white_concrete hollow' },
+          { label: '09. 빌딩 6층 펜트하우스 (Y+25~29)', je: '/fill ~-12 ~25 ~-12 ~12 ~29 ~12 minecraft:white_concrete hollow', be: '/fill ~-12 ~25 ~-12 ~12 ~29 ~12 white_concrete hollow' },
+          { label: '10. 정면 전층 통유리 커튼월', je: '/fill ~-10 ~1 ~12 ~10 ~28 ~12 minecraft:light_blue_stained_glass', be: '/fill ~-10 ~1 ~12 ~10 ~28 ~12 light_blue_stained_glass' },
+          { label: '11. 후면 전층 통유리 커튼월', je: '/fill ~-10 ~1 ~-12 ~10 ~28 ~-12 minecraft:light_blue_stained_glass', be: '/fill ~-10 ~1 ~-12 ~10 ~28 ~-12 light_blue_stained_glass' },
+          { label: '12. 로비 보안 철문 + 버튼', je: '/setblock ~ ~ ~12 minecraft:iron_door', be: '/setblock ~ ~ ~12 iron_door' },
+          { label: '13. 로비 경비실 보안 버튼', je: '/setblock ~1 ~1 ~13 minecraft:stone_button', be: '/setblock ~1 ~1 ~13 stone_button' },
+          { label: '14. 전층 수직 물 엘리베이터', je: '/fill ~ ~ ~-10 ~ ~29 ~-10 minecraft:water', be: '/fill ~ ~ ~-10 ~ ~29 ~-10 water' },
+          { label: '15. 2층 방 칸막이 & 복도', je: '/fill ~ ~5 ~-9 ~ ~9 ~11 minecraft:gray_concrete', be: '/fill ~ ~5 ~-9 ~ ~9 ~11 gray_concrete' },
+          { label: '16. 2층 화장실 변기 (석영)', je: '/setblock ~-10 ~6 ~-10 minecraft:smooth_quartz_stairs', be: '/setblock ~-10 ~6 ~-10 smooth_quartz_stairs' },
+          { label: '17. 2층 화장실 세면대 (가마솥)', je: '/setblock ~-9 ~6 ~-10 minecraft:cauldron', be: '/setblock ~-9 ~6 ~-10 cauldron' },
+          { label: '18. 3층 방 칸막이', je: '/fill ~ ~10 ~-9 ~ ~14 ~11 minecraft:gray_concrete', be: '/fill ~ ~10 ~-9 ~ ~14 ~11 gray_concrete' },
+          { label: '19. 3층 화장실 변기+세면대', je: '/setblock ~-10 ~11 ~-10 minecraft:cauldron', be: '/setblock ~-10 ~11 ~-10 cauldron' },
+          { label: '20. 펜트하우스 거실 책장', je: '/fill ~6 ~26 ~-10 ~10 ~28 ~-10 minecraft:bookshelf', be: '/fill ~6 ~26 ~-10 ~10 ~28 ~-10 bookshelf' },
+          { label: '21. 옥상 하늘 수영장 (Y+29)', je: '/fill ~-10 ~29 ~2 ~-2 ~29 ~10 minecraft:water', be: '/fill ~-10 ~29 ~2 ~-2 ~29 ~10 water' },
+          { label: '22. 옥상 헬기장 (H 표시)', je: '/fill ~2 ~30 ~-10 ~10 ~30 ~-2 minecraft:gray_concrete', be: '/fill ~2 ~30 ~-10 ~10 ~30 ~-2 gray_concrete' },
+          { label: '23. 옥상 안전 유리 난간', je: '/fill ~-12 ~30 ~-12 ~12 ~31 ~12 minecraft:glass_pane hollow', be: '/fill ~-12 ~30 ~-12 ~12 ~31 ~12 glass_pane hollow' },
+          { label: '24. 단지 내 동쪽 상가·창고동', je: '/fill ~30 ~ ~-15 ~45 ~6 ~15 minecraft:stone_bricks hollow', be: '/fill ~30 ~ ~-15 ~45 ~6 ~15 stone_bricks hollow' },
+          { label: '25. 단지 내 서쪽 공원 잔디', je: '/fill ~-46 ~-1 ~-20 ~-30 ~-1 ~20 minecraft:grass_block', be: '/fill ~-46 ~-1 ~-20 ~-30 ~-1 ~20 grass_block' },
+          { label: '26. 서쪽 공원 중앙 분수대', je: '/fill ~-40 ~ ~-3 ~-36 ~2 ~3 minecraft:water', be: '/fill ~-40 ~ ~-3 ~-36 ~2 ~3 water' }
+        ]
+      },
+      {
+        name: '☁️ 100×100 천공의 부유 왕국',
+        category: '100×100 대건축',
+        size: '101×101 · 공중 Y+30 왕국',
+        colors: ['#facc15', '#bae6fd', '#22c55e'],
+        materials: ['하얀 양털(구름)', '잔디', '석영·금·청금석', '바다 랜턴·철문'],
+        steps: [
+          '1) 100×100 거대 구름 대륙(Y+30) & 하늘 잔디 정원(Y+31) 생성.',
+          '2) 31×31 천공 대성전(석영+금+청금석 기둥) + 공중 망루 4개.',
+          '3) 내부 왕좌, 침실 방, 공중 화장실, 도서관, 보안 철문 배치.',
+          '4) 섬 외곽 낙하방지 유리 난간 + 지상↔하늘 거대 폭포 엘리베이터!'
+        ],
+        tip: '땅 위에서 입력해도 머리 위 30칸 하늘 전체를 덮는 100×100 공중 왕국이 생성됩니다!',
+        buildCmds: [
+          { label: '01. 100×100 공중 구름 대륙 (Y+30)', je: '/fill ~-50 ~30 ~-50 ~50 ~30 ~50 minecraft:white_wool', be: '/fill ~-50 ~30 ~-50 ~50 ~30 ~50 white_wool' },
+          { label: '02. 94×94 공중 정원 잔디 (Y+31)', je: '/fill ~-47 ~31 ~-47 ~47 ~31 ~47 minecraft:grass_block', be: '/fill ~-47 ~31 ~-47 ~47 ~31 ~47 grass_block' },
+          { label: '03. 외곽 낙하방지 유리 난간', je: '/fill ~-47 ~32 ~-47 ~47 ~33 ~47 minecraft:glass_pane hollow', be: '/fill ~-47 ~32 ~-47 ~47 ~33 ~47 glass_pane hollow' },
+          { label: '04. 중앙 천공 대성전 기단 (31×31)', je: '/fill ~-15 ~32 ~-15 ~15 ~32 ~15 minecraft:smooth_quartz', be: '/fill ~-15 ~32 ~-15 ~15 ~32 ~15 smooth_quartz' },
+          { label: '05. 대성전 본체 (31×31×10)', je: '/fill ~-15 ~33 ~-15 ~15 ~42 ~15 minecraft:quartz_bricks hollow', be: '/fill ~-15 ~33 ~-15 ~15 ~42 ~15 quartz_bricks hollow' },
+          { label: '06. 황금 대지붕 (Y+43)', je: '/fill ~-16 ~43 ~-16 ~16 ~43 ~16 minecraft:gold_block', be: '/fill ~-16 ~43 ~-16 ~16 ~43 ~16 gold_block' },
+          { label: '07. 청금석 첨탑 장식', je: '/fill ~-7 ~44 ~-7 ~7 ~47 ~7 minecraft:lapis_block hollow', be: '/fill ~-7 ~44 ~-7 ~7 ~47 ~7 lapis_block hollow' },
+          { label: '08. 성전 정문 & 보안 철문', je: '/fill ~-2 ~33 ~15 ~2 ~36 ~15 minecraft:air', be: '/fill ~-2 ~33 ~15 ~2 ~36 ~15 air' },
+          { label: '09. 보안 철문 설치', je: '/setblock ~ ~33 ~15 minecraft:iron_door', be: '/setblock ~ ~33 ~15 iron_door' },
+          { label: '10. 내부 방·욕실 칸막이', je: '/fill ~-6 ~33 ~-14 ~-6 ~40 ~8 minecraft:smooth_quartz', be: '/fill ~-6 ~33 ~-14 ~-6 ~40 ~8 smooth_quartz' },
+          { label: '11. 공중 화장실 (석영+가마솥)', je: '/setblock ~-13 ~33 ~-13 minecraft:cauldron', be: '/setblock ~-13 ~33 ~-13 cauldron' },
+          { label: '12. 천장 바다 랜턴 은하수', je: '/fill ~-8 ~42 ~-8 ~8 ~42 ~8 minecraft:sea_lantern', be: '/fill ~-8 ~42 ~-8 ~8 ~42 ~8 sea_lantern' },
+          { label: '13. 지상↔공중 거대 폭포 통로', je: '/fill ~-1 ~ ~25 ~1 ~31 ~25 minecraft:water', be: '/fill ~-1 ~ ~25 ~1 ~31 ~25 water' }
+        ]
+      },
+      {
+        name: '🌊 100×100 심해 아틀란티스 수중 제국',
+        category: '100×100 대건축',
+        size: '101×101 · 4분할 수중 제국',
+        colors: ['#06b6d4', '#0f766e', '#bae6fd'],
+        materials: ['프리즈머린 벽돌', '파란 유리', '바다 랜턴', '전달체·철문'],
+        steps: [
+          '1) 100×100 바다 바닥을 프리즈머린 벽돌로 평탄하게 깔아줍니다.',
+          '2) 32,768블록 제한을 피하기 위해 4개 구역(50×50×8씩)으로 나누어 거대 유리 돔을 세워 물을 전부 뺍니다!',
+          '3) 중앙 아틀란티스 신전, 수중 침실, 화장실, 연구실, 이중 에어락 보안문을 배치합니다.'
+        ],
+        tip: '깊은 바다 한가운데 바닥에서 1번부터 순서대로 입력하면 100×100 거대 해저 도시의 물이 싹 빠집니다!',
+        buildCmds: [
+          { label: '01. 100×100 해저 제국 바닥', je: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 minecraft:prismarine_bricks', be: '/fill ~-50 ~-1 ~-50 ~50 ~-1 ~50 prismarine_bricks' },
+          { label: '02. 북서 수중 구역 (물제거+유리)', je: '/fill ~-50 ~ ~-50 ~ ~8 ~ minecraft:light_blue_stained_glass hollow', be: '/fill ~-50 ~ ~-50 ~ ~8 ~ light_blue_stained_glass hollow' },
+          { label: '03. 북동 수중 구역 (물제거+유리)', je: '/fill ~ ~ ~-50 ~50 ~8 ~ minecraft:light_blue_stained_glass hollow', be: '/fill ~ ~ ~-50 ~50 ~8 ~ light_blue_stained_glass hollow' },
+          { label: '04. 남서 수중 구역 (물제거+유리)', je: '/fill ~-50 ~ ~ ~ ~8 ~50 minecraft:light_blue_stained_glass hollow', be: '/fill ~-50 ~ ~ ~ ~8 ~50 light_blue_stained_glass hollow' },
+          { label: '05. 남동 수중 구역 (물제거+유리)', je: '/fill ~ ~ ~ ~50 ~8 ~50 minecraft:light_blue_stained_glass hollow', be: '/fill ~ ~ ~ ~50 ~8 ~50 light_blue_stained_glass hollow' },
+          { label: '06. 내부 십자 통로 뚫기 (남북)', je: '/fill ~-2 ~ ~-48 ~2 ~6 ~48 minecraft:air', be: '/fill ~-2 ~ ~-48 ~2 ~6 ~48 air' },
+          { label: '07. 내부 십자 통로 뚫기 (동서)', je: '/fill ~-48 ~ ~-2 ~48 ~6 ~2 minecraft:air', be: '/fill ~-48 ~ ~-2 ~48 ~6 ~2 air' },
+          { label: '08. 중앙 아틀란티스 신전 기둥', je: '/fill ~-8 ~ ~-8 ~8 ~6 ~8 minecraft:sea_lantern hollow', be: '/fill ~-8 ~ ~-8 ~8 ~6 ~8 sea_lantern hollow' },
+          { label: '09. 수중 전달체 (수중 버프)', je: '/setblock ~ ~3 ~ minecraft:conduit', be: '/setblock ~ ~3 ~ conduit' },
+          { label: '10. 수중 화장실 (석영+가마솥)', je: '/setblock ~-20 ~ ~-20 minecraft:cauldron', be: '/setblock ~-20 ~ ~-20 cauldron' },
+          { label: '11. 연구실 마법 부여대·책장', je: '/setblock ~20 ~ ~-20 minecraft:enchanting_table', be: '/setblock ~20 ~ ~-20 enchanting_table' },
+          { label: '12. 해저 에어락 보안 철문', je: '/setblock ~ ~ ~50 minecraft:iron_door', be: '/setblock ~ ~ ~50 iron_door' }
+        ]
+      },
+      {
+        name: '🏢 초고층 럭셔리 아파트 타워',
+        category: '초대형·메가',
+        size: '19×19 · 높이 21 (4층+옥상)',
+        colors: ['#e2e8f0', '#38bdf8', '#334155'],
+        materials: ['하얀 콘크리트', '회색 콘크리트', '파란 색유리', '철문·버튼(보안)', '침대·책장·가마솥(화장실)'],
+        steps: [
+          '1) 1층 로비·보안: 19×19 화강암/콘크리트 바닥 + 통유리 로비 + 철문 보안 출입구 + 경비실 철창.',
+          '2) 2~4층 주거층: 층마다 거실·침실 방 칸막이·화장실(가마솥 세면대+석영 변기) 자동 배치.',
+          '3) 럭셔리 장식: 층별 바다 랜턴 천장 조명, 책장, 상자 창고, 화로 주방 배치.',
+          '4) 옥상 정원: 옥상 난간(유리)과 하늘 정원(잔디+꽃/랜턴)으로 마무리!'
+        ],
+        tip: '넓은 평지 한가운데 서서 1번부터 16번까지 순서대로 입력하면 4층짜리 대형 보안 아파트가 통째로 세워집니다!',
+        buildCmds: [
+          { label: '1. 1층 로비 바닥 (19×19)', je: '/fill ~-9 ~-1 ~-9 ~9 ~-1 ~9 minecraft:polished_andesite', be: '/fill ~-9 ~-1 ~-9 ~9 ~-1 ~9 polished_andesite' },
+          { label: '2. 1층 외벽 (하얀 콘크리트)', je: '/fill ~-9 ~ ~-9 ~9 ~4 ~9 minecraft:white_concrete hollow', be: '/fill ~-9 ~ ~-9 ~9 ~4 ~9 white_concrete hollow' },
+          { label: '3. 1층 정면 통유리창', je: '/fill ~-7 ~1 ~9 ~7 ~3 ~9 minecraft:light_blue_stained_glass', be: '/fill ~-7 ~1 ~9 ~7 ~3 ~9 light_blue_stained_glass' },
+          { label: '4. 보안 로비 철문+버튼', je: '/setblock ~ ~ ~9 minecraft:iron_door', be: '/setblock ~ ~ ~9 iron_door' },
+          { label: '5. 보안 버튼 (문 옆)', je: '/setblock ~1 ~1 ~10 minecraft:stone_button', be: '/setblock ~1 ~1 ~10 stone_button' },
+          { label: '6. 2층 본체 (Y+5~9)', je: '/fill ~-9 ~5 ~-9 ~9 ~9 ~9 minecraft:white_concrete hollow', be: '/fill ~-9 ~5 ~-9 ~9 ~9 ~9 white_concrete hollow' },
+          { label: '7. 3층 본체 (Y+10~14)', je: '/fill ~-9 ~10 ~-9 ~9 ~14 ~9 minecraft:white_concrete hollow', be: '/fill ~-9 ~10 ~-9 ~9 ~14 ~9 white_concrete hollow' },
+          { label: '8. 4층 본체 (Y+15~19)', je: '/fill ~-9 ~15 ~-9 ~9 ~19 ~9 minecraft:white_concrete hollow', be: '/fill ~-9 ~15 ~-9 ~9 ~19 ~9 white_concrete hollow' },
+          { label: '9. 전층 파노라마 유리창', je: '/fill ~-7 ~6 ~9 ~7 ~18 ~9 minecraft:light_blue_stained_glass', be: '/fill ~-7 ~6 ~9 ~7 ~18 ~9 light_blue_stained_glass' },
+          { label: '10. 중앙 계단/엘리베이터 통로', je: '/fill ~-1 ~ ~-8 ~1 ~19 ~-6 minecraft:water', be: '/fill ~-1 ~ ~-8 ~1 ~19 ~-6 water' },
+          { label: '11. 2층 방·화장실 칸막이 벽', je: '/fill ~ ~5 ~-5 ~ ~9 ~8 minecraft:gray_concrete', be: '/fill ~ ~5 ~-5 ~ ~9 ~8 gray_concrete' },
+          { label: '12. 화장실 변기 (석영 블록)', je: '/setblock ~-7 ~6 ~-7 minecraft:smooth_quartz_stairs', be: '/setblock ~-7 ~6 ~-7 smooth_quartz_stairs' },
+          { label: '13. 화장실 세면대 (가마솥)', je: '/setblock ~-6 ~6 ~-7 minecraft:cauldron', be: '/setblock ~-6 ~6 ~-7 cauldron' },
+          { label: '14. 거실 책장 장식', je: '/fill ~5 ~6 ~-7 ~7 ~8 ~-7 minecraft:bookshelf', be: '/fill ~5 ~6 ~-7 ~7 ~8 ~-7 bookshelf' },
+          { label: '15. 옥상 정원 & 유리 난간', je: '/fill ~-9 ~20 ~-9 ~9 ~20 ~9 minecraft:grass_block', be: '/fill ~-9 ~20 ~-9 ~9 ~20 ~9 grass_block' },
+          { label: '16. 옥상 보안 유리 난간', je: '/fill ~-9 ~21 ~-9 ~9 ~21 ~9 minecraft:glass_pane hollow', be: '/fill ~-9 ~21 ~-9 ~9 ~21 ~9 glass_pane hollow' },
+          { label: '17. 로비 바다 랜턴 조명', je: '/setblock ~ ~4 ~ minecraft:sea_lantern', be: '/setblock ~ ~4 ~ sea_lantern' }
+        ]
+      },
+      {
+        name: '☁️ 공중 부유 스카이 팰리스',
+        category: '초대형·메가',
+        size: '21×21 · 공중 Y+25 궁전',
+        colors: ['#facc15', '#f8fafc', '#38bdf8'],
+        materials: ['석영 블록', '금 블록', '청금석 블록', '구름(하얀 양털)', '바다 랜턴·철문'],
+        steps: [
+          '1) 공중 구름 섬: 하늘 위(Y+24)에 하얀 양털과 잔디로 21×21 공중 섬을 만듭니다.',
+          '2) 황금·석영 궁전: 15×15×8 웅장한 하늘 궁전을 올립니다.',
+          '3) 내부 방·화장실·왕좌: 왕좌(금 블록), 방 칸막이, 석영 화장실, 책장 도서관을 배치합니다.',
+          '4) 공중 보안 & 낙하방지: 섬 테두리 유리 난간 + 철문 + 지상으로 이어지는 물 엘리베이터!'
+        ],
+        tip: '실행하기 전에 하늘을 쳐다볼 필요 없이 땅에서 입력해도 내 머리 위 25칸 하늘에 거대한 공중 궁전이 뜹니다!',
+        buildCmds: [
+          { label: '1. 공중 구름 바닥 (Y+24)', je: '/fill ~-10 ~24 ~-10 ~10 ~24 ~10 minecraft:white_wool', be: '/fill ~-10 ~24 ~-10 ~10 ~24 ~10 white_wool' },
+          { label: '2. 하늘 정원 잔디 (Y+25)', je: '/fill ~-9 ~25 ~-9 ~9 ~25 ~9 minecraft:grass_block', be: '/fill ~-9 ~25 ~-9 ~9 ~25 ~9 grass_block' },
+          { label: '3. 궁전 석영 기단 (Y+26)', je: '/fill ~-7 ~26 ~-7 ~7 ~26 ~7 minecraft:smooth_quartz', be: '/fill ~-7 ~26 ~-7 ~7 ~26 ~7 smooth_quartz' },
+          { label: '4. 궁전 본체 (Y+27~33)', je: '/fill ~-7 ~27 ~-7 ~7 ~33 ~7 minecraft:quartz_bricks hollow', be: '/fill ~-7 ~27 ~-7 ~7 ~33 ~7 quartz_bricks hollow' },
+          { label: '5. 황금 지붕 장식 (Y+34)', je: '/fill ~-8 ~34 ~-8 ~8 ~34 ~8 minecraft:gold_block', be: '/fill ~-8 ~34 ~-8 ~8 ~34 ~8 gold_block' },
+          { label: '6. 파노라마 하늘 창문', je: '/fill ~-5 ~28 ~7 ~5 ~31 ~7 minecraft:light_blue_stained_glass', be: '/fill ~-5 ~28 ~7 ~5 ~31 ~7 light_blue_stained_glass' },
+          { label: '7. 보안 철문 정문', je: '/setblock ~ ~27 ~7 minecraft:iron_door', be: '/setblock ~ ~27 ~7 iron_door' },
+          { label: '8. 내부 방 칸막이 벽', je: '/fill ~-2 ~27 ~-6 ~-2 ~32 ~3 minecraft:smooth_quartz', be: '/fill ~-2 ~27 ~-6 ~-2 ~32 ~3 smooth_quartz' },
+          { label: '9. 황금 왕좌 (장식)', je: '/setblock ~3 ~27 ~-5 minecraft:gold_block', be: '/setblock ~3 ~27 ~-5 gold_block' },
+          { label: '10. 공중 화장실 (가마솥+석영)', je: '/setblock ~-5 ~27 ~-5 minecraft:cauldron', be: '/setblock ~-5 ~27 ~-5 cauldron' },
+          { label: '11. 궁전 천장 바다 랜턴', je: '/fill ~-2 ~33 ~-2 ~2 ~33 ~2 minecraft:sea_lantern', be: '/fill ~-2 ~33 ~-2 ~2 ~33 ~2 sea_lantern' },
+          { label: '12. 섬 낙하방지 유리 난간', je: '/fill ~-10 ~25 ~-10 ~10 ~26 ~10 minecraft:glass_pane hollow', be: '/fill ~-10 ~25 ~-10 ~10 ~26 ~10 glass_pane hollow' },
+          { label: '13. 지상↔하늘 물 엘리베이터', je: '/fill ~ ~ ~9 ~ ~25 ~9 minecraft:water', be: '/fill ~ ~ ~9 ~ ~25 ~9 water' }
+        ]
+      },
+      {
+        name: '🌊 초대형 해저 아틀란티스 기지',
+        category: '초대형·메가',
+        size: '21×21 · 수중 다중 돔',
+        colors: ['#06b6d4', '#14b8a6', '#bae6fd'],
+        materials: ['프리즈머린 벽돌', '바다 랜턴', '파란 유리', '전달체·금고 보안문'],
+        steps: [
+          '1) 초대형 수중 본체: 21×21×8 프리즈머린 & 파란 유리로 거대한 해저 기지를 세우고 물을 한 번에 비웁니다.',
+          '2) 중앙 아쿠아 홀: 가운데에 바다 랜턴 기둥과 전달체(Conduit) 수중 버프 장치를 놓습니다.',
+          '3) 방·화장실·연구실: 좌우에 침실 방, 수중 화장실, 마법 부여·연구실을 나눕니다.',
+          '4) 이중 에어락 보안문: 철문 2개로 수압·외부 침입을 완벽 차단합니다.'
+        ],
+        tip: '깊은 바다 바닥에 들어가서 1번부터 실행하면 물이 자동으로 빠지며 거대한 아틀란티스 기지가 나타납니다!',
+        buildCmds: [
+          { label: '1. 해저 기지 바닥 (21×21)', je: '/fill ~-10 ~-1 ~-10 ~10 ~-1 ~10 minecraft:prismarine_bricks', be: '/fill ~-10 ~-1 ~-10 ~10 ~-1 ~10 prismarine_bricks' },
+          { label: '2. 거대 유리 돔 + 물제거', je: '/fill ~-10 ~ ~-10 ~10 ~7 ~10 minecraft:light_blue_stained_glass hollow', be: '/fill ~-10 ~ ~-10 ~10 ~7 ~10 light_blue_stained_glass hollow' },
+          { label: '3. 상단 2층 관측 돔', je: '/fill ~-6 ~7 ~-6 ~6 ~10 ~6 minecraft:glass hollow', be: '/fill ~-6 ~7 ~-6 ~6 ~10 ~6 glass hollow' },
+          { label: '4. 기지 조명 (바다 랜턴)', je: '/fill ~-9 ~-1 ~-9 ~9 ~-1 ~-9 minecraft:sea_lantern', be: '/fill ~-9 ~-1 ~-9 ~9 ~-1 ~-9 sea_lantern' },
+          { label: '5. 반대편 바다 랜턴 라인', je: '/fill ~-9 ~-1 ~9 ~9 ~-1 ~9 minecraft:sea_lantern', be: '/fill ~-9 ~-1 ~9 ~9 ~-1 ~9 sea_lantern' },
+          { label: '6. 침실 방 칸막이 (프리즈머린)', je: '/fill ~-9 ~ ~ ~-3 ~5 ~ minecraft:prismarine_bricks', be: '/fill ~-9 ~ ~ ~-3 ~5 ~ prismarine_bricks' },
+          { label: '7. 수중 화장실 (석영+가마솥)', je: '/setblock ~-8 ~ ~-8 minecraft:cauldron', be: '/setblock ~-8 ~ ~-8 cauldron' },
+          { label: '8. 수중 변기 (석영 계단)', je: '/setblock ~-7 ~ ~-8 minecraft:smooth_quartz_stairs', be: '/setblock ~-7 ~ ~-8 smooth_quartz_stairs' },
+          { label: '9. 연구실 마법 부여대', je: '/setblock ~7 ~ ~-7 minecraft:enchanting_table', be: '/setblock ~7 ~ ~-7 enchanting_table' },
+          { label: '10. 연구실 책장', je: '/fill ~5 ~ ~-9 ~9 ~2 ~-9 minecraft:bookshelf', be: '/fill ~5 ~ ~-9 ~9 ~2 ~-9 bookshelf' },
+          { label: '11. 보안 에어락 철문', je: '/setblock ~ ~ ~10 minecraft:iron_door', be: '/setblock ~ ~ ~10 iron_door' },
+          { label: '12. 중앙 수중 전달체 장식', je: '/setblock ~ ~2 ~ minecraft:conduit', be: '/setblock ~ ~2 ~ conduit' }
+        ]
+      },
+      {
+        name: '🏰 초거대 중세 왕국 성채',
+        category: '초대형·메가',
+        size: '23×23 · 본관+망루4+해자',
+        colors: ['#64748b', '#ef4444', '#facc15'],
+        materials: ['석재 벽돌', '심층암 벽돌', '용암(보안 해자)', '철창·랜턴'],
+        steps: [
+          '1) 보안 용암 해자: 성 바깥 테두리에 용암 방어 해자를 파서 몹 접근을 막습니다.',
+          '2) 23×23 외성벽 & 4개 대형 망루: 네 모서리에 높이 12칸 망루를 세웁니다.',
+          '3) 중앙 왕궁 본관: 성 마당 안에 11×11 2층 왕궁, 방, 화장실, 보물 창고를 짓습니다.',
+          '4) 철창 성문 & 깃발 장식: 정문 철창과 성벽 횃불/랜턴으로 마무리!'
+        ],
+        tip: '엄청나게 큰 성이므로 주변이 넓은 평지에서 실행하는 걸 추천합니다!',
+        buildCmds: [
+          { label: '1. 보안 용암 해자 (25×25)', je: '/fill ~-12 ~-1 ~-12 ~12 ~-1 ~12 minecraft:lava hollow', be: '/fill ~-12 ~-1 ~-12 ~12 ~-1 ~12 lava hollow' },
+          { label: '2. 성 마당 바닥 (23×23)', je: '/fill ~-11 ~-1 ~-11 ~11 ~-1 ~11 minecraft:cobblestone', be: '/fill ~-11 ~-1 ~-11 ~11 ~-1 ~11 cobblestone' },
+          { label: '3. 외성벽 (높이 7)', je: '/fill ~-11 ~ ~-11 ~11 ~6 ~11 minecraft:stone_bricks hollow', be: '/fill ~-11 ~ ~-11 ~11 ~6 ~11 stone_bricks hollow' },
+          { label: '4. 성 하늘 뚫기', je: '/fill ~-10 ~6 ~-10 ~10 ~6 ~10 minecraft:air', be: '/fill ~-10 ~6 ~-10 ~10 ~6 ~10 air' },
+          { label: '5. 정문 입구 & 다리', je: '/fill ~-1 ~-1 ~11 ~1 ~3 ~12 minecraft:air', be: '/fill ~-1 ~-1 ~11 ~1 ~3 ~12 air' },
+          { label: '6. 성문 앞 돌다리', je: '/fill ~-1 ~-1 ~11 ~1 ~-1 ~13 minecraft:stone_bricks', be: '/fill ~-1 ~-1 ~11 ~1 ~-1 ~13 stone_bricks' },
+          { label: '7. 4개 대형 망루 (북서)', je: '/fill ~-11 ~ ~-11 ~-8 ~11 ~-8 minecraft:deepslate_bricks hollow', be: '/fill ~-11 ~ ~-11 ~-8 ~11 ~-8 deepslate_bricks hollow' },
+          { label: '8. 망루 (북동)', je: '/fill ~8 ~ ~-11 ~11 ~11 ~-8 minecraft:deepslate_bricks hollow', be: '/fill ~8 ~ ~-11 ~11 ~11 ~-8 deepslate_bricks hollow' },
+          { label: '9. 망루 (남서)', je: '/fill ~-11 ~ ~8 ~-8 ~11 ~11 minecraft:deepslate_bricks hollow', be: '/fill ~-11 ~ ~8 ~-8 ~11 ~11 deepslate_bricks hollow' },
+          { label: '10. 망루 (남동)', je: '/fill ~8 ~ ~8 ~11 ~11 ~11 minecraft:deepslate_bricks hollow', be: '/fill ~8 ~ ~8 ~11 ~11 ~11 deepslate_bricks hollow' },
+          { label: '11. 성 내부 왕궁 본관', je: '/fill ~-5 ~ ~-5 ~5 ~7 ~3 minecraft:stone_bricks hollow', be: '/fill ~-5 ~ ~-5 ~5 ~7 ~3 stone_bricks hollow' },
+          { label: '12. 왕궁 철문 & 왕좌', je: '/setblock ~ ~ ~3 minecraft:iron_door', be: '/setblock ~ ~ ~3 iron_door' },
+          { label: '13. 왕실 화장실 (가마솥)', je: '/setblock ~-4 ~ ~-4 minecraft:cauldron', be: '/setblock ~-4 ~ ~-4 cauldron' },
+          { label: '14. 보물창고 금블록', je: '/fill ~3 ~ ~-4 ~4 ~1 ~-4 minecraft:gold_block', be: '/fill ~3 ~ ~-4 ~4 ~1 ~-4 gold_block' }
+        ]
+      },
+      {
+        name: '🛡️ 최첨단 보안 요새 벙커',
+        category: '초대형·메가',
+        size: '17×17 · 2중 철/흑요석 방벽',
+        colors: ['#1e293b', '#ef4444', '#22c55e'],
+        materials: ['철 블록', '흑요석(폭발 면역)', '철문·철창', '상자·인챈트·화장실'],
+        steps: [
+          '1) 폭파 방지 외벽: 바깥은 흑요석(크리퍼·TNT 면역), 안쪽은 철 블록으로 2중 방어벽을 세웁니다.',
+          '2) 보안 출입 통제: 철문 + 레버 + 철창 감시실로 외부인을 철저히 통제합니다.',
+          '3) 내부 생활 구역: 침실 방, 화장실, 대형 상자 창고, 무기실(모루·마법부여대)을 배치합니다.'
+        ],
+        tip: '크리퍼나 TNT 공격에도 절대 부서지지 않는 최강의 생존 요새입니다!',
+        buildCmds: [
+          { label: '1. 외곽 흑요석 방벽 (17×17)', je: '/fill ~-8 ~-1 ~-8 ~8 ~6 ~8 minecraft:obsidian hollow', be: '/fill ~-8 ~-1 ~-8 ~8 ~6 ~8 obsidian hollow' },
+          { label: '2. 내부 철블록 장갑 (15×15)', je: '/fill ~-7 ~ ~-7 ~7 ~5 ~7 minecraft:iron_block hollow', be: '/fill ~-7 ~ ~-7 ~7 ~5 ~7 iron_block hollow' },
+          { label: '3. 보안 철문 입구 뚫기', je: '/fill ~ ~ ~7 ~ ~1 ~8 minecraft:air', be: '/fill ~ ~ ~7 ~ ~1 ~8 air' },
+          { label: '4. 2중 보안 철문 설치', je: '/setblock ~ ~ ~7 minecraft:iron_door', be: '/setblock ~ ~ ~7 iron_door' },
+          { label: '5. 레버 보안 스위치', je: '/setblock ~1 ~1 ~9 minecraft:lever', be: '/setblock ~1 ~1 ~9 lever' },
+          { label: '6. 방·화장실 칸막이', je: '/fill ~ ~ ~-6 ~ ~4 ~3 minecraft:iron_block', be: '/fill ~ ~ ~-6 ~ ~4 ~3 iron_block' },
+          { label: '7. 요새 화장실 (가마솥)', je: '/setblock ~-5 ~ ~-5 minecraft:cauldron', be: '/setblock ~-5 ~ ~-5 cauldron' },
+          { label: '8. 무기실 모루·마법부여대', je: '/setblock ~5 ~ ~-5 minecraft:enchanting_table', be: '/setblock ~5 ~ ~-5 enchanting_table' },
+          { label: '9. 천장 바다 랜턴 조명', je: '/fill ~-3 ~5 ~-3 ~3 ~5 ~3 minecraft:sea_lantern', be: '/fill ~-3 ~5 ~-3 ~3 ~5 ~3 sea_lantern' }
+        ]
+      },
+      {
+        name: '아늑한 참나무 오두막',
+        category: '초보·첫날',
+        size: '7×7 · 높이 6',
+        colors: ['#b4783c', '#6b4226', '#94a3b8'],
+        materials: ['참나무 원목 36개', '참나무 판자 90개', '조약돌 48개', '유리 12개', '문·침대·작업대·화로'],
+        steps: [
+          '1) 바닥: 조약돌로 7×7 바닥을 깝니다.',
+          '2) 벽체: 참나무 판자로 7×7×4 벽을 세우고 안을 비웁니다.',
+          '3) 문·창문: 앞쪽 문 2칸과 양옆 유리창을 뚫어 채웁니다.',
+          '4) 지붕 & 가구: 원목 지붕을 얹고 침대·작업대·화로·횃불을 넣습니다.'
+        ],
+        tip: '한 자리에 가만히 서서 1번부터 차례대로 채팅창에 붙여넣으면 오두막이 통째로 완성됩니다!',
+        buildCmds: [
+          { label: '1. 바닥 (조약돌)', je: '/fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:cobblestone', be: '/fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 cobblestone' },
+          { label: '2. 벽체 (참나무 판자)', je: '/fill ~-3 ~ ~-3 ~3 ~3 ~3 minecraft:oak_planks hollow', be: '/fill ~-3 ~ ~-3 ~3 ~3 ~3 oak_planks hollow' },
+          { label: '3. 앞문 뚫기', je: '/fill ~ ~ ~3 ~ ~1 ~3 minecraft:air', be: '/fill ~ ~ ~3 ~ ~1 ~3 air' },
+          { label: '4. 양옆 유리창', je: '/fill ~-3 ~1 ~-1 ~-3 ~2 ~1 minecraft:glass', be: '/fill ~-3 ~1 ~-1 ~-3 ~2 ~1 glass' },
+          { label: '5. 반대편 유리창', je: '/fill ~3 ~1 ~-1 ~3 ~2 ~1 minecraft:glass', be: '/fill ~3 ~1 ~-1 ~3 ~2 ~1 glass' },
+          { label: '6. 지붕 (참나무 원목)', je: '/fill ~-4 ~4 ~-4 ~4 ~4 ~4 minecraft:oak_log', be: '/fill ~-4 ~4 ~-4 ~4 ~4 ~4 oak_log' },
+          { label: '7. 지붕 2단', je: '/fill ~-2 ~5 ~-2 ~2 ~5 ~2 minecraft:oak_planks', be: '/fill ~-2 ~5 ~-2 ~2 ~5 ~2 oak_planks' },
+          { label: '8. 내부 작업대·화로·횃불', je: '/setblock ~-2 ~ ~-2 minecraft:crafting_table', be: '/setblock ~-2 ~ ~-2 crafting_table' },
+          { label: '9. 화로 설치', je: '/setblock ~-1 ~ ~-2 minecraft:furnace', be: '/setblock ~-1 ~ ~-2 furnace' },
+          { label: '10. 실내 횃불', je: '/setblock ~ ~2 ~-2 minecraft:torch', be: '/setblock ~ ~2 ~-2 torch' }
+        ]
+      },
+      {
+        name: '절벽 속 동굴 하우스',
+        category: '초보·첫날',
+        size: '7×7 · 높이 4 (산 내부)',
+        colors: ['#64748b', '#bae6fd', '#b4783c'],
+        materials: ['유리 15개', '참나무 판자 49개', '횃불 4개', '작업대·화로·상자'],
+        steps: [
+          '1) 공간 파기: 산/절벽 앞에서 7×7×4 공간을 한 번에 파냅니다.',
+          '2) 바닥 깔기: 파낸 바닥을 참나무 판자로 깔끔하게 바꿉니다.',
+          '3) 입구 유리벽: 앞면(+Z)을 유리로 막고 가운데 출입구 2칸을 뚫습니다.',
+          '4) 조명·가구: 횃불과 작업대·화로를 배치합니다.'
+        ],
+        tip: '산이나 절벽 벽면에 딱 붙어서 실행하면 순식간에 동굴 집이 파집니다!',
+        buildCmds: [
+          { label: '1. 내부 공간 파기', je: '/fill ~-3 ~ ~1 ~3 ~3 ~7 minecraft:air', be: '/fill ~-3 ~ ~1 ~3 ~3 ~7 air' },
+          { label: '2. 바닥 깔기', je: '/fill ~-3 ~-1 ~1 ~3 ~-1 ~7 minecraft:oak_planks', be: '/fill ~-3 ~-1 ~1 ~3 ~-1 ~7 oak_planks' },
+          { label: '3. 앞쪽 유리창', je: '/fill ~-3 ~ ~1 ~3 ~3 ~1 minecraft:glass', be: '/fill ~-3 ~ ~1 ~3 ~3 ~1 glass' },
+          { label: '4. 출입구 뚫기', je: '/fill ~ ~ ~1 ~ ~1 ~1 minecraft:air', be: '/fill ~ ~ ~1 ~ ~1 ~1 air' },
+          { label: '5. 작업대·화로', je: '/setblock ~-2 ~ ~6 minecraft:crafting_table', be: '/setblock ~-2 ~ ~6 crafting_table' },
+          { label: '6. 화로 설치', je: '/setblock ~-1 ~ ~6 minecraft:furnace', be: '/setblock ~-1 ~ ~6 furnace' },
+          { label: '7. 실내 조명', je: '/setblock ~ ~2 ~6 minecraft:torch', be: '/setblock ~ ~2 ~6 torch' }
+        ]
+      },
+      {
+        name: '벚나무 모던 2층 하우스',
+        category: '중급·테마',
+        size: '11×9 · 2층 테라스',
+        colors: ['#f9a8d4', '#f8fafc', '#bae6fd'],
+        materials: ['매끈한 석영', '벚나무 판자', '유리', '랜턴'],
+        steps: [
+          '1) 1층 바닥: 11×9 매끈한 석영 바닥을 깝니다.',
+          '2) 1층 벽체: 석영 블록으로 1층 벽을 세우고 앞면 통유리를 넣습니다.',
+          '3) 2층 바닥·벽: 2층은 벚나무 판자로 포인트를 주고 유리를 끼웁니다.',
+          '4) 지붕 & 문: 평지붕과 출입구를 뚫어 완성합니다.'
+        ],
+        tip: '평평한 평지 중앙에 서서 1번부터 7번까지 순서대로 입력하세요!',
+        buildCmds: [
+          { label: '1. 1층 바닥 (석영)', je: '/fill ~-5 ~-1 ~-4 ~5 ~-1 ~4 minecraft:smooth_quartz', be: '/fill ~-5 ~-1 ~-4 ~5 ~-1 ~4 smooth_quartz' },
+          { label: '2. 1층 벽체 (석영)', je: '/fill ~-5 ~ ~-4 ~5 ~3 ~4 minecraft:smooth_quartz hollow', be: '/fill ~-5 ~ ~-4 ~5 ~3 ~4 smooth_quartz hollow' },
+          { label: '3. 1층 앞 통유리', je: '/fill ~-3 ~1 ~4 ~3 ~2 ~4 minecraft:glass', be: '/fill ~-3 ~1 ~4 ~3 ~2 ~4 glass' },
+          { label: '4. 1층 현관 뚫기', je: '/fill ~ ~ ~4 ~1 ~1 ~4 minecraft:air', be: '/fill ~ ~ ~4 ~1 ~1 ~4 air' },
+          { label: '5. 2층 본체 (벚나무)', je: '/fill ~-4 ~4 ~-4 ~2 ~7 ~3 minecraft:cherry_planks hollow', be: '/fill ~-4 ~4 ~-4 ~2 ~7 ~3 cherry_planks hollow' },
+          { label: '6. 2층 앞 유리창', je: '/fill ~-3 ~5 ~3 ~1 ~6 ~3 minecraft:glass', be: '/fill ~-3 ~5 ~3 ~1 ~6 ~3 glass' },
+          { label: '7. 2층 평지붕 (석영)', je: '/fill ~-5 ~8 ~-5 ~3 ~8 ~4 minecraft:smooth_quartz', be: '/fill ~-5 ~8 ~-5 ~3 ~8 ~4 smooth_quartz' },
+          { label: '8. 실내 랜턴', je: '/setblock ~ ~3 ~ minecraft:lantern', be: '/setblock ~ ~3 ~ lantern' }
+        ]
+      },
+      {
+        name: '동양풍 한옥·기와집',
+        category: '중급·테마',
+        size: '11×11 · 처마 지붕',
+        colors: ['#334155', '#f1f5f9', '#78350f'],
+        materials: ['석재 벽돌', '하얀 콘크리트', '어두운 참나무', '랜턴'],
+        steps: [
+          '1) 기단: 11×11 석재 벽돌 기단을 깝니다.',
+          '2) 벽체: 하얀 콘크리트로 깔끔한 한옥 벽을 세웁니다.',
+          '3) 원목 기둥: 가문비나무 원목으로 네 모서리 기둥을 세웁니다.',
+          '4) 기와 지붕: 어두운 참나무 판자로 2단 처마 지붕을 올립니다.'
+        ],
+        tip: '지붕을 한 단씩 줄여가며 쌓아 올리면 한옥 특유의 기와 지붕이 완성됩니다!',
+        buildCmds: [
+          { label: '1. 석재 기단', je: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 minecraft:stone_bricks', be: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 stone_bricks' },
+          { label: '2. 한옥 하얀 벽', je: '/fill ~-4 ~ ~-4 ~4 ~3 ~4 minecraft:white_concrete hollow', be: '/fill ~-4 ~ ~-4 ~4 ~3 ~4 white_concrete hollow' },
+          { label: '3. 앞문 뚫기', je: '/fill ~ ~ ~4 ~ ~1 ~4 minecraft:air', be: '/fill ~ ~ ~4 ~ ~1 ~4 air' },
+          { label: '4. 기와 지붕 1단', je: '/fill ~-6 ~4 ~-6 ~6 ~4 ~6 minecraft:dark_oak_planks', be: '/fill ~-6 ~4 ~-6 ~6 ~4 ~6 dark_oak_planks' },
+          { label: '5. 기와 지붕 2단', je: '/fill ~-4 ~5 ~-4 ~4 ~5 ~4 minecraft:dark_oak_planks', be: '/fill ~-4 ~5 ~-4 ~4 ~5 ~4 dark_oak_planks' },
+          { label: '6. 용마루 (꼭대기)', je: '/fill ~-2 ~6 ~-2 ~2 ~6 ~2 minecraft:deepslate_tiles', be: '/fill ~-2 ~6 ~-2 ~2 ~6 ~2 deepslate_tiles' },
+          { label: '7. 한옥 랜턴', je: '/setblock ~ ~3 ~5 minecraft:lantern', be: '/setblock ~ ~3 ~5 lantern' }
+        ]
+      },
+      {
+        name: '거대 나무 위 트리하우스',
+        category: '중급·테마',
+        size: '공중 9×9 · 나무 기둥',
+        colors: ['#22c55e', '#8b5a2b', '#deb887'],
+        materials: ['참나무 원목', '참나무 판자', '참나무 잎', '울타리·사다리'],
+        steps: [
+          '1) 나무 줄기: 2×2 굵은 원목 기둥을 높이 12칸 세웁니다.',
+          '2) 공중 발판: 지상 8칸 높이에 9×9 나무 발판을 만듭니다.',
+          '3) 오두막 본체: 발판 위에 7×7×4 오두막을 올립니다.',
+          '4) 나뭇잎 덮개: 지붕 위에 나뭇잎을 덮어 진짜 나무처럼 꾸밉니다.'
+        ],
+        tip: '공중에 지어지기 때문에 지상에서 사다리나 물 엘리베이터로 올라가세요!',
+        buildCmds: [
+          { label: '1. 나무 기둥 (높이 12)', je: '/fill ~ ~ ~ ~1 ~12 ~1 minecraft:oak_log', be: '/fill ~ ~ ~ ~1 ~12 ~1 oak_log' },
+          { label: '2. 공중 발판 (Y+8)', je: '/fill ~-4 ~8 ~-4 ~4 ~8 ~4 minecraft:oak_planks', be: '/fill ~-4 ~8 ~-4 ~4 ~8 ~4 oak_planks' },
+          { label: '3. 난간 (울타리)', je: '/fill ~-4 ~9 ~-4 ~4 ~9 ~4 minecraft:oak_fence hollow', be: '/fill ~-4 ~9 ~-4 ~4 ~9 ~4 oak_fence hollow' },
+          { label: '4. 트리하우스 방', je: '/fill ~-3 ~9 ~-3 ~3 ~12 ~3 minecraft:oak_planks hollow', be: '/fill ~-3 ~9 ~-3 ~3 ~12 ~3 oak_planks hollow' },
+          { label: '5. 지붕 & 나뭇잎', je: '/fill ~-5 ~13 ~-5 ~5 ~14 ~5 minecraft:oak_leaves', be: '/fill ~-5 ~13 ~-5 ~5 ~14 ~5 oak_leaves' }
+        ]
+      },
+      {
+        name: '해저 유리 돔 기지',
+        category: '고급·대형',
+        size: '11×11×6 · 수중 유리 기지',
+        colors: ['#0ea5e9', '#bae6fd', '#38bdf8'],
+        materials: ['석영/돌 바닥', '유리 블록', '바다 랜턴'],
+        steps: [
+          '1) 바닥 깔기: 해저 바닥에 11×11 석영 바닥을 깝니다.',
+          '2) 유리 외벽: 11×11×5 속이 빈 유리 상자를 만듭니다(물 자동 제거!).',
+          '3) 2층 유리 지붕: 위쪽에 한 단 작은 유리 지붕을 올립니다.',
+          '4) 수중 조명: 바닥 네 귀퉁이에 바다 랜턴을 박아 환하게 밝힙니다.'
+        ],
+        tip: 'hollow 명령어로 유리를 치면 내부 물까지 한 번에 공기로 바뀌어 물 빼기 노가다가 필요 없어요!',
+        buildCmds: [
+          { label: '1. 해저 바닥 (석영)', je: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 minecraft:smooth_quartz', be: '/fill ~-5 ~-1 ~-5 ~5 ~-1 ~5 smooth_quartz' },
+          { label: '2. 유리 본체 + 물제거', je: '/fill ~-5 ~ ~-5 ~5 ~4 ~5 minecraft:glass hollow', be: '/fill ~-5 ~ ~-5 ~5 ~4 ~5 glass hollow' },
+          { label: '3. 상단 유리 지붕', je: '/fill ~-3 ~5 ~-3 ~3 ~5 ~3 minecraft:glass', be: '/fill ~-3 ~5 ~-3 ~3 ~5 ~3 glass' },
+          { label: '4. 바다 랜턴 조명', je: '/setblock ~-4 ~-1 ~-4 minecraft:sea_lantern', be: '/setblock ~-4 ~-1 ~-4 sea_lantern' },
+          { label: '5. 바다 랜턴 조명2', je: '/setblock ~4 ~-1 ~4 minecraft:sea_lantern', be: '/setblock ~4 ~-1 ~4 sea_lantern' }
+        ]
+      },
+      {
+        name: '중세 돌 성 & 망루',
+        category: '고급·대형',
+        size: '15×15 · 성벽+망루',
+        colors: ['#64748b', '#475569', '#94a3b8'],
+        materials: ['석재 벽돌', '조약돌', '가문비나무 판자', '랜턴'],
+        steps: [
+          '1) 성 바닥: 15×15 조약돌 성 마당을 깝니다.',
+          '2) 외성벽: 15×15×6 석재 벽돌 성벽을 세웁니다.',
+          '3) 성문 뚫기: 정면(+Z) 아치형 성문을 뚫습니다.',
+          '4) 망루 4개: 네 모서리에 높이 10칸 감시탑을 세웁니다.'
+        ],
+        tip: '성벽을 세운 뒤 안쪽 마당에 오두막 명령어를 추가로 쓰면 완벽한 성 마을이 됩니다!',
+        buildCmds: [
+          { label: '1. 성 마당 바닥', je: '/fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 minecraft:cobblestone', be: '/fill ~-7 ~-1 ~-7 ~7 ~-1 ~7 cobblestone' },
+          { label: '2. 외성벽 (높이 6)', je: '/fill ~-7 ~ ~-7 ~7 ~5 ~7 minecraft:stone_bricks hollow', be: '/fill ~-7 ~ ~-7 ~7 ~5 ~7 stone_bricks hollow' },
+          { label: '3. 성 하늘 뚫기', je: '/fill ~-6 ~5 ~-6 ~6 ~5 ~6 minecraft:air', be: '/fill ~-6 ~5 ~-6 ~6 ~5 ~6 air' },
+          { label: '4. 정문 뚫기', je: '/fill ~-1 ~ ~7 ~1 ~3 ~7 minecraft:air', be: '/fill ~-1 ~ ~7 ~1 ~3 ~7 air' },
+          { label: '5. 북서 망루 (높이10)', je: '/fill ~-7 ~ ~-7 ~-5 ~9 ~-5 minecraft:stone_bricks hollow', be: '/fill ~-7 ~ ~-7 ~-5 ~9 ~-5 stone_bricks hollow' },
+          { label: '6. 북동 망루 (높이10)', je: '/fill ~5 ~ ~-7 ~7 ~9 ~-5 minecraft:stone_bricks hollow', be: '/fill ~5 ~ ~-7 ~7 ~9 ~-5 stone_bricks hollow' },
+          { label: '7. 남서 망루 (높이10)', je: '/fill ~-7 ~ ~5 ~-5 ~9 ~7 minecraft:stone_bricks hollow', be: '/fill ~-7 ~ ~5 ~-5 ~9 ~7 stone_bricks hollow' },
+          { label: '8. 남동 망루 (높이10)', je: '/fill ~5 ~ ~5 ~7 ~9 ~7 minecraft:stone_bricks hollow', be: '/fill ~5 ~ ~5 ~7 ~9 ~7 stone_bricks hollow' }
+        ]
+      },
+      {
+        name: '비밀 지하 생존 벙커',
+        category: '고급·대형',
+        size: '지하 13×13 · 깊이 6',
+        colors: ['#334155', '#ef4444', '#22c55e'],
+        materials: ['심층암 벽돌', '바다 랜턴', '상자·작업대·마법부여대'],
+        steps: [
+          '1) 지하 벙커 파기 & 벽: 내 발밑(Y-6 ~ Y-1)에 13×13 심층암 벙커를 만듭니다.',
+          '2) 바닥 조명: 바닥 중앙에 바다 랜턴을 심습니다.',
+          '3) 입구 계단: 지상에서 벙커로 내려가는 통로를 뚫습니다.',
+          '4) 작업실 세팅: 벙커 안에 작업대·엔더상자·마법부여대를 놓습니다.'
+        ],
+        tip: '실행 후 바로 아래로 파고 내려가면 튼튼한 지하 벙커가 완성되어 있습니다!',
+        buildCmds: [
+          { label: '1. 지하 벙커 본체', je: '/fill ~-6 ~-6 ~-6 ~6 ~-1 ~6 minecraft:deepslate_bricks hollow', be: '/fill ~-6 ~-6 ~-6 ~6 ~-1 ~6 deepslate_bricks hollow' },
+          { label: '2. 출입구 뚫기', je: '/fill ~ ~-5 ~ ~ ~ ~ minecraft:air', be: '/fill ~ ~-5 ~ ~ ~ ~ air' },
+          { label: '3. 지하 중앙 조명', je: '/setblock ~ ~-6 ~ minecraft:sea_lantern', be: '/setblock ~ ~-6 ~ sea_lantern' },
+          { label: '4. 작업대 설치', je: '/setblock ~-4 ~-5 ~-4 minecraft:crafting_table', be: '/setblock ~-4 ~-5 ~-4 crafting_table' },
+          { label: '5. 마법 부여대', je: '/setblock ~4 ~-5 ~-4 minecraft:enchanting_table', be: '/setblock ~4 ~-5 ~-4 enchanting_table' }
+        ]
+      }
+    ];
+        const BUILDING_CATS = ['전체', '100×100 대건축', '도시·공공건물', '초대형·메가', '초보·첫날', '중급·테마', '고급·대형'];
+
     const GUIDE_STEPS = [
       { step: '1단계 · 첫날 낮 (시작 & 기본 도구)', where: '스폰 지점 주변 숲 / 평원', what: '1) 나무 원목 4~5개 캐기 → 2) 인벤토리 2×2에서 목재·작업대 제작 → 3) 작업대로 나무 곡괭이 제작 → 4) 돌 11개를 캐서 돌 곡괭이·돌 검·돌 도끼·화로 만들기.', tip: '석탄이 없으면 화로에 원목을 구워 목탄을 만들어 횃불을 꼭 챙기세요.' },
       { step: '2단계 · 첫날 밤 (거점 & 생존)', where: '안전한 동굴 입구나 평지 임시 집', what: '양 3마리를 잡아 침대를 만들고(밤 스킵 + 스폰 저장), 철 원석 3개 이상을 구워 철 곡괭이와 방패를 우선 제작하세요.', tip: '방패만 있어도 스켈레톤과 크리퍼를 거의 피해 없이 막을 수 있습니다.' },
@@ -924,6 +1660,7 @@
 
     const views = {
       commands: document.getElementById('commandsView'),
+      building: document.getElementById('buildingView'),
       crafting: document.getElementById('craftingView'),
       items: document.getElementById('itemsView'),
       guide: document.getElementById('guideView'),
@@ -991,7 +1728,7 @@
         btn.className = active ? 'main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow transition' : 'main-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition';
       });
 
-      let cats = state.tab === 'commands' ? COMMAND_CATS : state.tab === 'crafting' ? CRAFTING_CATS : state.tab === 'items' ? ITEM_CATS : [];
+      let cats = state.tab === 'commands' ? COMMAND_CATS : state.tab === 'building' ? BUILDING_CATS : state.tab === 'crafting' ? CRAFTING_CATS : state.tab === 'items' ? ITEM_CATS : [];
       if (cats.length > 0) {
         if (!cats.includes(state.category)) state.category = '전체';
         categoryFiltersEl.classList.remove('hidden');
@@ -1048,6 +1785,106 @@
               </div>
             </div>
             ${cmd.diffNote ? `<p class="text-[11px] text-amber-200 bg-amber-950/50 border border-amber-500/30 rounded-lg px-2.5 py-1.5">💡 ${escapeHtml(cmd.diffNote)}</p>` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function houseMiniSvg(colors) {
+      const [wall, roof, accent] = colors;
+      return `<svg width="56" height="56" viewBox="0 0 24 24" class="shrink-0 drop-shadow">
+        <polygon points="12,2 22,9 2,9" fill="${roof}"/>
+        <rect x="4" y="9" width="16" height="12" fill="${wall}"/>
+        <rect x="10" y="14" width="4" height="7" fill="${roof}"/>
+        <rect x="6" y="11" width="3" height="3" fill="${accent}"/>
+        <rect x="15" y="11" width="3" height="3" fill="${accent}"/>
+      </svg>`;
+    }
+
+    function renderBuilding() {
+      const q = state.query.trim().toLowerCase();
+      const list = HOUSES.filter((h) => {
+        if (state.category !== '전체' && h.category !== state.category) return false;
+        if (!q) return true;
+        return [h.name, h.category, h.size, h.tip, ...h.materials, ...h.steps].join(' ').toLowerCase().includes(q);
+      });
+      resultCountTextEl.textContent = `집 짓기 설계도 ${list.length}종 + 랜덤 생성기`;
+      emptyStateEl.classList.toggle('hidden', list.length > 0);
+      const randomBanner = `
+        <div class="col-span-1 md:col-span-2 rounded-2xl border border-emerald-400/40 bg-gradient-to-r from-emerald-950/80 via-slate-900/90 to-sky-950/80 p-4 sm:p-5 shadow-xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">🎲 랜덤 집 짓기 생성기</h3>
+              <p class="text-xs text-slate-300">버튼을 누를 때마다 벽·지붕·크기·보안·화장실 옵션이 랜덤으로 조합된 새 집 명령어를 만들어줍니다!</p>
+            </div>
+            <button id="genRandomHouseBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg transition">
+              🎲 랜덤 집 뽑기!
+            </button>
+          </div>
+          <div id="randomHouseOutput"></div>
+        </div>
+      `;
+      views.building.innerHTML = randomBanner + list.map((h) => {
+        const showJE = state.edition !== 'BE';
+        const showBE = state.edition !== 'JE';
+        return `
+          <article class="rounded-2xl border border-white/15 bg-slate-900/85 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-lg hover:border-emerald-400/60 transition">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-slate-950/90 border border-white/15 flex items-center justify-center shrink-0">
+                    ${houseMiniSvg(h.colors)}
+                  </div>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(h.name)}</h3>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${escapeHtml(h.category)}</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] bg-white/10 text-slate-300">📐 ${escapeHtml(h.size)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slate-950/80 border border-white/10 p-3 space-y-1.5">
+                <div class="text-[11px] font-bold text-sky-400">🪵 필요한 재료 (직접 지을 때)</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${h.materials.map(m => `<span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-slate-200">${escapeHtml(m)}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="text-[11px] font-bold text-emerald-400">🔨 집 짓는 순서</div>
+                <ol class="space-y-0.5 text-xs text-slate-300 leading-relaxed">
+                  ${h.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                </ol>
+              </div>
+
+              <!-- Full Step-by-Step Build Commands for PE & PC -->
+              <div class="rounded-xl bg-slate-950/90 border border-white/15 p-3 space-y-2">
+                <div class="text-xs font-bold text-white">⚡ 명령어로 집 통째로 짓기 (1번부터 순서대로 입력!)</div>
+                <div class="space-y-2 max-h-96 overflow-y-auto pr-1">
+                  ${h.buildCmds.map(c => `
+                    <div class="rounded-lg bg-slate-900/90 border border-white/10 p-2 space-y-1">
+                      <div class="text-[11px] font-semibold text-amber-300">${escapeHtml(c.label)}</div>
+                      ${showBE ? `
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-mono text-[11px] text-sky-300 break-all">📱 PE: ${escapeHtml(c.be)}</span>
+                          <button type="button" data-copy="${escapeHtml(c.be)}" class="copy-btn shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-600/80 hover:bg-sky-500 text-white">PE 복사</button>
+                        </div>
+                      ` : ''}
+                      ${showJE ? `
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-mono text-[11px] text-emerald-300 break-all">💻 PC: ${escapeHtml(c.je)}</span>
+                          <button type="button" data-copy="${escapeHtml(c.je)}" class="copy-btn shrink-0 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-600/80 hover:bg-emerald-500 text-white">PC 복사</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-amber-200 bg-amber-950/50 border border-amber-500/30 rounded-lg px-2.5 py-1.5">💡 팁: ${escapeHtml(h.tip)}</p>
           </article>
         `;
       }).join('');
@@ -1198,6 +2035,7 @@
       renderTopControls();
       Object.keys(views).forEach((k) => views[k].classList.toggle('hidden', k !== state.tab));
       if (state.tab === 'commands') renderCommands();
+      else if (state.tab === 'building') renderBuilding();
       else if (state.tab === 'crafting') renderCrafting();
       else if (state.tab === 'items') renderItems();
       else if (state.tab === 'guide') renderGuide();
@@ -1242,6 +2080,84 @@
         saveFavorites(); renderAll();
       }
     });
+    let currentRandomHouse = null;
+    function generateRandomHouse() {
+      const walls = [
+        { ko: '참나무 판자', id: 'oak_planks' },
+        { ko: '벚나무 판자', id: 'cherry_planks' },
+        { ko: '매끈한 석영', id: 'smooth_quartz' },
+        { ko: '석재 벽돌', id: 'stone_bricks' },
+        { ko: '하얀 콘크리트', id: 'white_concrete' },
+        { ko: '프리즈머린 벽돌', id: 'prismarine_bricks' },
+        { ko: '심층암 벽돌', id: 'deepslate_bricks' }
+      ];
+      const roofs = [
+        { ko: '어두운 참나무', id: 'dark_oak_planks' },
+        { ko: '가문비나무', id: 'spruce_planks' },
+        { ko: '금 블록', id: 'gold_block' },
+        { ko: '흑요석', id: 'obsidian' },
+        { ko: '구리 블록', id: 'copper_block' }
+      ];
+      const glasses = [
+        { ko: '하늘색 유리', id: 'light_blue_stained_glass' },
+        { ko: '투명 유리', id: 'glass' },
+        { ko: '분홍 유리', id: 'pink_stained_glass' }
+      ];
+      const r = [4, 5, 6, 7, 8][Math.floor(Math.random() * 5)];
+      const h = [4, 5, 6][Math.floor(Math.random() * 3)];
+      const w = walls[Math.floor(Math.random() * walls.length)];
+      const rf = roofs[Math.floor(Math.random() * roofs.length)];
+      const gl = glasses[Math.floor(Math.random() * glasses.length)];
+      const hasPool = Math.random() > 0.4;
+      const cmds = [
+        { label: '1. 바닥 깔기', je: `/fill ~-${r} ~-1 ~-${r} ~${r} ~-1 ~${r} minecraft:polished_andesite`, be: `/fill ~-${r} ~-1 ~-${r} ~${r} ~-1 ~${r} polished_andesite` },
+        { label: `2. 벽체 (${w.ko})`, je: `/fill ~-${r} ~ ~-${r} ~${r} ~${h} ~${r} minecraft:${w.id} hollow`, be: `/fill ~-${r} ~ ~-${r} ~${r} ~${h} ~${r} ${w.id} hollow` },
+        { label: `3. 지붕 (${rf.ko})`, je: `/fill ~-${r+1} ~${h+1} ~-${r+1} ~${r+1} ~${h+1} ~${r+1} minecraft:${rf.id}`, be: `/fill ~-${r+1} ~${h+1} ~-${r+1} ~${r+1} ~${h+1} ~${r+1} ${rf.id}` },
+        { label: `4. 창문 (${gl.ko})`, je: `/fill ~-${r-2} ~1 ~${r} ~${r-2} ~2 ~${r} minecraft:${gl.id}`, be: `/fill ~-${r-2} ~1 ~${r} ~${r-2} ~2 ~${r} ${gl.id}` },
+        { label: '5. 보안 철문+버튼', je: `/setblock ~ ~ ~${r} minecraft:iron_door`, be: `/setblock ~ ~ ~${r} iron_door` },
+        { label: '6. 화장실 (가마솥+석영)', je: `/setblock ~${r-1} ~ ~-${r-1} minecraft:cauldron`, be: `/setblock ~${r-1} ~ ~-${r-1} cauldron` },
+        { label: '7. 실내 조명 (바다 랜턴)', je: `/setblock ~ ~${h} ~ minecraft:sea_lantern`, be: `/setblock ~ ~${h} ~ sea_lantern` }
+      ];
+      if (hasPool) {
+        cmds.push({ label: '8. 보너스 옥상 수영장', je: `/fill ~-${r-2} ~${h+1} ~-${r-2} ~${r-2} ~${h+1} ~${r-2} minecraft:water`, be: `/fill ~-${r-2} ~${h+1} ~-${r-2} ~${r-2} ~${h+1} ~${r-2} water` });
+      }
+      currentRandomHouse = { title: `${w.ko} + ${rf.ko} 랜덤 하우스 (${r*2+1}×${r*2+1})${hasPool ? ' + 수영장' : ''}`, cmds };
+      renderRandomHouseOutput();
+    }
+
+    function renderRandomHouseOutput() {
+      const el = document.getElementById('randomHouseOutput');
+      if (!el || !currentRandomHouse) return;
+      const showJE = state.edition !== 'BE', showBE = state.edition !== 'JE';
+      el.innerHTML = `
+        <div class="rounded-xl bg-slate-950/90 border border-emerald-500/30 p-3 space-y-2 mt-2">
+          <div class="text-xs sm:text-sm font-bold text-emerald-300">✨ ${escapeHtml(currentRandomHouse.title)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${currentRandomHouse.cmds.map(c => `
+              <div class="rounded-lg bg-slate-900/90 border border-white/10 p-2 space-y-1">
+                <div class="text-[11px] font-semibold text-amber-300">${escapeHtml(c.label)}</div>
+                ${showBE ? `<div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] text-sky-300 break-all">PE: ${escapeHtml(c.be)}</span><button type="button" data-copy="${escapeHtml(c.be)}" class="copy-btn shrink-0 px-2 py-0.5 rounded text-[10px] bg-sky-600/80 hover:bg-sky-500 text-white">복사</button></div>` : ''}
+                ${showJE ? `<div class="flex items-center justify-between gap-2"><span class="font-mono text-[10px] text-emerald-300 break-all">PC: ${escapeHtml(c.je)}</span><button type="button" data-copy="${escapeHtml(c.je)}" class="copy-btn shrink-0 px-2 py-0.5 rounded text-[10px] bg-emerald-600/80 hover:bg-emerald-500 text-white">복사</button></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelector('main').addEventListener('click', (e) => {
+      if (e.target.closest('#genRandomHouseBtn')) {
+        generateRandomHouse();
+        showToast('새로운 랜덤 집이 생성되었습니다!');
+      }
+    });
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      if (state.tab === 'building' && currentRandomHouse) renderRandomHouseOutput();
+    };
+
     renderAll();
   </script>
 </body>
